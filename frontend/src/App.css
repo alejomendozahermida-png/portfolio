@@ -1,34 +1,326 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* =====================================
+   PORTFOLIO — DARK PREMIUM EDITORIAL
+   ===================================== */
+
+:root {
+  --bg-base: #05050A;
+  --accent: #FF5E3A;
+  --accent-glow: rgba(255, 94, 58, 0.25);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A39EBD;
+  --text-muted: #6C6885;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-hover: rgba(255, 255, 255, 0.07);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.app-wrapper {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  position: relative;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* =====================================
+   BACKGROUND BLOBS
+   ===================================== */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+  animation: blobDrift 25s ease-in-out infinite alternate;
 }
 
-.App-link {
-    color: #61dafb;
+.blob-1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(61, 19, 94, 0.55) 0%, transparent 70%);
+  top: -250px;
+  right: -200px;
+  animation-delay: 0s;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.blob-2 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(13, 27, 66, 0.7) 0%, transparent 70%);
+  bottom: 0px;
+  left: -180px;
+  animation-delay: -8s;
+}
+
+.blob-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(61, 19, 94, 0.25) 0%, transparent 70%);
+  top: 55%;
+  left: 35%;
+  animation-delay: -16s;
+}
+
+@keyframes blobDrift {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  25%  { transform: translate(40px, -40px) scale(1.06); }
+  50%  { transform: translate(-30px, 30px) scale(0.94); }
+  75%  { transform: translate(20px, -20px) scale(1.03); }
+  100% { transform: translate(-10px, 15px) scale(0.98); }
+}
+
+/* =====================================
+   LAYOUT
+   ===================================== */
+.container-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .container-main { padding: 0 48px; }
+}
+
+@media (min-width: 1280px) {
+  .container-main { padding: 0 64px; }
+}
+
+.section-pad {
+  padding: 120px 0;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 80px 0; }
+}
+
+/* =====================================
+   SECTION LABEL
+   ===================================== */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* =====================================
+   SECTION HEADING
+   ===================================== */
+.section-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.section-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 600px;
+}
+
+/* =====================================
+   GLASS CARD
+   ===================================== */
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+}
+
+/* =====================================
+   SKILL TAG
+   ===================================== */
+.skill-tag {
+  display: inline-block;
+  padding: 5px 13px;
+  background: rgba(255, 94, 58, 0.08);
+  border: 1px solid rgba(255, 94, 58, 0.18);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--accent);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: #ff7358;
+  box-shadow: 0 0 35px rgba(255, 94, 58, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   PROJECT CARD HOVER
+   ===================================== */
+.project-card-wrap {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card-wrap:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(255, 94, 58, 0.08), 0 0 0 1px rgba(255, 94, 58, 0.12);
+}
+
+/* =====================================
+   PROCESS STEP
+   ===================================== */
+.process-step {
+  flex: 1;
+  min-width: 160px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.process-step:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 94, 58, 0.2);
+}
+
+/* =====================================
+   TIMELINE
+   ===================================== */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 94, 58, 0.6);
+  top: 6px;
+}
+
+.timeline-dot-inactive {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+.site-footer {
+  padding: 36px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: 'Manrope', sans-serif;
+  position: relative;
+  z-index: 10;
+}
+
+/* =====================================
+   SCROLLBAR
+   ===================================== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* =====================================
+   LAPTOP SCALE RESPONSIVE
+   ===================================== */
+.laptop-outer {
+  position: relative;
+  width: 520px;
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .laptop-outer { width: 420px; }
+}
+
+@media (max-width: 640px) {
+  .laptop-outer { width: 320px; }
+}
+
+/* =====================================
+   GRADIENT TEXT
+   ===================================== */
+.text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #A39EBD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

@@ -1,53 +1,50 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { createContext, useState, useEffect } from 'react';
+import Lenis from '@studio-freight/lenis';
+import { translations } from './translations';
+import Navigation from './components/Navigation';
+import Hero from './components/Hero';
+import About from './components/About';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Experience from './components/Experience';
+import Contact from './components/Contact';
+import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export const LangContext = createContext({ lang: 'fr', setLang: () => {}, t: {} });
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+function App() {
+  const [lang, setLang] = useState('fr');
+  const t = translations[lang];
 
   useEffect(() => {
-    helloWorldApi();
+    const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    return () => lenis.destroy();
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <LangContext.Provider value={{ lang, setLang, t }}>
+      <div className="app-wrapper">
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
+        <Navigation />
+        <main>
+          <div id="hero"><Hero /></div>
+          <div id="about"><About /></div>
+          <div id="projects"><Projects /></div>
+          <div id="skills"><Skills /></div>
+          <div id="experience"><Experience /></div>
+          <div id="contact"><Contact /></div>
+        </main>
+        <footer className="site-footer">
+          <div className="container-main">
+            <p>© 2026 Alejandro Mendoza Hermida · Paris, France</p>
+          </div>
+        </footer>
+      </div>
+    </LangContext.Provider>
   );
 }
 
