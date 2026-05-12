@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Automa accompagne les PME dans l'implementation de l'IA. Solutions sur mesure, automatisation intelligente, resultats concrets.">
+<title>Automa — L'IA au service de votre business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#fffbf5;--cream2:#fff5eb;--cream3:#ffedd5;--peach:#ffe8d6;
+  --orange:#ea580c;--orange-l:#fb923c;--orange-h:#c2410c;--orange-bg:rgba(234,88,12,0.06);
+  --dark:#1c1917;--dark2:#292524;--dark3:#44403c;
+  --gray:#78716c;--gray-l:#a8a29e;--gray-xl:#d6d3d1;
+  --white:#fefcfa;--border:rgba(28,25,23,0.07);
+  --sans:'DM Sans',sans-serif;--serif:'Instrument Serif',serif;
+  --radius:14px;--radius-lg:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--dark);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,251,245,0.8);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--sans);font-size:21px;font-weight:700;color:var(--dark);text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:var(--orange)}
+.nav-r{display:flex;align-items:center;gap:28px}
+.nav-r a{font-size:13px;color:var(--gray);text-decoration:none;font-weight:500;transition:color .2s}
+.nav-r a:hover{color:var(--dark)}
+.nav-cta{background:var(--dark)!important;color:var(--cream)!important;padding:9px 22px!important;border-radius:50px;font-weight:600!important;transition:all .2s!important}
+.nav-cta:hover{background:var(--orange)!important}
+.mob-btn{display:none;background:0;border:0;cursor:pointer}
+.mob-btn svg{width:22px;height:22px;stroke:var(--dark)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 24px 80px;background:linear-gradient(175deg,var(--cream) 0%,var(--cream2) 50%,var(--peach) 100%);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-300px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(234,88,12,0.05)0%,transparent 65%);border-radius:50%}
+.hero-in{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--orange-bg);border:1px solid rgba(234,88,12,0.12);border-radius:50px;padding:6px 18px 6px 12px;font-size:12px;font-weight:600;color:var(--orange);margin-bottom:24px;letter-spacing:0.3px}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5.5vw,62px);font-weight:400;line-height:1.12;color:var(--dark);margin-bottom:24px;letter-spacing:-0.5px}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero-sub{font-size:17px;line-height:1.8;color:var(--gray);max-width:580px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;padding:14px 34px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:all .2s;box-shadow:0 4px 24px rgba(234,88,12,0.2)}
+.btn-p:hover{background:var(--orange-h);transform:translateY(-2px);box-shadow:0 6px 28px rgba(234,88,12,0.28)}
+.btn-s{display:inline-flex;align-items:center;gap:8px;background:0;color:var(--dark);padding:14px 34px;border-radius:50px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid rgba(28,25,23,0.12);transition:all .2s}
+.btn-s:hover{border-color:var(--dark);background:rgba(28,25,23,0.02)}
+
+/* TRUST BAR */
+.trust{padding:40px 24px;text-align:center}
+.trust-label{font-size:12px;color:var(--gray-l);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+.trust-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;align-items:center}
+.trust-item{font-size:13px;color:var(--gray);font-weight:500;display:flex;align-items:center;gap:6px}
+.trust-num{font-weight:700;color:var(--dark);font-size:15px}
+
+/* SECTIONS */
+section{padding:80px 24px}
+.sec-in{max-width:1100px;margin:0 auto}
+.sec-tag{font-size:11px;font-weight:600;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sec-h{font-family:var(--serif);font-size:clamp(26px,3.5vw,40px);font-weight:400;line-height:1.2;margin-bottom:12px;color:var(--dark)}
+.sec-p{font-size:15px;color:var(--gray);line-height:1.7;max-width:540px;margin-bottom:48px}
+.sec-center{text-align:center}
+.sec-center .sec-p{margin-left:auto;margin-right:auto}
+
+/* PAIN POINTS - immersive section */
+.pain{background:var(--dark);color:var(--cream);padding:100px 24px;position:relative;overflow:hidden}
+.pain::before{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(234,88,12,0.08)0%,transparent 60%);border-radius:50%}
+.pain .sec-tag{color:var(--orange-l)}
+.pain .sec-h{color:var(--cream)}
+.pain .sec-p{color:rgba(255,251,245,0.5)}
+.pain-grid{display:grid;grid-template-columns:1fr;gap:0;max-width:800px;position:relative;z-index:1}
+.pain-item{padding:32px 0;border-bottom:1px solid rgba(255,251,245,0.06);display:grid;grid-template-columns:60px 1fr;gap:20px;align-items:start}
+.pain-item:last-child{border:0}
+.pain-num{font-family:var(--serif);font-size:32px;color:var(--orange);font-style:italic;line-height:1}
+.pain-item h3{font-size:18px;font-weight:600;color:var(--cream);margin-bottom:6px}
+.pain-item p{font-size:14px;color:rgba(255,251,245,0.5);line-height:1.7}
+.pain-cost{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--orange-l);background:rgba(234,88,12,0.1);padding:3px 12px;border-radius:50px}
+
+/* APPROACH */
+.approach-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.approach-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 24px;position:relative;transition:all .25s}
+.approach-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(28,25,23,0.06)}
+.approach-step{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:1px;margin-bottom:14px}
+.approach-card h3{font-size:17px;font-weight:600;margin-bottom:8px;color:var(--dark)}
+.approach-card p{font-size:13px;color:var(--gray);line-height:1.7}
+
+/* SOLUTIONS showcase */
+.solutions-bg{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sol-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;transition:all .25s;position:relative;overflow:hidden}
+.sol-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange-l));opacity:0;transition:opacity .2s}
+.sol-card:hover::after{opacity:1}
+.sol-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(28,25,23,0.05)}
+.sol-icon{width:40px;height:40px;border-radius:10px;background:var(--orange-bg);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.sol-card h3{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--dark)}
+.sol-card p{font-size:13px;color:var(--gray);line-height:1.7}
+.sol-tag{display:inline-block;margin-top:10px;font-size:11px;color:var(--orange);font-weight:600;background:var(--orange-bg);padding:3px 10px;border-radius:50px}
+
+/* RESULTS */
+.results-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.res-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px 16px;text-align:center}
+.res-num{font-family:var(--serif);font-size:36px;color:var(--orange);font-style:italic}
+.res-label{font-size:12px;color:var(--gray);margin-top:4px;line-height:1.4}
+
+/* DIFFERENCE — why us */
+.diff{background:var(--white)}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.diff-list{display:flex;flex-direction:column;gap:20px}
+.diff-item{display:flex;gap:14px;align-items:start}
+.diff-check{width:28px;height:28px;border-radius:50%;background:var(--orange-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--orange);font-weight:700;font-size:14px}
+.diff-item h4{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:2px}
+.diff-item p{font-size:13px;color:var(--gray);line-height:1.6}
+.diff-quote{background:var(--cream);border-radius:var(--radius-lg);padding:36px;position:relative}
+.diff-quote::before{content:'\201C';font-family:var(--serif);font-size:80px;color:var(--orange);opacity:.15;position:absolute;top:10px;left:20px;line-height:1}
+.diff-quote blockquote{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--dark);line-height:1.6;position:relative;z-index:1;margin-bottom:16px}
+.diff-quote cite{font-style:normal;font-family:var(--sans);font-size:13px;color:var(--gray)}
+
+/* PRICING */
+.pricing-bg{background:linear-gradient(180deg,var(--cream),var(--cream2))}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.pr-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;transition:all .2s;position:relative}
+.pr-card.feat{border:2px solid var(--orange);box-shadow:0 12px 40px rgba(234,88,12,0.08)}
+.pr-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;padding:3px 14px;border-radius:50px;font-size:11px;font-weight:600}
+.pr-name{font-size:17px;font-weight:600;color:var(--dark);margin-bottom:2px}
+.pr-desc{font-size:12px;color:var(--gray);margin-bottom:16px}
+.pr-price{font-size:34px;font-weight:700;color:var(--dark)}
+.pr-price span{font-size:15px;font-weight:400;color:var(--gray)}
+.pr-per{font-size:12px;color:var(--gray-l);margin-bottom:20px}
+.pr-feats{list-style:none;margin-bottom:24px}
+.pr-feats li{font-size:13px;color:var(--gray);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.pr-feats li:last-child{border:0}
+.pr-feats .ck{color:var(--orange);font-weight:700;font-size:15px}
+.pr-btn{display:block;width:100%;padding:12px;border-radius:50px;text-align:center;font-weight:600;font-size:13px;text-decoration:none;transition:all .2s;cursor:pointer;border:0}
+.pr-btn-fill{background:var(--orange);color:#fff}
+.pr-btn-fill:hover{background:var(--orange-h)}
+.pr-btn-out{background:0;color:var(--dark);border:1.5px solid var(--border)}
+.pr-btn-out:hover{border-color:var(--dark)}
+
+/* CTA */
+.cta-box{background:var(--dark);border-radius:var(--radius-lg);max-width:1100px;margin:0 auto 80px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(234,88,12,0.12)0%,transparent 65%);border-radius:50%}
+.cta-box h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,36px);color:#fff;font-weight:400;margin-bottom:10px;position:relative}
+.cta-box h2 em{color:var(--orange-l);font-style:italic}
+.cta-box p{color:rgba(255,255,255,0.5);font-size:15px;max-width:460px;margin:0 auto 28px;position:relative}
+.cta-box .btn-p{font-size:15px;padding:15px 36px;position:relative}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:36px 24px;background:var(--cream)}
+.foot-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot-copy{font-size:12px;color:var(--gray-l)}
+.foot-links{display:flex;gap:20px}
+.foot-links a{font-size:12px;color:var(--gray);text-decoration:none}
+
+/* WA FLOAT */
+.wa{position:fixed;bottom:20px;right:20px;z-index:99;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.3);text-decoration:none;transition:transform .2s;animation:pop .4s ease 1.5s both}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:26px;height:26px;fill:#fff}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+
+/* FADE */
+.fu{opacity:0;transform:translateY(20px);transition:all .5s cubic-bezier(.22,1,.36,1)}
+.fu.v{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .approach-grid,.price-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .sol-grid{grid-template-columns:1fr}
+  .results-row{grid-template-columns:1fr 1fr}
+  .diff-grid{grid-template-columns:1fr}
+  .nav-r{display:none}
+  .mob-btn{display:block}
+  nav.open .nav-r{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(255,251,245,0.97);padding:16px 24px;border-bottom:1px solid var(--border)}
+  .pr-card.feat{box-shadow:0 8px 30px rgba(234,88,12,0.06)}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#" class="logo">automa<span>.</span></a>
+    <div class="nav-r">
+      <a href="#approach">Notre approche</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact" class="nav-cta">Parlons de votre projet</a>
+    </div>
+    <button class="mob-btn" onclick="document.getElementById('nav').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-tag"><div class="hero-tag-dot"></div> Accompagnement IA sur mesure</div>
+    <h1>Votre business a des problemes.<br>L'IA a des <em>solutions</em>.</h1>
+    <p class="hero-sub">On ne vous vend pas un outil. On analyse votre quotidien, on identifie ce qui vous fait perdre du temps et de l'argent, et on construit des solutions IA sur mesure qui travaillent pour vous, 24h/24.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">Diagnostic gratuit &rarr;</a>
+      <a href="#approach" class="btn-s">Comment ca marche</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-label">En chiffres</div>
+  <div class="trust-row">
+    <div class="trust-item"><span class="trust-num">85%</span> des PME n'utilisent pas l'IA</div>
+    <div class="trust-item"><span class="trust-num">58%</span> la considerent prioritaire</div>
+    <div class="trust-item"><span class="trust-num">8 mois</span> pour un ROI positif</div>
+    <div class="trust-item"><span class="trust-num">+30%</span> de productivite en moyenne</div>
+  </div>
+</div>
+
+<!-- PAIN POINTS - dark immersive -->
+<section class="pain" id="pain">
+  <div class="sec-in">
+    <div class="sec-tag fu">Ce que vous vivez au quotidien</div>
+    <h2 class="sec-h fu">On connait vos journees.<br>Parce qu'on les a etudiees.</h2>
+    <p class="sec-p fu">Chaque heure perdue sur une tache repetitive est une heure volee a vos clients, a votre equipe, a votre croissance.</p>
+    <div class="pain-grid">
+      <div class="pain-item fu">
+        <div class="pain-num">1</div>
+        <div>
+          <h3>Le telephone qui ne s'arrete jamais</h3>
+          <p>Reservations, horaires, disponibilites, allergenes. Les memes questions, 50 fois par jour. Pendant le service, c'est intenable. Vous decrochez ou vous servez vos clients ?</p>
+          <div class="pain-cost">Cout estime : 900 EUR/mois en temps perdu</div>
+        </div>
+      </div>
+      <div class="pain-item fu">
+        <div class="pain-num">2</div>
+        <div>
+          <h3>Les clients qui ne viennent pas</h3>
+          <p>8 a 12 no-shows par semaine. Des tables vides, du gaspillage, du chiffre d'affaires qui s'evapore. Et vous n'avez pas le temps d'appeler chacun pour confirmer.</p>
+          <div class="pain-cost">Cout estime : 600-1.200 EUR/mois de CA perdu</div>
+        </div>
+      </div>
+      <div class="pain-item fu">
+        <div class="pain-num">3</div>
+        <div>
+          <h3>Les commandes fournisseurs a l'instinct</h3>
+          <p>Chaque matin, vous ouvrez le frigo, vous estimez, vous commandez au feeling. Trop de stock ? Gaspillage. Pas assez ? Rupture en plein service.</p>
+          <div class="pain-cost">Cout estime : 10% de votre CA en gaspillage</div>
+        </div>
+      </div>
+      <div class="pain-item fu">
+        <div class="pain-num">4</div>
+        <div>
+          <h3>Une reputation en ligne qui stagne</h3>
+          <p>Vos clients laissent des avis. Vous ne repondez pas parce que vous n'avez pas le temps. Les avis negatifs restent sans reponse. Votre note Google descend doucement.</p>
+          <div class="pain-cost">Chaque 0.1 point perdu sur Google = -5% de nouveaux clients</div>
+        </div>
+      </div>
+      <div class="pain-item fu">
+        <div class="pain-num">5</div>
+        <div>
+          <h3>Zero visibilite sur les reseaux sociaux</h3>
+          <p>Vous savez qu'il faut poster sur Instagram. Mais entre le service, la gestion et la fatigue, les reseaux passent en dernier. Vos concurrents, eux, postent tous les jours.</p>
+          <div class="pain-cost">Clients invisibles = clients perdus au profit du concurrent d'en face</div>
+        </div>
+      </div>
+      <div class="pain-item fu">
+        <div class="pain-num">6</div>
+        <div>
+          <h3>Tout repose sur vous</h3>
+          <p>Si vous etes malade, en vacances ou simplement fatigue, tout s'arrete. Votre business ne tourne que quand VOUS tournez. Ce n'est pas un business, c'est un job.</p>
+          <div class="pain-cost">L'enjeu reel : liberte vs. esclavage operationnel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="sec-in sec-center">
+    <div class="sec-tag fu">Notre approche</div>
+    <h2 class="sec-h fu">On ne vend pas des outils.<br>On resout <em style="font-family:var(--serif);color:var(--orange)">vos</em> problemes.</h2>
+    <p class="sec-p fu">Chaque business est unique. C'est pour ca qu'on commence toujours par comprendre le votre avant de proposer quoi que ce soit.</p>
+  </div>
+  <div class="sec-in">
+    <div class="approach-grid">
+      <div class="approach-card fu">
+        <div class="approach-step">Etape 01 &mdash; Diagnostic</div>
+        <h3>On ecoute, on observe, on comprend</h3>
+        <p>On vient chez vous. On regarde comment vous travaillez. On identifie exactement ou vous perdez du temps et de l'argent. Pas de questionnaire generique : une analyse de VOTRE realite.</p>
+      </div>
+      <div class="approach-card fu">
+        <div class="approach-step">Etape 02 &mdash; Solution sur mesure</div>
+        <h3>On construit ce dont vous avez besoin</h3>
+        <p>Pas de pack pre-fabrique impose. Si votre probleme principal c'est les commandes fournisseurs, on commence par la. Si c'est le telephone, on commence par la. Votre priorite = notre priorite.</p>
+      </div>
+      <div class="approach-card fu">
+        <div class="approach-step">Etape 03 &mdash; Accompagnement</div>
+        <h3>On reste a vos cotes</h3>
+        <p>On ne disparait pas apres l'installation. On ajuste, on optimise, on forme votre equipe. Chaque mois, on mesure les resultats ensemble et on ameliore le systeme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions-bg" id="solutions">
+  <div class="sec-in">
+    <div class="sec-tag fu">Ce qu'on sait faire</div>
+    <h2 class="sec-h fu">Des solutions concretes pour des problemes concrets</h2>
+    <p class="sec-p fu">Tout ce qu'on construit est personnalise a votre etablissement. Pas de template, pas de copier-coller.</p>
+    <div class="sol-grid">
+      <div class="sol-card fu">
+        <div class="sol-icon">&#128172;</div>
+        <h3>Assistant client intelligent</h3>
+        <p>Un assistant WhatsApp et Instagram qui repond a vos clients en 3 secondes, 24h/24. Il connait votre menu, vos horaires, vos allergenes. Il prend les reservations et confirme instantanement.</p>
+        <div class="sol-tag">WhatsApp &bull; Instagram &bull; 24/7</div>
+      </div>
+      <div class="sol-card fu">
+        <div class="sol-icon">&#128197;</div>
+        <h3>Gestion des reservations automatisee</h3>
+        <p>Les clients reservent par message. Le systeme verifie les disponibilites, confirme, et envoie des rappels automatiques. Vos no-shows baissent de 40 a 60%.</p>
+        <div class="sol-tag">Reservations &bull; Rappels &bull; Anti no-show</div>
+      </div>
+      <div class="sol-card fu">
+        <div class="sol-icon">&#128230;</div>
+        <h3>Commandes fournisseurs intelligentes</h3>
+        <p>Chaque matin, vous recevez une recommandation de commande basee sur vos ventes et votre stock. Vous validez en un message. Les commandes partent automatiquement a chaque fournisseur.</p>
+        <div class="sol-tag">Stock &bull; Fournisseurs &bull; Anti-gaspillage</div>
+      </div>
+      <div class="sol-card fu">
+        <div class="sol-icon">&#11088;</div>
+        <h3>Reputation en ligne geree par l'IA</h3>
+        <p>Chaque avis Google recoit une reponse personnalisee dans l'heure. Les avis positifs sont valorises, les negatifs sont geres avec diplomatie. Votre note monte naturellement.</p>
+        <div class="sol-tag">Avis Google &bull; E-reputation &bull; Auto</div>
+      </div>
+      <div class="sol-card fu">
+        <div class="sol-icon">&#128241;</div>
+        <h3>Reseaux sociaux pilotes par l'IA</h3>
+        <p>Des posts crees automatiquement chaque semaine, adaptes a votre actualite et a votre ton. Vous validez, on publie. Votre presence en ligne ne s'arrete plus jamais.</p>
+        <div class="sol-tag">Instagram &bull; Facebook &bull; Contenu auto</div>
+      </div>
+      <div class="sol-card fu">
+        <div class="sol-icon">&#128202;</div>
+        <h3>Et tout ce dont vous avez besoin</h3>
+        <p>Marketing SMS, fidélisation, suivi de performance, automatisation administrative... Si votre probleme peut etre resolu avec l'IA, on le construit pour vous. Sur mesure.</p>
+        <div class="sol-tag">Sur mesure &bull; Illimite &bull; A votre image</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section>
+  <div class="sec-in sec-center">
+    <div class="sec-tag fu">Resultats observes</div>
+    <h2 class="sec-h fu">Des chiffres, pas des promesses</h2>
+    <p class="sec-p fu">Ce que constatent les etablissements que nous accompagnons, des le premier mois.</p>
+    <div class="results-row">
+      <div class="res-card fu"><div class="res-num">-88%</div><div class="res-label">de temps passe au telephone</div></div>
+      <div class="res-card fu"><div class="res-num">-70%</div><div class="res-label">de no-shows clients</div></div>
+      <div class="res-card fu"><div class="res-num">100%</div><div class="res-label">des avis Google repondus</div></div>
+      <div class="res-card fu"><div class="res-num">+37%</div><div class="res-label">de reservations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENCE -->
+<section class="diff">
+  <div class="sec-in">
+    <div class="diff-grid">
+      <div>
+        <div class="sec-tag fu">Ce qui nous differencie</div>
+        <h2 class="sec-h fu">Pourquoi nous, et pas un logiciel en ligne ?</h2>
+        <div class="diff-list">
+          <div class="diff-item fu">
+            <div class="diff-check">&#10003;</div>
+            <div>
+              <h4>Sur mesure, pas sur etagere</h4>
+              <p>Les logiciels generiques vous demandent de vous adapter a eux. Nous, on s'adapte a vous. Votre menu, vos horaires, votre facon de travailler.</p>
+            </div>
+          </div>
+          <div class="diff-item fu">
+            <div class="diff-check">&#10003;</div>
+            <div>
+              <h4>Un humain, pas un chatbot de support</h4>
+              <p>Vous avez un interlocuteur dedie qui connait votre business. Pas un ticket de support qui met 72h a repondre.</p>
+            </div>
+          </div>
+          <div class="diff-item fu">
+            <div class="diff-check">&#10003;</div>
+            <div>
+              <h4>Resultats mesurables chaque mois</h4>
+              <p>On vous envoie un rapport clair : combien de temps economise, combien de reservations gerees, combien de no-shows evites. Si les resultats ne sont pas la, vous ne payez pas.</p>
+            </div>
+          </div>
+          <div class="diff-item fu">
+            <div class="diff-check">&#10003;</div>
+            <div>
+              <h4>On evolue avec vous</h4>
+              <p>Votre business change ? On adapte les solutions. Nouveau menu ? Nouvelle carte ? Nouveau service ? On met a jour en 24h.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diff-quote fu">
+        <blockquote>Depuis qu'on travaille avec Automa, je ne decroche plus pendant le service. Les reservations tombent toutes seules, les rappels sont envoyes automatiquement, et ma note Google est passee de 4.1 a 4.5. C'est comme avoir un employe supplementaire qui ne dort jamais.</blockquote>
+        <cite>Marie D. &mdash; Gerante, Le Petit Bistrot</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="pricing">
+  <div class="sec-in sec-center">
+    <div class="sec-tag fu">Investissement</div>
+    <h2 class="sec-h fu">Moins cher qu'un employe.<br>Plus fiable qu'un stagiaire.</h2>
+    <p class="sec-p fu">Premier mois offert sur chaque formule. Vous voyez les resultats avant de payer.</p>
+    <div class="price-grid">
+      <div class="pr-card fu">
+        <div class="pr-name">Essentiel</div>
+        <div class="pr-desc">Pour commencer l'automatisation</div>
+        <div class="pr-price">300<span> EUR</span></div>
+        <div class="pr-per">par mois, sans engagement</div>
+        <ul class="pr-feats">
+          <li><span class="ck">&#10003;</span>Diagnostic initial offert</li>
+          <li><span class="ck">&#10003;</span>Assistant WhatsApp / Instagram</li>
+          <li><span class="ck">&#10003;</span>Reponses aux avis Google</li>
+          <li><span class="ck">&#10003;</span>Reporting mensuel</li>
+          <li><span class="ck">&#10003;</span>Support 2h/mois</li>
+        </ul>
+        <a href="#contact" class="pr-btn pr-btn-out">Commencer</a>
+      </div>
+      <div class="pr-card feat fu">
+        <div class="pr-badge">Recommande</div>
+        <div class="pr-name">Business</div>
+        <div class="pr-desc">L'accompagnement complet</div>
+        <div class="pr-price">500<span> EUR</span></div>
+        <div class="pr-per">par mois, sans engagement</div>
+        <ul class="pr-feats">
+          <li><span class="ck">&#10003;</span>Tout le pack Essentiel</li>
+          <li><span class="ck">&#10003;</span>Reservations automatiques</li>
+          <li><span class="ck">&#10003;</span>Rappels anti no-show</li>
+          <li><span class="ck">&#10003;</span>Reseaux sociaux assistes IA</li>
+          <li><span class="ck">&#10003;</span>Solutions sur mesure incluses</li>
+          <li><span class="ck">&#10003;</span>Accompagnement mensuel</li>
+        </ul>
+        <a href="#contact" class="pr-btn pr-btn-fill">Essai gratuit 30 jours</a>
+      </div>
+      <div class="pr-card fu">
+        <div class="pr-name">Premium</div>
+        <div class="pr-desc">Pour les PME ambitieuses</div>
+        <div class="pr-price">800<span> EUR</span></div>
+        <div class="pr-per">par mois, sans engagement</div>
+        <ul class="pr-feats">
+          <li><span class="ck">&#10003;</span>Tout le pack Business</li>
+          <li><span class="ck">&#10003;</span>Commandes fournisseurs IA</li>
+          <li><span class="ck">&#10003;</span>Marketing email/SMS auto</li>
+          <li><span class="ck">&#10003;</span>Dashboard analytics</li>
+          <li><span class="ck">&#10003;</span>Formation equipe 1h/mois</li>
+          <li><span class="ck">&#10003;</span>Support prioritaire illimite</li>
+        </ul>
+        <a href="#contact" class="pr-btn pr-btn-out">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div style="padding:0 24px">
+<div class="cta-box" id="contact">
+  <h2>Votre premier diagnostic est <em>gratuit</em>.</h2>
+  <p>On analyse votre quotidien, on identifie vos opportunites d'automatisation, et on vous montre exactement ce que l'IA peut faire pour vous. 15 minutes, zero engagement.</p>
+  <a href="https://wa.me/33XXXXXXXXX?text=Bonjour%2C%20je%20souhaite%20un%20diagnostic%20gratuit%20pour%20mon%20%C3%A9tablissement" class="btn-p" target="_blank">Demander mon diagnostic gratuit &rarr;</a>
+</div>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-copy">&copy; 2026 Automa. Solutions IA sur mesure pour PME.</div>
+    <div class="foot-links">
+      <a href="#">Mentions legales</a>
+      <a href="mailto:contact@automa-agency.fr">contact@automa-agency.fr</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/33XXXXXXXXX?text=Bonjour%2C%20je%20souhaite%20un%20diagnostic%20gratuit%20pour%20mon%20%C3%A9tablissement" class="wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.5.5 0 00.606.606l6.1-1.345A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.875 0-3.654-.508-5.19-1.44l-.372-.222-3.857.85.864-3.781-.244-.388A9.71 9.71 0 012.25 12c0-5.376 4.374-9.75 9.75-9.75S21.75 6.624 21.75 12s-4.374 9.75-9.75 9.75z"/></svg></a>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fu').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>

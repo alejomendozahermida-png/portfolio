@@ -1,0 +1,104 @@
+{
+  "project_meta": {
+    "title": "Alejandro Mendoza Hermida - Premium Portfolio",
+    "theme": "DARK",
+    "archetype": "Archetype 5 (Jewel & Luxury)",
+    "vibe": "Dark premium editorial, Apple-style mockups, deep fluid gradients"
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["300", "500", "700"],
+      "letter_spacing": "tracking-tight",
+      "usage": "Use font-light for elegance, font-medium for emphasis. Massive text scales up to text-6xl for hero."
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "letter_spacing": "tracking-normal",
+      "usage": "Clean, highly legible sans-serif for descriptions and cards."
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Outfit:wght@300;500;700&display=swap"
+  },
+  "colors": {
+    "background": {
+      "base": "#05050A",
+      "surface": "rgba(255, 255, 255, 0.02)",
+      "surface_hover": "rgba(255, 255, 255, 0.05)",
+      "glass": "rgba(15, 15, 22, 0.6)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A39EBD",
+      "muted": "#6C6885"
+    },
+    "accent": {
+      "primary": "#FF5E3A",
+      "glow": "rgba(255, 94, 58, 0.2)",
+      "purple_blob": "#3D135E",
+      "navy_blob": "#0D1B42"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing Philosophy. Use massive padding for sections (py-32).",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-6 or gap-8",
+    "corners": "rounded-3xl for major cards, rounded-full for pills and buttons"
+  },
+  "visual_effects": {
+    "glassmorphism": "backdrop-blur-2xl bg-white/5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+    "glow": "Hover states on project cards should trigger a subtle drop-shadow using the accent coral color.",
+    "blobs": "Use fixed absolute divs with blur-[120px] or blur-[150px] in the background to create organic fluid gradients (mix of deep purple and navy)."
+  },
+  "motion_and_animations": {
+    "scroll_reveal": "Framer motion initial={opacity: 0, y: 30} whileInView={opacity: 1, y: 0} transition={duration: 0.8, ease: 'easeOut'}. Stagger children where applicable.",
+    "floating_mockups": "animate={{ y: [-10, 10, -10] }} transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}",
+    "hover": "Cards should slightly scale up scale: 1.02 and border transition to border-white/20.",
+    "smooth_scroll": "Must implement Lenis for momentum scrolling."
+  },
+  "components": {
+    "navigation": "Sticky top, fixed z-50. Crystal Glassmorphism style. Bilingual toggle (FR/EN) as simple text buttons. Mailto CTA button.",
+    "hero": "Massive typography. Profile photo integrated either as a floating element or inside a sleek bento card. Deep fluid blobs behind.",
+    "process": "5-step methodology. Can be a horizontal scrolling section or a vertical line with glowing dots.",
+    "projects": "Massive cards. Left side text, right side floating iPhone/Laptop mockup. Dark background inside the card with subtle glow. Project titles should be large.",
+    "skills": "Bento Grid layout (Control Room style). 4 categories. Use dense layouts within the cards, icons for each skill.",
+    "timeline": "Experience and Education. Minimalist vertical line, glowing dot for current/latest position.",
+    "contact": "Large footer section. Massive 'Let's Talk' typography. Simple mailto link wrapped in a magnetic-style glowing button."
+  },
+  "media": {
+    "profile_photo": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/c47f395a5ced9404e80075a8a52c9ea9cb6445ee3ef6e9d86a3064687f5dc852.png",
+      "description": "Cinematic portrait for the Hero section."
+    },
+    "ali_app": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/7c14f703a1333bdf9122e664618eacc6d1f0047e9b627e8aa853ac6cd8226052.png",
+      "description": "Ali Project: iPhone UI mockups to float inside the project card."
+    },
+    "wander_app": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/ce12b3fd20ef8e233c666683a92dfb9e3746506ecd3ed4406638058718e46fa7.png",
+      "description": "Wander Project: Travel app iPhone mockup."
+    },
+    "adiccion_tequila": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/7a3f13793c97576353e1e7c970a1c9f271d33368412dec24a020cf1ab47569c3.png",
+      "description": "Adiccion Tequila Project: Editorial product photography."
+    },
+    "automa_laptop": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/35b2e5ed0a17ff5d794932e0e44c8f70dc887d1ae9cd449a27f52f0e91e30fc9.png",
+      "description": "Automa Project: Laptop mockup displaying the SaaS landing page."
+    },
+    "fluid_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/e691bb13-edc5-4fb6-96ef-032bc89d8b1c/images/5c69d373c8d7e35cf332fe9077925f43e053bbabb22bb0a4e6cbff0909569956.png",
+      "description": "Optional background image texture for hero/global page wrapping."
+    }
+  },
+  "instructions_to_main_agent": [
+    "DO NOT use Inter or generic sans fonts for headings. Use the provided Google Fonts link and apply Outfit for headings and Manrope for body text.",
+    "Always wrap interactive elements with data-testid attributes.",
+    "Ensure the hero section background uses CSS radial gradients (deep purple/navy) or the provided fluid_background media URL mixed with black overlays.",
+    "Build out the language switcher (FR/EN) visually. It does not need full i18n logic since this is a frontend layout task, just state toggle.",
+    "Do not use Shadcn default gray cards. Build raw HTML/Tailwind elements with backdrop-blur-2xl, border-white/10, and bg-white/5 to achieve the Apple-style glass effect.",
+    "Implement Framer Motion for scroll reveals on EVERY major section.",
+    "Install and configure lenis (or @studio-freight/react-lenis) for smooth momentum scrolling.",
+    "Use lucide-react for all icons."
+  ]
+}
