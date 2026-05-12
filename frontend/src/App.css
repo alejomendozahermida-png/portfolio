@@ -324,3 +324,29 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* =====================================
+   PHOTO RING — SPINNING CONIC GRADIENT
+   ===================================== */
+@keyframes ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.photo-ring-gradient {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #FF5E3A 0%, #8B5CF6 28%, #06B6D4 55%, #10B981 76%, #FF5E3A 100%);
+  animation: ring-rotate 5s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =====================================
+   3D CARD — PRESERVE 3D
+   ===================================== */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}

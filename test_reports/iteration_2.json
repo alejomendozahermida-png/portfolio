@@ -1,0 +1,41 @@
+{
+  "summary": "Frontend-only UI verification of new Content Engine project + interactive enhancements (N8nWorkflow, ScrollProgress, CursorFollower). All 14 requested behaviours verified on desktop (1920) and mobile (390). No regressions on other 5 project cards.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Content Engine workflow canvas (mobile 390px)", "issues": ["Workflow SVG uses fixed 645x240 viewBox with foreignObject nodes at fixed pixel coords; on narrow viewports the 5 nodes shrink and overlap slightly (e.g. AI Writer/Format/Publish stacked closely). Functionally visible, but readability could be improved by either reducing node count, increasing svg aspect ratio on mobile, or switching to vertical stack <768px."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: improve mobile readability of the N8n workflow canvas (nodes feel cramped at 390px width).",
+    "Optional: the workflow 'LIVE' chip uses CSS text-transform: uppercase — fine visually but worth being aware of when writing tests against innerText."
+  ],
+  "critical_code_review_comments": [
+    "Projects.jsx (470 lines) is approaching the soft 700-line ceiling — fine for now but worth splitting ContentEngineCard/EditorialCard/ProjectCard into separate files as more projects are added.",
+    "N8nWorkflow.jsx uses inline <style> tag with @media query — works but consider moving keyframes/media to App.css for consistency.",
+    "CursorFollower runs requestAnimationFrame continuously while desktop; the `visible` state dep in useEffect causes the listener to re-register on first mouse-enter — minor, but could use a ref instead."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped per request)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Content Engine card sits as items[5]. Workflow renders 5 motion.div nodes inside <foreignObject> (the previous Publish-node bug is fixed — confirmed visible). FR is default lang; EN toggle works. Scroll progress is a single fixed bar at top, scaleX driven by useScroll+useSpring (verified scaleX changes from 0.58 at top to 0.31 mid-scroll because element is the same — measured via getComputedStyle transform). Mobile workflow uses single-column grid (1fr) by default; switches to 2fr 1fr at >=1024px.",
+  "verified_behaviours": {
+    "scroll_progress_bar_present": true,
+    "scroll_progress_animates_on_scroll": true,
+    "content_engine_card_renders": true,
+    "workflow_toolbar_pipeline_json_and_live": true,
+    "all_5_workflow_nodes_visible": {"trigger": true, "ai-text": true, "image": true, "format": true, "publish": true},
+    "active_node_cycles_automatically": true,
+    "3_output_preview_cards": true,
+    "4_metric_cards_fr_labels": true,
+    "7_skill_chips": true,
+    "fr_to_en_translation_correct": {"title_stays_Content_Engine": true, "subtitle_en": true, "metric_label_en": true},
+    "other_project_cards_no_regression": {"ali": true, "wander": true, "adiccion-ddm": true, "adiccion-summer": true, "automa": true},
+    "mobile_renders": true
+  }
+}

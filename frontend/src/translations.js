@@ -41,7 +41,7 @@ export const translations = {
           tag: "Product · UX · IA",
           title: "Ali",
           subtitle: "Application de santé mentale avec assistant IA",
-          description: "Ali est un projet d'application de santé mentale pensé pour rendre un premier niveau d'accompagnement plus accessible. L'idée n'est pas de remplacer les professionnels, mais de faciliter l'accès à des ressources, d'orienter l'utilisateur et de réduire la friction au premier contact.",
+          description: "Ali est une application de santé mentale conçue pour réduire la friction au premier contact avec un professionnel. Le projet part d'un constat : la majorité des personnes qui ont besoin d'aide ne franchissent jamais la première étape. L'assistant IA guide l'utilisateur, répond à ses premières questions et l'oriente vers des ressources adaptées — sans jamais prétendre remplacer un thérapeute.",
           skills: ["Réflexion produit", "Freins utilisateurs", "UX orientée simplicité", "IA responsable", "Proposition de valeur"]
         },
         {
@@ -49,7 +49,7 @@ export const translations = {
           tag: "Product · Mobile · UX",
           title: "Wander",
           subtitle: "Application de voyage inversé pour étudiants",
-          description: "Wander aide les étudiants à trouver leur prochaine destination sans passer des heures à comparer. L'utilisateur indique ses dates, son budget et son humeur ; l'app analyse les options et propose des destinations adaptées.",
+          description: "Wander inverse la logique des apps de voyage. Au lieu de parcourir des listes infinies, l'utilisateur entre trois paramètres — dates, budget, humeur — et l'app recommande des destinations parfaitement adaptées. L'objectif : transformer une décision complexe et paralysante en expérience fluide et rapide, spécialement pensée pour les étudiants.",
           skills: ["Product thinking", "Compréhension utilisateur", "Proposition de valeur", "Logique de recommandation", "UX mobile décision"]
         },
         {
@@ -57,7 +57,7 @@ export const translations = {
           tag: "Branding · Direction artistique",
           title: "Adicción Tequila",
           subtitle: "Édition Día de Muertos",
-          description: "Projet de branding autour d'une édition spéciale Día de Muertos. Le travail a porté sur le contexte culturel, les références visuelles, l'univers de marque, le packaging et plusieurs propositions de bouteilles.",
+          description: "Direction artistique d'une édition collector Día de Muertos. Travail approfondi sur les codes visuels de la fête des morts mexicaine et leur traduction en univers de marque premium : contexte culturel, motifs floraux, couleurs saturées. Plusieurs propositions développées, du prototype en argile jusqu'à la direction graphique finale.",
           skills: ["Direction artistique", "Branding produit", "Storytelling culturel", "Recherche visuelle", "Cohérence marque"]
         },
         {
@@ -65,7 +65,7 @@ export const translations = {
           tag: "Branding · Lifestyle",
           title: "Adicción Tequila",
           subtitle: "Collection été",
-          description: "Exploration d'un territoire plus lifestyle : tequila, plage, soleil, matière transparente et imaginaire premium. L'objectif est de tester comment une marque peut décliner son univers selon les saisons.",
+          description: "Exploration d'un territoire lifestyle estival pour décliner l'univers Adicción Tequila selon les saisons. Tequila, plage, soleil couchant, matière transparente — l'ambiance est légère et premium. Ce projet explore comment une marque à identité forte peut adapter son ton et ses codes visuels sans perdre la cohérence de son territoire.",
           skills: ["Direction artistique", "Branding saisonnier", "Photographie produit", "Storytelling visuel"]
         },
         {
@@ -73,8 +73,22 @@ export const translations = {
           tag: "B2B · IA · Growth",
           title: "Automa",
           subtitle: "Agence IA pour PME",
-          description: "Automa accompagne les PME dans l'automatisation de leurs tâches marketing, commerciales et opérationnelles grâce à l'IA. Travail sur le positionnement, la landing page, la prospection, le copywriting et les workflows.",
+          description: "Automa est une agence IA que j'ai co-fondée pour aider les PME françaises à automatiser leurs processus. En moins de 2 mois : offre B2B complète, landing page, scripts de prospection et workflows n8n + Claude API. J'ai géré l'intégralité du marketing — copywriting, tests d'angles de conversion, analyse des KPIs d'acquisition (CTR, CPC, CPL, ROAS).",
           skills: ["Construction d'offre", "Prospection B2B", "Copywriting", "Landing page", "IA appliquée au marketing", "Test & learn"]
+        },
+        {
+          id: "content-engine",
+          tag: "Automation · IA · n8n",
+          title: "Content Engine",
+          subtitle: "Pipeline IA d'automatisation de contenu B2B",
+          description: "Une usine de contenu autonome construite sur n8n qui transforme une simple thématique en publications multi-canal. Le pipeline orchestre Claude pour la rédaction, GPT Image pour les visuels et programme automatiquement les sorties (blog, LinkedIn, Instagram). Conçu pour des PME qui veulent une présence constante sans dédier d'équipe. Chaque étape — recherche, ton de marque, génération, validation, publication — est paramétrable via une interface no-code.",
+          skills: ["n8n workflows", "Claude & GPT API", "GPT Image", "Prompt engineering", "Brand voice as a system", "Multi-channel publishing", "No-code orchestration"],
+          metrics: [
+            { value: "12+", label: "publications / semaine" },
+            { value: "85%", label: "temps gagné" },
+            { value: "4", label: "canaux automatisés" },
+            { value: "0", label: "intervention manuelle" }
+          ]
         }
       ]
     },
@@ -232,7 +246,7 @@ export const translations = {
           tag: "Product · UX · AI",
           title: "Ali",
           subtitle: "Mental health app with AI assistant",
-          description: "Ali is a mental health application designed to make a first level of support more accessible. The idea is not to replace professionals, but to facilitate access to resources, guide users, and reduce friction at first contact.",
+          description: "Ali is a mental health app designed to reduce friction at the first contact with a professional. The idea starts from a simple observation: most people who need help never take the first step. The AI assistant guides the user, answers their initial questions, and directs them to appropriate resources — without ever claiming to replace a therapist.",
           skills: ["Product thinking", "User friction understanding", "Simplicity-focused UX", "Responsible AI", "Value proposition"]
         },
         {
@@ -240,7 +254,7 @@ export const translations = {
           tag: "Product · Mobile · UX",
           title: "Wander",
           subtitle: "Reverse travel app for students",
-          description: "Wander helps students find their next destination without spending hours comparing options. The user inputs their dates, budget, and mood; the app analyzes the options and suggests tailored destinations.",
+          description: "Wander inverts the logic of travel apps. Instead of scrolling through endless lists, the user enters three parameters — dates, budget, mood — and the app recommends perfectly tailored destinations. The goal: turn a complex, paralyzing decision into a smooth, fast experience, specifically designed for students.",
           skills: ["Product thinking", "User understanding", "Clear value proposition", "Recommendation logic", "Decision-focused UX"]
         },
         {
@@ -248,7 +262,7 @@ export const translations = {
           tag: "Branding · Art Direction",
           title: "Adicción Tequila",
           subtitle: "Día de Muertos edition",
-          description: "Branding project for a special Día de Muertos edition. The work focused on cultural context, visual references, brand universe, packaging, and several bottle concepts.",
+          description: "Art direction for a Día de Muertos collector edition. Deep work on the visual codes of the Mexican celebration and their translation into a premium brand universe: cultural context, floral motifs, saturated colors. Multiple concepts developed, from clay prototype to final graphic direction.",
           skills: ["Art direction", "Product branding", "Cultural storytelling", "Visual research", "Brand consistency"]
         },
         {
@@ -256,7 +270,7 @@ export const translations = {
           tag: "Branding · Lifestyle",
           title: "Adicción Tequila",
           subtitle: "Summer collection",
-          description: "Exploration of a more lifestyle territory: tequila, beach, sun, transparent material, and premium imagination. The goal is to test how a brand can adapt its universe across seasons.",
+          description: "Exploration of a summer lifestyle territory for Adicción Tequila. Tequila, beach, setting sun, transparent material — the mood is light and premium. This project explores how a brand with a strong identity can adapt its tone and visual codes without losing the coherence of its territory.",
           skills: ["Art direction", "Seasonal branding", "Product photography", "Visual storytelling"]
         },
         {
@@ -264,8 +278,22 @@ export const translations = {
           tag: "B2B · AI · Growth",
           title: "Automa",
           subtitle: "AI agency for SMEs",
-          description: "Automa helps SMEs automate their marketing, sales, and operational tasks using AI. Work on positioning, landing page, B2B prospecting, copywriting, and workflows.",
+          description: "Automa is an AI agency I co-founded to help French SMEs automate their processes. In under 2 months: complete B2B offer, landing page, prospecting scripts, and n8n + Claude API workflows. I managed all the marketing — copywriting, conversion angle testing, acquisition KPI analysis (CTR, CPC, CPL, ROAS).",
           skills: ["Offer building", "B2B prospecting", "Copywriting", "Landing page", "Applied AI marketing", "Test & learn"]
+        },
+        {
+          id: "content-engine",
+          tag: "Automation · AI · n8n",
+          title: "Content Engine",
+          subtitle: "AI content automation pipeline for B2B",
+          description: "An autonomous content factory built on n8n that turns a single topic into multi-channel publications. The pipeline orchestrates Claude for copywriting, GPT Image for visuals, and automatically schedules outputs (blog, LinkedIn, Instagram). Designed for SMEs that want consistent presence without a dedicated team. Every step — research, brand voice, generation, review, publishing — is configurable through a no-code interface.",
+          skills: ["n8n workflows", "Claude & GPT API", "GPT Image", "Prompt engineering", "Brand voice as a system", "Multi-channel publishing", "No-code orchestration"],
+          metrics: [
+            { value: "12+", label: "posts / week" },
+            { value: "85%", label: "time saved" },
+            { value: "4", label: "automated channels" },
+            { value: "0", label: "manual touch" }
+          ]
         }
       ]
     },

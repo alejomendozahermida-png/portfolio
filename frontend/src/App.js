@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
+import { ScrollProgress, CursorFollower } from './components/Interactive';
 import './App.css';
 
 export const LangContext = createContext({ lang: 'fr', setLang: () => {}, t: {} });
@@ -26,6 +27,8 @@ function App() {
   return (
     <LangContext.Provider value={{ lang, setLang, t }}>
       <div className="app-wrapper">
+        <ScrollProgress />
+        <CursorFollower />
         <div className="blob blob-1" />
         <div className="blob blob-2" />
         <div className="blob blob-3" />
