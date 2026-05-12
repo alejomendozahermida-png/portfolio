@@ -42,6 +42,26 @@ Assets: /app/frontend/public/assets/ (profile, ali, wander, adiccion, automa)
 
 ## Ce qui a été implémenté
 
+### v1.4 — Outils + Expérience séparée (12 mai 2026)
+
+**Nouvelle section Outils :**
+- [x] Composant `ToolsCarousel.jsx` — carrousel infini horizontal avec 14 logos d'outils
+- [x] Logos chargés via simple-icons CDN (jsdelivr) + coloration CSS `mask`
+- [x] Outils inclus : n8n, Claude, OpenAI, Google Ads, Meta Ads, Figma, Notion, LinkedIn, Canva, HubSpot, Mailchimp, Google Analytics, Slack, Webflow
+- [x] Au repos : gris violet uniforme ; au hover : couleur de marque + lift + glow + bordure colorée
+- [x] Animation marquee linéaire 40s avec mask gradient sur les bords
+- [x] Section insérée entre Skills et Experience
+
+**Section Parcours refactorisée :**
+- [x] Split en deux colonnes : "Expériences professionnelles" (3 items) + "Formations" (3 items)
+- [x] Chaque colonne a son icône, titre et couleur d'accent dédiés (cyan pour pro, violet pour formation)
+- [x] Layout 2 colonnes desktop / stacked mobile
+
+**Scroll natif rétabli :**
+- [x] Suppression de Lenis (conflits avec wheel events + StrictMode)
+- [x] `scroll-behavior: smooth` CSS pour les ancres
+- [x] `prefers-reduced-motion` respecté
+
 ### v1.3 — Content Engine + Interactivité (12 mai 2026)
 
 **Nouveau projet ajouté : Content Engine**

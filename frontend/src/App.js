@@ -6,6 +6,7 @@ import About from './components/About';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
+import ToolsCarousel from './components/ToolsCarousel';
 import Contact from './components/Contact';
 import { ScrollProgress, CursorFollower } from './components/Interactive';
 import './App.css';
@@ -30,6 +31,7 @@ function App() {
           <div id="about"><About /></div>
           <div id="projects"><Projects /></div>
           <div id="skills"><Skills /></div>
+          <div id="tools"><ToolsCarousel /></div>
           <div id="experience"><Experience /></div>
           <div id="contact"><Contact /></div>
         </main>

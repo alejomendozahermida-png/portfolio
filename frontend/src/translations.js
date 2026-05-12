@@ -132,6 +132,8 @@ export const translations = {
       sectionLabel: "Parcours",
       sectionTitle: "Formation & expériences",
       types: { education: "Formation", job: "Expérience", project: "Projet" },
+      jobsTitle: "Expériences professionnelles",
+      educationTitle: "Formations",
       items: [
         {
           type: "education",
@@ -202,6 +204,11 @@ export const translations = {
       linkedin: "alejandro-mendoza-hermida",
       cta: "Envoyer un email",
       linkedinCta: "Voir LinkedIn"
+    },
+    tools: {
+      sectionLabel: "Outils",
+      sectionTitle: "Mon stack au quotidien",
+      subtitle: "Les logiciels et plateformes que j'utilise pour concevoir, automatiser et faire grandir des projets."
     }
   },
   en: {
@@ -337,6 +344,8 @@ export const translations = {
       sectionLabel: "Background",
       sectionTitle: "Education & Experience",
       types: { education: "Education", job: "Experience", project: "Project" },
+      jobsTitle: "Professional experience",
+      educationTitle: "Education",
       items: [
         {
           type: "education",
@@ -407,6 +416,11 @@ export const translations = {
       linkedin: "alejandro-mendoza-hermida",
       cta: "Send an email",
       linkedinCta: "View LinkedIn"
+    },
+    tools: {
+      sectionLabel: "Tools",
+      sectionTitle: "My daily stack",
+      subtitle: "The software and platforms I use to design, automate, and grow projects."
     }
   }
 };
