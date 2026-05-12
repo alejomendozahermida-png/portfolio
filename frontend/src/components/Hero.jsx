@@ -18,7 +18,7 @@ export default function Hero() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '80px', paddingBottom: '60px', position: 'relative', zIndex: 10 }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '80px', paddingBottom: '80px', position: 'relative', zIndex: 10 }}>
       <div className="container-main" style={{ width: '100%' }}>
         <div className="hero-grid" style={{ display: 'grid', gap: '48px', alignItems: 'center' }}>
 

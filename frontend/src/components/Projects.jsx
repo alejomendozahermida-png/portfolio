@@ -206,7 +206,7 @@ export default function Projects() {
               <img
                 src="/assets/automa/automa-logo.png"
                 alt="Automa logo"
-                style={{ height: '40px', objectFit: 'contain', filter: 'brightness(1.1)' }}
+                style={{ height: '52px', objectFit: 'contain', filter: 'brightness(1.1)' }}
               />
               <LaptopMockup />
             </div>
