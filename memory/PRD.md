@@ -42,6 +42,27 @@ Assets: /app/frontend/public/assets/ (profile, ali, wander, adiccion, automa)
 
 ## Ce qui a été implémenté
 
+### v1.3 — Content Engine + Interactivité (12 mai 2026)
+
+**Nouveau projet ajouté : Content Engine**
+- [x] Pipeline IA d'automatisation de contenu B2B avec n8n
+- [x] Composant `N8nWorkflow.jsx` — visualisation interactive avec 5 nœuds animés (Trigger, AI Writer, AI Image, Format, Publish)
+- [x] Chemins bezier SVG animés avec stroke-dasharray + paquets de données en mouvement (`animateMotion`)
+- [x] Toolbar n8n-style (`content-pipeline.json` + indicateur LIVE)
+- [x] Cycle d'état actif automatique sur les nœuds (toutes les 1,4s)
+- [x] 3 cards d'output preview (LinkedIn, Blog, Visual)
+- [x] 4 KPI metric cards (12+ publications/sem, 85% temps gagné, 4 canaux, 0 manuel)
+- [x] Card full-bleed avec dégradé multicolor + dots flottants décoratifs
+
+**Interactivité globale ajoutée :**
+- [x] `ScrollProgress` — barre de progression de scroll en haut (tricolor gradient FF5E3A→8B5CF6→06B6D4)
+- [x] `CursorFollower` — curseur personnalisé desktop qui s'agrandit sur les éléments interactifs
+
+### v1.2 — Hero & Projets améliorés (12 mai 2026)
+- [x] Photo de profil avec anneau gradient conique animé + halo pulsant + 2 anneaux orbitaux
+- [x] Effets 3D tilt sur toutes les cartes de projets
+- [x] Descriptions de projets étendues (FR/EN) avec contexte produit/marketing
+
 ### v1.1 — CV Intégration (12 mai 2026)
 
 **Section Parcours mise à jour avec données réelles du CV :**
@@ -56,14 +77,15 @@ Assets: /app/frontend/public/assets/ (profile, ali, wander, adiccion, automa)
 **Sections :**
 - [x] **Hero** : Photo réelle, nom (Outfit font 6rem), badge alternance, chips info, CTAs, floating badges animés
 - [x] **À propos** : Texte complet + 5 étapes de process (01-05)
-- [x] **Projets** (5 cartes) :
+- [x] **Projets** (6 cartes) :
   - Ali : 2 iPhone mockups CSS avec 5 screenshots en carousel rotatif
   - Wander : 2 iPhone mockups avec 4 screenshots
   - Adicción Tequila DdM : Editorial avec vraies photos bouteilles
   - Adicción Tequila Été : Editorial avec photos plage/rivage
   - Automa : Laptop mockup avec iframe landing page réelle
+  - **Content Engine : Workflow n8n animé interactif (NEW)**
 - [x] **Compétences** : Bento grid 2×2, 4 catégories + langues (FR/ES/EN)
-- [x] **Parcours** : Timeline verticale (4 items)
+- [x] **Parcours** : Timeline verticale (6 items)
 - [x] **Contact** : "Parlons-en" large, cards contact, CTAs mailto + LinkedIn
 
 **Features techniques :**

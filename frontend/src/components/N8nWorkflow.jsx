@@ -282,7 +282,8 @@ export default function N8nWorkflow({ metrics = [] }) {
             border: '1px solid rgba(255,255,255,0.07)',
             borderRadius: '14px',
             padding: '12px',
-            overflow: 'hidden',
+            overflowX: 'auto',
+            overflowY: 'hidden',
             minHeight: '280px',
           }}
         >
@@ -297,7 +298,7 @@ export default function N8nWorkflow({ metrics = [] }) {
           <svg
             viewBox="0 0 645 240"
             preserveAspectRatio="xMidYMid meet"
-            style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
+            style={{ width: '100%', minWidth: '560px', height: 'auto', display: 'block', overflow: 'visible' }}
           >
             {/* Connection paths */}
             {PATHS.map(path => (
