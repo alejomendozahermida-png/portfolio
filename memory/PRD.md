@@ -42,7 +42,16 @@ Assets: /app/frontend/public/assets/ (profile, ali, wander, adiccion, automa)
 
 ## Ce qui a été implémenté
 
-### v1.0 — MVP (12 mai 2026)
+### v1.1 — CV Intégration (12 mai 2026)
+
+**Section Parcours mise à jour avec données réelles du CV :**
+- [x] M1 Marketing & Technologies Digitales (Assas/Efrei) — badge "À VENIR" cyan
+- [x] Co-fondateur Automa (2025-présent) — badge "EN COURS" vert
+- [x] Conseiller de vente Castorama (Sept. 2025-présent) — badge "EN COURS"
+- [x] Erasmus Castilla-La Mancha (2025) — badge "1er Prix" doré avec étoile
+- [x] Vendeur sport Décathlon (2024-2025)
+- [x] Licence Administration & Échanges Internationaux (2022-2025)
+- [x] Dots timeline codés par couleur : bleu=upcoming, orange=current, blanc=passé
 
 **Sections :**
 - [x] **Hero** : Photo réelle, nom (Outfit font 6rem), badge alternance, chips info, CTAs, floating badges animés

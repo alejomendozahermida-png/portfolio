@@ -116,43 +116,62 @@ export const translations = {
     },
     experience: {
       sectionLabel: "Parcours",
-      sectionTitle: "Formation & projets",
-      types: { education: "Formation", project: "Projet" },
+      sectionTitle: "Formation & expériences",
+      types: { education: "Formation", job: "Expérience", project: "Projet" },
       items: [
         {
           type: "education",
-          year: "2024 — 2026",
-          title: "M1 Marketing & Technologies Digitales",
-          organization: "Université Paris-Panthéon-Assas",
+          year: "À partir de sept. 2026",
+          title: "M1 Marketing & Technologies Digitales (apprentissage)",
+          organization: "Paris-Panthéon-Assas / Efrei",
           location: "Paris, France",
-          description: "Master spécialisé en marketing digital, stratégie produit et technologies. Cours en data analytics, product management et IA appliquée.",
-          current: true
-        },
-        {
-          type: "project",
-          year: "2025 — 2026",
-          title: "Automa — Agence IA pour PME",
-          organization: "Projet entrepreneurial",
-          location: "Paris, France",
-          description: "Création et développement d'une agence IA : positionnement de l'offre, landing page, prospection B2B, copywriting, workflows automation.",
+          description: "Formation hybride : marketing, communication (Assas) + technologies numériques, data mining, web analytics, développement (Efrei). Rythme 2j université / 3j entreprise.",
+          upcoming: true,
           current: false
         },
         {
-          type: "project",
+          type: "job",
+          year: "2025 — présent",
+          title: "Co-fondateur — Product & Growth Marketing",
+          organization: "Automa · Agence IA pour PME françaises",
+          location: "Paris, France",
+          description: "Lancement d'une offre B2B complète (proposition de valeur, pricing, landing page, scripts) en moins de 2 mois. Tests d'angles de conversion, cold emails, optimisation du CPL. Déploiement de workflows n8n + Claude API pour automatiser la prospection. Analyse des KPIs d'acquisition (CTR, CPC, CPL, ROAS).",
+          current: true
+        },
+        {
+          type: "job",
+          year: "Sept. 2025 — présent",
+          title: "Conseiller de vente",
+          organization: "Castorama",
+          location: "Paris, France",
+          description: "Accompagnement commercial dans un magasin à fort trafic (950 clients/jour) pour des projets de rénovation complexes (panier moyen ~1 700 €). Conseil personnalisé, traitement des objections, sécurisation des décisions d'achat.",
+          current: true
+        },
+        {
+          type: "education",
+          year: "2025",
+          title: "Mobilité Erasmus — 1er prix étudiant",
+          organization: "Universidad de Castilla-La Mancha",
+          location: "Espagne",
+          description: "Marketing commerce international, négociation en environnement multiculturel. 1er prix : recommandation stratégique pour toucher la Gen Z pour une marque de bière (analyse cible, positionnement, plan d'activation, présentation à la direction).",
+          current: false
+        },
+        {
+          type: "job",
           year: "2024 — 2025",
-          title: "Projets produit & branding",
-          organization: "Ali · Wander · Adicción Tequila",
-          location: "Personnel",
-          description: "Conception d'applications mobiles, direction artistique, branding et marketing digital. Projets end-to-end de la réflexion produit à l'exécution visuelle.",
+          title: "Vendeur sport omni-commerçant",
+          organization: "Décathlon — Magasin test stratégies nationales",
+          location: "Porte de Montreuil, Paris",
+          description: "Conseil technique à 60-100 clients/jour dans un magasin pilote pour tester des stratégies commerciales nationales. Contribution directe aux feedbacks merchandising. Gestion opérationnelle du rayon.",
           current: false
         },
         {
           type: "education",
-          year: "2021 — 2024",
-          title: "Licence en Sciences de Gestion",
-          organization: "Université Paris",
-          location: "Paris, France",
-          description: "Formation en gestion, marketing, économie et stratégie d'entreprise. Initiation aux outils digitaux et à la communication.",
+          year: "2022 — 2025",
+          title: "Licence Administration & Échanges Internationaux",
+          organization: "Parcours Europe",
+          location: "France",
+          description: "Commerce international, Marketing stratégique, Économie internationale, Droit européen, Gestion de projet. 10+ travaux académiques (analyses d'entreprises, études de marché, diagnostics stratégiques). Présentations en FR / ES / EN / IT.",
           current: false
         }
       ]
@@ -288,43 +307,62 @@ export const translations = {
     },
     experience: {
       sectionLabel: "Background",
-      sectionTitle: "Education & Projects",
-      types: { education: "Education", project: "Project" },
+      sectionTitle: "Education & Experience",
+      types: { education: "Education", job: "Experience", project: "Project" },
       items: [
         {
           type: "education",
-          year: "2024 — 2026",
-          title: "M1 Marketing & Digital Technologies",
-          organization: "Université Paris-Panthéon-Assas",
+          year: "From Sept. 2026",
+          title: "M1 Marketing & Digital Technologies (apprenticeship)",
+          organization: "Paris-Panthéon-Assas / Efrei",
           location: "Paris, France",
-          description: "Specialized Master's in digital marketing, product strategy, and IT. Courses in data analytics, product management, and applied AI.",
-          current: true
-        },
-        {
-          type: "project",
-          year: "2025 — 2026",
-          title: "Automa — AI Agency for SMEs",
-          organization: "Entrepreneurial project",
-          location: "Paris, France",
-          description: "Creation and development of an AI agency: offer positioning, landing page, B2B prospecting, copywriting, automation workflows.",
+          description: "Hybrid program: marketing & communication (Assas) + digital technologies, data mining, web analytics, development (Efrei). 2 days university / 3 days company rhythm.",
+          upcoming: true,
           current: false
         },
         {
-          type: "project",
+          type: "job",
+          year: "2025 — present",
+          title: "Co-founder — Product & Growth Marketing",
+          organization: "Automa · AI Agency for French SMEs",
+          location: "Paris, France",
+          description: "Launched a comprehensive B2B offer (value prop, pricing, landing page, scripts) in under 2 months. Tested conversion angles, cold emails, optimized CPL. Deployed n8n + Claude API workflows to automate prospecting. Tracked acquisition KPIs (CTR, CPC, CPL, ROAS).",
+          current: true
+        },
+        {
+          type: "job",
+          year: "Sept. 2025 — present",
+          title: "Sales Advisor",
+          organization: "Castorama",
+          location: "Paris, France",
+          description: "Commercial support in a high-traffic store (950 customers/day) for complex renovation projects (avg basket ~€1,700). Personalized advice, objection handling, and securing purchase decisions.",
+          current: true
+        },
+        {
+          type: "education",
+          year: "2025",
+          title: "Erasmus Exchange — 1st Prize",
+          organization: "Universidad de Castilla-La Mancha",
+          location: "Spain",
+          description: "International marketing, multicultural negotiation. 1st prize: strategic recommendation to reach Gen Z for a beer brand (target analysis, positioning, activation plan, presentation to management).",
+          current: false
+        },
+        {
+          type: "job",
           year: "2024 — 2025",
-          title: "Product & branding projects",
-          organization: "Ali · Wander · Adicción Tequila",
-          location: "Personal",
-          description: "Mobile app design, art direction, branding and digital marketing. End-to-end projects from product thinking to visual execution.",
+          title: "Sports Sales Associate",
+          organization: "Décathlon — National Strategies Pilot Store",
+          location: "Porte de Montreuil, Paris",
+          description: "Technical advice to 60-100 customers/day in a pilot store testing national commercial strategies. Direct contribution to merchandising feedback. Department operations management.",
           current: false
         },
         {
           type: "education",
-          year: "2021 — 2024",
-          title: "Bachelor in Management Sciences",
-          organization: "Université Paris",
-          location: "Paris, France",
-          description: "Training in management, marketing, economics and business strategy. Introduction to digital tools and communication.",
+          year: "2022 — 2025",
+          title: "Bachelor in Administration & International Affairs",
+          organization: "European Pathway",
+          location: "France",
+          description: "International trade, strategic marketing, international economics, European law, project management. 10+ academic projects (company analyses, market studies, strategic diagnostics). Presentations in FR / ES / EN / IT.",
           current: false
         }
       ]
