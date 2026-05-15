@@ -1,9 +1,16 @@
-import React, { useContext, useRef, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { CheckCircle, ArrowUpRight } from 'lucide-react';
+import React, { useContext, useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { WordReveal } from './Interactive';
+import { PhotoGallery } from './PhotoGallery';
 import { LangContext } from '../App';
-import { IPhoneMockup, LaptopMockup } from './Mockups';
-import N8nWorkflow from './N8nWorkflow';
+import { IPhoneMockup } from './Mockups';
+import ContentPipeline from './ContentPipeline';
+import { ContainerScroll } from './ContainerScroll';
+import {
+  Layers, Zap, TrendingUp, Pen, Edit3, Users, Target,
+  BarChart2, BookOpen, Monitor, Briefcase, Camera, Lightbulb,
+  Cpu, MessageSquare, FlaskConical,
+} from 'lucide-react';
 
 const aliScreenshots = [
   '/assets/ali/ali-home-emotional-sanctuary.png',
@@ -20,360 +27,643 @@ const wanderScreenshots = [
   '/assets/wander/wander-final-three-results.png',
 ];
 
-/* ——— 3D Tilt hook ——— */
-function useTilt(intensity = 5) {
-  const ref = useRef(null);
+/* ——— Staggered duo composition ——— */
+// Flow-based layout: no absolute positioning, no overflow bleed.
+// Overlap via negative marginLeft, vertical offset via marginBottom on the back phone.
+// framer-motion composes rotateX/Y/Z with the animated `y` correctly.
+const PHONE_ROTATE = { rotateX: 7, rotateY: 13, rotateZ: -3 };
 
-  const onMouseMove = useCallback((e) => {
-    const el = ref.current;
-    if (!el || window.innerWidth < 900) return;
-    const { left, top, width, height } = el.getBoundingClientRect();
-    const x = (e.clientX - left) / width;
-    const y = (e.clientY - top) / height;
-    const rotX = (y - 0.5) * -intensity;
-    const rotY = (x - 0.5) * intensity;
-    el.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.012, 1.012, 1.012)`;
-    el.style.transition = 'transform 0.08s ease';
-  }, [intensity]);
+function PhoneDuo({ front, back }) {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'flex-end',
+      justifyContent: 'center',
+    }}>
+      {/* Front phone — left, full size, lower */}
+      <div style={{ zIndex: 2, flexShrink: 0 }}>
+        <IPhoneMockup
+          screenshots={front}
+          delay={0}
+          extraStyle={PHONE_ROTATE}
+        />
+      </div>
 
-  const onMouseLeave = useCallback(() => {
-    if (!ref.current) return;
-    ref.current.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
-    ref.current.style.transition = 'transform 0.7s cubic-bezier(0.23,1,0.32,1)';
-  }, []);
-
-  return { ref, onMouseMove, onMouseLeave };
+      {/* Back phone — right, smaller, shifted up, overlapping */}
+      <div className="phone-duo-back" style={{
+        zIndex: 1,
+        flexShrink: 0,
+        marginLeft: '-44px',
+        marginBottom: '36px',
+        filter: 'brightness(0.48)',
+      }}>
+        <IPhoneMockup
+          screenshots={back}
+          delay={1.2}
+          extraStyle={{ ...PHONE_ROTATE, scale: 0.84 }}
+        />
+      </div>
+    </div>
+  );
 }
 
-const fadeInUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 50 },
+/* ——— Animated divider — draws left to right on scroll ——— */
+function AnimatedDivider() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.96', 'start 0.72'] });
+  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  return (
+    <motion.div ref={ref} style={{
+      height: '1px',
+      background: 'rgba(255,255,255,0.07)',
+      scaleX,
+      transformOrigin: 'left center',
+    }} />
+  );
+}
+
+/* ——— Learning block ——— */
+function LearningBlock({ text, label }) {
+  if (!text) return null;
+  return (
+    <div style={{
+      marginTop: '28px',
+      padding: '16px 20px',
+      background: 'rgba(255,94,58,0.04)',
+      borderLeft: '2px solid rgba(255,94,58,0.35)',
+      borderRadius: '0 10px 10px 0',
+    }}>
+      <p style={{
+        fontFamily: 'Manrope, sans-serif', fontSize: '10px', fontWeight: 700,
+        color: '#FF5E3A', letterSpacing: '0.1em', textTransform: 'uppercase',
+        marginBottom: '7px',
+      }}>
+        {label}
+      </p>
+      <p style={{
+        fontFamily: 'Manrope, sans-serif', fontSize: '13.5px',
+        color: '#86868b', lineHeight: 1.75, margin: 0,
+      }}>
+        {text}
+      </p>
+    </div>
+  );
+}
+
+const fadeIn = (delay = 0) => ({
+  initial: { opacity: 0, y: 32 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94], delay },
+  transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94], delay },
 });
 
-/* ——— Project accent colors per project ——— */
-const PROJECT_COLORS = {
-  'ali': { accent: '#8B5CF6', glow: 'rgba(139,92,246,0.08)' },
-  'wander': { accent: '#06B6D4', glow: 'rgba(6,182,212,0.08)' },
-  'adiccion-ddm': { accent: '#F59E0B', glow: 'rgba(245,158,11,0.08)' },
-  'adiccion-summer': { accent: '#F97316', glow: 'rgba(249,115,22,0.08)' },
-  'automa': { accent: '#FF5E3A', glow: 'rgba(255,94,58,0.08)' },
-  'content-engine': { accent: '#10B981', glow: 'rgba(16,185,129,0.1)' },
-};
+const T1 = '#f5f5f7';
+const T2 = '#86868b';
+const DIV = '1px solid rgba(255,255,255,0.07)';
 
-/* ——— Standard project card ——— */
-function ProjectCard({ project, visual, reversed = false }) {
-  const { ref, onMouseMove, onMouseLeave } = useTilt(4);
-  const colors = PROJECT_COLORS[project.id] || PROJECT_COLORS['automa'];
+/* Badge variants — muted on dark bg, cycling per index */
+/* ——— Skill icon resolver ——— */
+function resolveSkillIcon(text) {
+  const t = text.toLowerCase();
+  if (/ia|ai|claude|gpt|llm|auto|n8n|cpu|workflow/.test(t))   return Zap;
+  if (/produit|product|ux|design|layers|interface/.test(t))    return Layers;
+  if (/marketing|growth|kpi|ctr|cpc|acquisition|roas/.test(t)) return TrendingUp;
+  if (/brand|branding|direction|identit|visuel/.test(t))       return Pen;
+  if (/copy|rédac|writ|écrit|message/.test(t))                 return Edit3;
+  if (/utilisat|user|cible|frein|personas/.test(t))            return Users;
+  if (/valeur|proposition|offre|convers/.test(t))              return Target;
+  if (/mesur|analys|data|kpi|métrique|test|learn/.test(t))     return BarChart2;
+  if (/story|culturel|récit|narrat/.test(t))                   return BookOpen;
+  if (/landing|web|page|site/.test(t))                         return Monitor;
+  if (/prospect|b2b|vente|sales|commerc/.test(t))              return Briefcase;
+  if (/photo|visuel|image|campagn/.test(t))                    return Camera;
+  if (/réflexion|thinking|stratégi|problem/.test(t))           return Lightbulb;
+  if (/cohéren|consist|recherch/.test(t))                      return FlaskConical;
+  if (/communic|slack|message|conversation/.test(t))           return MessageSquare;
+  return Cpu;
+}
+
+const BADGE_VARIANTS = [
+  { bg: '#FF5E3A', color: '#fff' },
+  { bg: '#5865F2', color: '#fff' },
+  { bg: '#1a9e5f', color: '#fff' },
+  { bg: '#b07d10', color: '#fff' },
+  { bg: '#0886a8', color: '#fff' },
+  { bg: '#8344c5', color: '#fff' },
+  { bg: '#2a2a2e', color: '#aeaeb2' },
+  { bg: '#b52a2a', color: '#fff' },
+];
+
+function Badge({ children, variantIndex = 0 }) {
+  const v = BADGE_VARIANTS[variantIndex % BADGE_VARIANTS.length];
+  const Icon = resolveSkillIcon(children);
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: '5px',
+      padding: '5px 12px 5px 9px',
+      background: v.bg,
+      borderRadius: '100px',
+      fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 600,
+      color: v.color, letterSpacing: '0.01em',
+      whiteSpace: 'nowrap',
+    }}>
+      <Icon size={11} strokeWidth={2.2} style={{ flexShrink: 0, opacity: 0.85 }} />
+      {children}
+    </span>
+  );
+}
+
+function SkillPills({ skills, label }) {
+  const { t } = useContext(LangContext);
+  const heading = label || t.projects.skillsLabel;
 
   return (
-    <motion.div
-      {...fadeInUp(0)}
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      data-testid={`project-card-${project.id}`}
-      style={{
-        marginBottom: '24px',
-        overflow: 'hidden',
-        background: 'rgba(255,255,255,0.03)',
-        border: `1px solid rgba(255,255,255,0.08)`,
-        borderRadius: '24px',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
-        position: 'relative',
-        transition: `border-color 0.35s ease, box-shadow 0.35s ease`,
-      }}
-      whileHover={{ borderColor: `${colors.accent}25`, boxShadow: `0 30px 70px rgba(0,0,0,0.4), 0 0 0 1px ${colors.accent}18` }}
-    >
-      {/* Top accent line */}
-      <div style={{ position: 'absolute', top: 0, left: '40px', right: '40px', height: '1px', background: `linear-gradient(to right, transparent, ${colors.accent}50, transparent)` }} />
+    <div style={{ marginTop: '32px' }}>
+      <p style={{
+        fontFamily: 'Manrope, sans-serif', fontSize: '10px', fontWeight: 600,
+        color: '#3a3a3c', letterSpacing: '0.12em', textTransform: 'uppercase',
+        marginBottom: '14px',
+      }}>
+        {heading}
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {skills.map((s, i) => (
+          <Badge key={s} variantIndex={i}>{s}</Badge>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-      <div
-        className={`project-inner ${reversed ? 'project-reversed' : ''}`}
-        style={{ display: 'grid', gridTemplateColumns: '1fr', alignItems: 'stretch', minHeight: '500px' }}
+/* ——— App project — text + mockup ——— */
+function AppProject({ project, visual, index, reversed = false }) {
+  const { t } = useContext(LangContext);
+  return (
+    <motion.section
+      {...fadeIn(0)}
+      data-testid={`project-card-${project.id}`}
+      style={{ padding: '56px 0' }}
+    >
+      <AnimatedDivider />
+      <div style={{ paddingTop: '52px' }} />
+      <div className={`proj-row ${reversed ? 'proj-reversed' : ''}`}
+        style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '48px', alignItems: 'start' }}
       >
-        {/* Text side */}
-        <div style={{ padding: '52px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', order: reversed ? 2 : 1 }} className="project-text">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-            <span style={{ padding: '5px 14px', background: `${colors.accent}15`, border: `1px solid ${colors.accent}30`, borderRadius: '100px', fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 700, color: colors.accent, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+        {/* Text */}
+        <div className="proj-text" style={{ order: reversed ? 2 : 1 }}>
+          {/* Index + tag */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+            <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c' }}>
+              {String(index).padStart(2, '0')}
+            </span>
+            <span style={{ width: '16px', height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+            <span style={{
+              fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500,
+              color: T2, letterSpacing: '0.1em', textTransform: 'uppercase',
+            }}>
               {project.tag}
             </span>
           </div>
 
-          <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', color: '#FFFFFF', letterSpacing: '-0.04em', lineHeight: 0.95, marginBottom: '10px' }}>
+          {/* Title */}
+          <h2 style={{
+            fontFamily: 'Outfit, sans-serif', fontWeight: 700,
+            fontSize: 'clamp(2.2rem, 4vw, 3rem)',
+            color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '14px',
+          }}>
             {project.title}
           </h2>
-          <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 400, fontSize: 'clamp(1rem, 1.8vw, 1.15rem)', color: '#A39EBD', marginBottom: '22px', letterSpacing: '-0.01em' }}>
+
+          {/* Subtitle */}
+          <p style={{
+            fontFamily: 'Manrope, sans-serif', fontSize: '1rem',
+            color: T2, marginBottom: '32px', fontWeight: 400,
+          }}>
             {project.subtitle}
-          </h3>
-          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '14px', color: '#9891B0', lineHeight: 1.85, marginBottom: '28px', maxWidth: '460px' }}>
+          </p>
+
+          {/* Description */}
+          <p style={{
+            fontFamily: 'Manrope, sans-serif', fontSize: '14.5px',
+            color: '#6e6e73', lineHeight: 1.95, maxWidth: '420px',
+          }}>
             {project.description}
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-            {project.skills.map(skill => (
-              <span key={skill} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '100px', fontFamily: 'Manrope, sans-serif', fontSize: '12px', color: '#A39EBD', fontWeight: 500 }}>
-                <CheckCircle size={9} color={colors.accent} />
-                {skill}
-              </span>
-            ))}
-          </div>
+          <LearningBlock text={project.learning} label={t.projects.learningLabel} />
+
+          <SkillPills skills={project.skills} label={null} />
         </div>
 
-        {/* Visual side */}
-        <div
-          className="project-visual"
+        {/* Visual */}
+        <div className="proj-visual"
           style={{
-            background: `radial-gradient(ellipse at center, ${colors.glow} 0%, rgba(0,0,0,0.3) 70%)`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            padding: '52px 36px', minHeight: '400px',
             order: reversed ? 1 : 2,
-            position: 'relative', overflow: 'hidden',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            overflow: 'hidden',
+            paddingTop: '40px',
           }}
         >
-          {/* Grid lines decoration */}
-          <div style={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(${colors.accent}06 1px, transparent 1px), linear-gradient(90deg, ${colors.accent}06 1px, transparent 1px)`, backgroundSize: '40px 40px', pointerEvents: 'none' }} />
           {visual}
         </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 }
 
-/* ——— Editorial card ——— */
-function EditorialCard({ project, images }) {
-  const { ref, onMouseMove, onMouseLeave } = useTilt(3);
-  const colors = PROJECT_COLORS[project.id] || PROJECT_COLORS['adiccion-ddm'];
-
+/* ——— Editorial project — full-width images below text ——— */
+function EditorialProject({ project, images, index }) {
+  const { t } = useContext(LangContext);
   return (
-    <motion.div
-      {...fadeInUp(0)}
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
+    <motion.section
+      {...fadeIn(0)}
       data-testid={`project-card-${project.id}`}
-      style={{ marginBottom: '24px', overflow: 'hidden', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '24px', transformStyle: 'preserve-3d', willChange: 'transform', position: 'relative' }}
-      whileHover={{ borderColor: `${colors.accent}25`, boxShadow: `0 30px 70px rgba(0,0,0,0.4)` }}
+      style={{ padding: '56px 0 0' }}
     >
-      {/* Accent line */}
-      <div style={{ position: 'absolute', top: 0, left: '40px', right: '40px', height: '1px', background: `linear-gradient(to right, transparent, ${colors.accent}50, transparent)` }} />
-
-      {/* Header */}
-      <div style={{ padding: '44px 44px 28px' }}>
-        <span style={{ display: 'inline-block', padding: '5px 14px', background: `${colors.accent}15`, border: `1px solid ${colors.accent}30`, borderRadius: '100px', fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 700, color: colors.accent, marginBottom: '18px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {project.tag}
-        </span>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div>
-            <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', color: '#FFFFFF', letterSpacing: '-0.04em', lineHeight: 0.95, marginBottom: '8px' }}>
-              {project.title}
-            </h2>
-            <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 400, fontSize: 'clamp(1rem, 1.8vw, 1.15rem)', color: '#A39EBD' }}>
-              {project.subtitle}
-            </h3>
+      {/* Header row */}
+      <div className="proj-editorial-header"
+        style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px', marginBottom: '56px' }}
+      >
+        <div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginBottom: '20px' }}>
+            <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c', letterSpacing: '0.04em' }}>
+              {String(index).padStart(2, '0')}
+            </span>
+            <span style={{
+              fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500,
+              color: T2, letterSpacing: '0.1em', textTransform: 'uppercase',
+            }}>
+              {project.tag}
+            </span>
           </div>
-          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '14px', color: '#9891B0', lineHeight: 1.85, maxWidth: '400px' }}>
+          <h2 style={{
+            fontFamily: 'Outfit, sans-serif', fontWeight: 700,
+            fontSize: 'clamp(2.2rem, 4vw, 3rem)',
+            color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '8px',
+          }}>
+            {project.title}
+          </h2>
+          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '1rem', color: T2 }}>
+            {project.subtitle}
+          </p>
+        </div>
+        <div style={{ alignSelf: 'end' }}>
+          <p style={{
+            fontFamily: 'Manrope, sans-serif', fontSize: '14.5px',
+            color: '#6e6e73', lineHeight: 1.9, maxWidth: '480px',
+          }}>
             {project.description}
           </p>
+          <LearningBlock text={project.learning} label={t.projects.learningLabel} />
         </div>
       </div>
 
-      {/* Images */}
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${images.length}, 1fr)`, gap: '4px', margin: '0 4px 4px', borderRadius: '0 0 20px 20px', overflow: 'hidden' }}>
+      {/* Full-width images */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(${images.length}, 1fr)`,
+        gap: '3px',
+        borderRadius: '16px',
+        overflow: 'hidden',
+      }}>
         {images.map((src, i) => (
-          <motion.div
-            key={src}
-            style={{ aspectRatio: '4/5', overflow: 'hidden', background: '#0a0a16' }}
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.4 }}
-          >
+          <div key={src} style={{ aspectRatio: '3/4', overflow: 'hidden', background: '#111' }}>
             <img
               src={src}
               alt={`${project.title} ${i + 1}`}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block', transition: 'transform 0.6s cubic-bezier(0.23,1,0.32,1)' }}
-              onMouseEnter={e => e.target.style.transform = 'scale(1.06)'}
+              style={{
+                width: '100%', height: '100%',
+                objectFit: 'cover', objectPosition: 'center',
+                display: 'block',
+                transition: 'transform 0.7s cubic-bezier(0.23,1,0.32,1)',
+              }}
+              onMouseEnter={e => e.target.style.transform = 'scale(1.04)'}
               onMouseLeave={e => e.target.style.transform = 'scale(1)'}
             />
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      {/* Skills */}
-      <div style={{ padding: '24px 44px 36px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-        {project.skills.map(skill => (
-          <span key={skill} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '100px', fontFamily: 'Manrope, sans-serif', fontSize: '12px', color: '#A39EBD', fontWeight: 500 }}>
-            <CheckCircle size={9} color={colors.accent} />
-            {skill}
-          </span>
-        ))}
-      </div>
-    </motion.div>
+      {/* Skills below images */}
+      <SkillPills skills={project.skills} />
+      <div style={{ paddingBottom: '16px' }} />
+    </motion.section>
   );
 }
 
-/* ——— Special full-bleed card for the Content Engine project ——— */
-function ContentEngineCard({ project }) {
-  const { ref, onMouseMove, onMouseLeave } = useTilt(2);
-  const colors = PROJECT_COLORS['content-engine'];
+/* ——— Animated metric number ——— */
+function AnimatedMetric({ value }) {
+  const ref = useRef(null);
+  const started = useRef(false);
+  // Parse numeric + suffix: "12+" → {num: 12, suffix: "+"}, "85%" → {num: 85, suffix: "%"}
+  const match = String(value).match(/^(\d+)(.*)$/);
+  const num = match ? parseInt(match[1]) : 0;
+  const suffix = match ? match[2] : '';
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started.current) {
+        started.current = true;
+        const duration = 1400;
+        const start = Date.now();
+        const tick = () => {
+          const elapsed = Date.now() - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplay(Math.round(eased * num));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.5 });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [num]);
+
+  return <span ref={ref}>{display}{suffix}</span>;
+}
+
+/* ——— Content Engine — workflow ——— */
+function WorkflowProject({ project, index }) {
+  const { t } = useContext(LangContext);
+  const metrics = project.metrics || [];
 
   return (
-    <motion.div
-      {...fadeInUp(0)}
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
+    <motion.section
+      {...fadeIn(0)}
       data-testid={`project-card-${project.id}`}
-      style={{
-        marginBottom: '24px',
-        overflow: 'hidden',
-        background: 'linear-gradient(135deg, rgba(16,185,129,0.04) 0%, rgba(8,8,18,0.7) 50%, rgba(139,92,246,0.04) 100%)',
-        border: '1px solid rgba(16,185,129,0.15)',
-        borderRadius: '24px',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
-        position: 'relative',
-        transition: 'border-color 0.35s ease, box-shadow 0.35s ease',
-      }}
-      whileHover={{
-        borderColor: `${colors.accent}40`,
-        boxShadow: `0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px ${colors.accent}25, 0 0 60px ${colors.accent}15`,
-      }}
+      style={{ padding: '40px 0' }}
     >
-      {/* Glowing top accent */}
-      <div style={{
-        position: 'absolute', top: 0, left: '40px', right: '40px', height: '1px',
-        background: `linear-gradient(to right, transparent, ${colors.accent}80, transparent)`,
-      }} />
-
-      {/* Decorative floating dots in corners */}
-      <motion.div
-        animate={{ y: [0, -10, 0], opacity: [0.3, 0.7, 0.3] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          position: 'absolute', top: '24px', right: '28px',
-          width: '6px', height: '6px', borderRadius: '50%',
-          background: colors.accent, boxShadow: `0 0 12px ${colors.accent}`,
-        }}
-      />
-      <motion.div
-        animate={{ y: [0, 10, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        style={{
-          position: 'absolute', bottom: '40px', left: '32px',
-          width: '4px', height: '4px', borderRadius: '50%',
-          background: '#8B5CF6', boxShadow: '0 0 10px #8B5CF6',
-        }}
-      />
-
-      {/* Header */}
-      <div style={{ padding: '48px 44px 8px', position: 'relative', zIndex: 2 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
-          <span style={{
-            padding: '5px 14px',
-            background: `${colors.accent}18`,
-            border: `1px solid ${colors.accent}40`,
-            borderRadius: '100px',
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: '11px', fontWeight: 700,
-            color: colors.accent,
-            letterSpacing: '0.08em', textTransform: 'uppercase',
-          }}>
+      {/* ——— Header ——— */}
+      <div style={{ marginBottom: '56px' }}>
+        {/* Index + tag + live */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px', flexWrap: 'wrap' }}>
+          <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c' }}>
+            {String(index).padStart(2, '0')}
+          </span>
+          <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500, color: T2, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
             {project.tag}
           </span>
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: '5px',
-            padding: '4px 10px',
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: '100px',
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: '10px', fontWeight: 600,
-            color: '#9891B0',
-          }}>
-            <span style={{
-              width: '5px', height: '5px', borderRadius: '50%',
-              background: '#10B981', boxShadow: '0 0 6px #10B981',
-              animation: 'live-pulse 1.5s ease-in-out infinite',
-            }} />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 10px', background: 'rgba(74,222,128,0.08)', border: '1px solid rgba(74,222,128,0.18)', borderRadius: '100px', fontFamily: 'Manrope, sans-serif', fontSize: '10px', fontWeight: 600, color: '#4ade80', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#4ade80', animation: 'live-pulse 2s ease-in-out infinite' }} />
             Workflow live
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px', alignItems: 'flex-start' }} className="content-engine-header">
+        {/* Title + description two-col */}
+        <div className="proj-editorial-header" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px', alignItems: 'start' }}>
           <div>
-            <h2 style={{
-              fontFamily: 'Outfit, sans-serif',
-              fontWeight: 800,
-              fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
-              color: '#FFFFFF',
-              letterSpacing: '-0.04em',
-              lineHeight: 0.95,
-              marginBottom: '10px',
-            }}>
+            <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(2.4rem, 4.5vw, 3.4rem)', color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '10px' }}>
               {project.title}
             </h2>
-            <h3 style={{
-              fontFamily: 'Outfit, sans-serif',
-              fontWeight: 400,
-              fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
-              color: '#A39EBD',
-              letterSpacing: '-0.01em',
-            }}>
+            <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '1.05rem', color: T2, fontWeight: 400 }}>
               {project.subtitle}
-            </h3>
+            </p>
           </div>
-          <p style={{
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: '14px',
-            color: '#9891B0',
-            lineHeight: 1.85,
-            maxWidth: '480px',
-          }}>
-            {project.description}
-          </p>
+          <div style={{ alignSelf: 'end' }}>
+            <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '14.5px', color: '#6e6e73', lineHeight: 1.9 }}>
+              {project.description}
+            </p>
+            <LearningBlock text={project.learning} label={t.projects.learningLabel} />
+          </div>
         </div>
       </div>
 
-      {/* Workflow visualization */}
-      <div style={{ padding: '24px 28px 28px', position: 'relative', zIndex: 2 }}>
-        <N8nWorkflow metrics={project.metrics || []} />
-      </div>
+      {/* ——— Pipeline diagram ——— */}
+      <motion.div {...fadeIn(0.1)} style={{ marginBottom: '32px' }}>
+        <ContentPipeline metrics={metrics} />
+      </motion.div>
 
-      {/* Skills */}
-      <div style={{
-        padding: '6px 44px 36px',
-        display: 'flex', flexWrap: 'wrap', gap: '7px',
-        position: 'relative', zIndex: 2,
-      }}>
-        {project.skills.map(skill => (
-          <span key={skill} style={{
-            display: 'inline-flex', alignItems: 'center', gap: '5px',
-            padding: '5px 12px',
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: '100px',
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: '12px',
-            color: '#A39EBD',
-            fontWeight: 500,
-          }}>
-            <CheckCircle size={9} color={colors.accent} />
-            {skill}
-          </span>
-        ))}
-      </div>
+      <SkillPills skills={project.skills} />
 
       <style>{`
-        @media (min-width: 768px) {
-          .content-engine-header {
-            grid-template-columns: 1fr 1fr !important;
-            gap: 40px !important;
-          }
-        }
+        @keyframes live-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
       `}</style>
-    </motion.div>
+    </motion.section>
+  );
+}
+
+/* ——— Adicción Tequila — two campaigns, one section with tab switcher ——— */
+const ADICCION_CAMPAIGNS = [
+  {
+    key: 'ddm',
+    label: 'Día de Muertos',
+    images: [
+      '/assets/adiccion/dia-de-muertos-clay-prototype.jpeg',
+      '/assets/adiccion/dia-de-muertos-decorated-bottle.png',
+    ],
+  },
+  {
+    key: 'summer',
+    label: 'Collection Été',
+    images: [
+      '/assets/adiccion/summer-campaign-beach-product.png',
+      '/assets/adiccion/summer-product-on-shore.png',
+    ],
+  },
+];
+
+function AdiccionProject({ projectDdm, projectSummer, index }) {
+  const { t } = useContext(LangContext);
+  const [active, setActive] = useState(0);
+  const campaign = ADICCION_CAMPAIGNS[active];
+  const project  = active === 0 ? projectDdm : projectSummer;
+
+  return (
+    <motion.section
+      {...fadeIn(0)}
+      data-testid="project-card-adiccion"
+      style={{ padding: '56px 0 0' }}
+    >
+      <AnimatedDivider />
+      {/* Header */}
+      <div className="proj-editorial-header"
+        style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px', marginBottom: '48px' }}
+      >
+        <div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginBottom: '20px' }}>
+            <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c', letterSpacing: '0.04em' }}>
+              {String(index).padStart(2, '0')}
+            </span>
+            <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500, color: T2, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+              Branding · Direction artistique
+            </span>
+          </div>
+          <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: 'clamp(2.2rem, 4vw, 3rem)', color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '8px' }}>
+            Adicción Tequila
+          </h2>
+          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '1rem', color: T2 }}>
+            Direction artistique · Deux campagnes
+          </p>
+        </div>
+
+        {/* Campaign tabs */}
+        <div style={{ alignSelf: 'end' }}>
+          <div style={{ display: 'inline-flex', gap: '2px', padding: '3px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '8px' }}>
+            {ADICCION_CAMPAIGNS.map((c, i) => (
+              <button
+                key={c.key}
+                onClick={() => setActive(i)}
+                style={{
+                  padding: '6px 16px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'Manrope, sans-serif',
+                  fontSize: '12px', fontWeight: 500,
+                  transition: 'all 0.2s ease',
+                  background: active === i ? 'rgba(255,255,255,0.1)' : 'transparent',
+                  color: active === i ? T1 : T2,
+                }}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Campaign content — animated */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+        >
+          {/* Description */}
+          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '14.5px', color: '#6e6e73', lineHeight: 1.9, maxWidth: '520px' }}>
+            {project.description}
+          </p>
+
+          <LearningBlock text={project.learning} label={t.projects.learningLabel} />
+
+          {/* Two galleries side by side */}
+          <div className="adiccion-galleries" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', marginTop: '48px' }}>
+            {ADICCION_CAMPAIGNS.map(c => (
+              <div key={c.key}>
+                <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500, color: T2, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '24px' }}>
+                  {c.label}
+                </p>
+                <PhotoGallery
+                  photoWidth={180}
+                  photoHeight={240}
+                  photos={c.images.map(src => ({ src, alt: c.label }))}
+                />
+              </div>
+            ))}
+          </div>
+
+          <SkillPills skills={project.skills} />
+
+          <style>{`
+            @media (max-width: 768px) {
+              .adiccion-galleries { grid-template-columns: 1fr !important; }
+            }
+          `}</style>
+        </motion.div>
+      </AnimatePresence>
+
+      <div style={{ paddingBottom: '16px' }} />
+    </motion.section>
+  );
+}
+
+/* ——— Automa — ContainerScroll full-width ——— */
+function AutomaProject({ project, index }) {
+  const { t } = useContext(LangContext);
+  return (
+    <motion.section
+      {...fadeIn(0)}
+      data-testid={`project-card-${project.id}`}
+      style={{ borderTop: DIV }}
+    >
+      {/* Text header */}
+      <div
+        className="proj-editorial-header"
+        style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px', padding: '40px 0 0' }}
+      >
+        <div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginBottom: '20px' }}>
+            <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c', letterSpacing: '0.04em' }}>
+              {String(index).padStart(2, '0')}
+            </span>
+            <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500, color: T2, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+              {project.tag}
+            </span>
+          </div>
+          <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: 'clamp(2.2rem, 4vw, 3rem)', color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '8px' }}>
+            {project.title}
+          </h2>
+          <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: '1rem', color: T2 }}>
+            {project.subtitle}
+          </p>
+        </div>
+        <div style={{ alignSelf: 'end' }}>
+          <p style={{
+            fontFamily: 'Manrope, sans-serif', fontSize: '14.5px',
+            color: '#6e6e73', lineHeight: 1.9, maxWidth: '480px',
+          }}>
+            {project.description}
+          </p>
+          <LearningBlock text={project.learning} label={t.projects.learningLabel} />
+        </div>
+      </div>
+
+      {/* ContainerScroll with the landing page */}
+      <ContainerScroll
+        titleComponent={null}
+      >
+        <iframe
+          src="/assets/automa/automa-landing-v2.html"
+          title="Automa Landing Page"
+          style={{
+            width: '1280px',
+            height: '900px',
+            transform: 'scale(0.695)',
+            transformOrigin: 'top left',
+            border: 'none',
+            pointerEvents: 'none',
+          }}
+        />
+      </ContainerScroll>
+
+      {/* Highlights — bullets de résultats */}
+      {project.highlights && project.highlights.length > 0 && (
+        <div style={{
+          borderTop: '1px solid rgba(255,255,255,0.06)',
+          paddingTop: '28px', marginBottom: '8px',
+          display: 'flex', flexDirection: 'column', gap: '12px',
+        }}>
+          {project.highlights.map((h, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+              style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}
+            >
+              <div style={{
+                width: '5px', height: '5px', borderRadius: '50%',
+                background: '#FF5E3A', marginTop: '9px', flexShrink: 0,
+                boxShadow: '0 0 6px rgba(255,94,58,0.6)',
+              }} />
+              <span style={{
+                fontFamily: 'Manrope, sans-serif', fontSize: '14px',
+                color: '#86868b', lineHeight: 1.7,
+              }}>{h}</span>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      <SkillPills skills={project.skills} />
+      <div style={{ paddingBottom: '16px' }} />
+    </motion.section>
   );
 }
 
@@ -384,84 +674,47 @@ export default function Projects() {
   return (
     <div className="section-pad" style={{ position: 'relative', zIndex: 10 }}>
       <div className="container-main">
-        <motion.div {...fadeInUp(0)} style={{ marginBottom: '60px' }}>
+
+        {/* Section header */}
+        <motion.div {...fadeIn(0)} style={{ marginBottom: '88px' }}>
           <span className="section-label">{t.projects.sectionLabel}</span>
-          <h2 className="section-heading" style={{ maxWidth: '500px' }}>
-            {t.projects.sectionLabel === 'Projets' ? 'Ce que j\'ai construit' : 'What I\'ve built'}
-          </h2>
+          <WordReveal
+            text={t.projects.sectionLabel === 'Projets' ? "Ce que j'ai construit" : "What I've built"}
+            className="section-heading"
+          />
         </motion.div>
 
         {/* Ali */}
-        <ProjectCard
-          project={items[0]}
-          reversed={false}
-          visual={
-            <div style={{ display: 'flex', gap: '24px', alignItems: 'center', justifyContent: 'center' }}>
-              <IPhoneMockup screenshots={aliScreenshots.slice(0, 3)} delay={0} />
-              <IPhoneMockup screenshots={aliScreenshots.slice(2)} delay={1} />
-            </div>
-          }
+        <AppProject
+          project={items[0]} index={1}
+          visual={<PhoneDuo front={aliScreenshots.slice(0, 3)} back={aliScreenshots.slice(2)} />}
         />
 
         {/* Wander */}
-        <ProjectCard
-          project={items[1]}
-          reversed={true}
-          visual={
-            <div style={{ display: 'flex', gap: '24px', alignItems: 'center', justifyContent: 'center' }}>
-              <IPhoneMockup screenshots={wanderScreenshots.slice(0, 2)} delay={0.5} />
-              <IPhoneMockup screenshots={wanderScreenshots.slice(2)} delay={1.5} />
-            </div>
-          }
+        <AppProject
+          project={items[1]} index={2} reversed
+          visual={<PhoneDuo front={wanderScreenshots.slice(0, 2)} back={wanderScreenshots.slice(2)} />}
         />
 
-        {/* Adiccion DdM */}
-        <EditorialCard
-          project={items[2]}
-          images={[
-            '/assets/adiccion/dia-de-muertos-clay-prototype.jpeg',
-            '/assets/adiccion/dia-de-muertos-decorated-bottle.png',
-          ]}
-        />
-
-        {/* Adiccion Summer */}
-        <EditorialCard
-          project={items[3]}
-          images={[
-            '/assets/adiccion/summer-campaign-beach-product.png',
-            '/assets/adiccion/summer-product-on-shore.png',
-          ]}
-        />
+        {/* Adicción Tequila — ambas campañas unificadas */}
+        <AdiccionProject projectDdm={items[2]} projectSummer={items[3]} index={3} />
 
         {/* Automa */}
-        <ProjectCard
-          project={items[4]}
-          reversed={false}
-          visual={
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '28px' }}>
-              <img
-                src="/assets/automa/automa-logo.png"
-                alt="Automa logo"
-                style={{ height: '56px', objectFit: 'contain', filter: 'brightness(1.1) drop-shadow(0 0 16px rgba(255,94,58,0.3))' }}
-              />
-              <LaptopMockup />
-            </div>
-          }
-        />
+        <AutomaProject project={items[4]} index={4} />
 
-        {/* Content Engine — special full-width interactive workflow */}
-        {items[5] && <ContentEngineCard project={items[5]} />}
+        {/* Content Engine */}
+        {items[5] && <WorkflowProject project={items[5]} index={5} />}
+
+        {/* Bottom divider */}
+        <div style={{ borderTop: DIV }} />
       </div>
 
       <style>{`
         @media (min-width: 900px) {
-          .project-inner { grid-template-columns: 1fr 1fr !important; }
-          .project-reversed .project-text { order: 2 !important; }
-          .project-reversed .project-visual { order: 1 !important; }
-        }
-        @media (max-width: 899px) {
-          .project-text { order: 1 !important; }
-          .project-visual { order: 2 !important; min-height: 260px !important; }
+          .proj-row { grid-template-columns: 1fr 1fr !important; }
+          .proj-reversed .proj-text { order: 2 !important; }
+          .proj-reversed .proj-visual { order: 1 !important; }
+          .proj-editorial-header { grid-template-columns: 1fr 1fr !important; }
         }
       `}</style>
     </div>

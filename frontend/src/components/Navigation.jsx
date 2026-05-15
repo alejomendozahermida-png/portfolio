@@ -1,142 +1,174 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import { LangContext } from '../App';
 
 export default function Navigation() {
   const { lang, setLang, t } = useContext(LangContext);
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const btnRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const handler = e => {
+      if (menuOpen && menuRef.current && btnRef.current &&
+          !menuRef.current.contains(e.target) && !btnRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [menuOpen]);
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = id => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setMenuOpen(false);
   };
 
-  const navLinks = [
-    { id: 'projects', label: t.nav.projects },
-    { id: 'skills', label: t.nav.skills },
-    { id: 'experience', label: t.nav.experience },
-    { id: 'contact', label: t.nav.contact },
+  const navItems = [
+    { id: 'hero',       label: 'HOME' },
+    { id: 'about',      label: lang === 'fr' ? 'À PROPOS' : 'ABOUT' },
+    { id: 'projects',   label: t.nav.projects.toUpperCase() },
+    { id: 'skills',     label: t.nav.skills.toUpperCase() },
+    { id: 'experience', label: t.nav.experience.toUpperCase() },
+    { id: 'contact',    label: t.nav.contact.toUpperCase() },
   ];
 
+  const cvLabel = lang === 'fr' ? 'Télécharger le CV' : 'Download CV';
+
   return (
-    <>
-      <motion.nav
-        data-testid="navigation"
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
-        style={{
-          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-          padding: '0 24px', height: '68px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          background: scrolled ? 'rgba(5,5,10,0.85)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(24px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
-          transition: 'all 0.4s ease',
-        }}
-      >
-        {/* Logo */}
+    <motion.header
+      data-testid="navigation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.1 }}
+      style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+        padding: '24px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      }}
+    >
+      {/* Left: hamburger */}
+      <div style={{ position: 'relative' }}>
         <button
-          data-testid="nav-logo"
-          onClick={() => scrollTo('hero')}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '20px', color: '#fff', letterSpacing: '-0.02em' }}
+          ref={btnRef}
+          data-testid="mobile-menu-toggle"
+          onClick={() => setMenuOpen(v => !v)}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            color: 'rgba(255,255,255,0.4)', padding: '4px',
+            display: 'flex', alignItems: 'center', transition: 'color 0.2s',
+          }}
+          onMouseEnter={e => e.currentTarget.style.color = '#f5f5f7'}
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}
         >
-          <span style={{ color: '#FF5E3A' }}>A</span>MH
+          {menuOpen ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
         </button>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex" style={{ alignItems: 'center', gap: '36px' }}>
-          {navLinks.map(({ id, label }) => (
-            <button
-              key={id}
-              data-testid={`nav-${id}`}
-              onClick={() => scrollTo(id)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Manrope, sans-serif', fontWeight: 500, fontSize: '14px', color: 'rgba(255,255,255,0.65)', transition: 'color 0.2s ease', padding: '4px 0' }}
-              onMouseEnter={e => e.target.style.color = '#fff'}
-              onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.65)'}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              ref={menuRef}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              style={{
+                position: 'absolute', top: 'calc(100% + 12px)', left: 0,
+                width: '220px', background: '#0d0d0f',
+                border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px',
+                padding: '8px', boxShadow: '0 24px 64px rgba(0,0,0,0.6)',
+              }}
             >
-              {label}
-            </button>
-          ))}
-        </div>
+              {navItems.map(item => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  style={{
+                    display: 'block', width: '100%', textAlign: 'left',
+                    background: 'none', border: 'none', cursor: 'pointer',
+                    fontFamily: 'Outfit, sans-serif', fontSize: '15px', fontWeight: 700,
+                    letterSpacing: '-0.01em', color: 'rgba(255,255,255,0.7)',
+                    padding: '10px 12px', borderRadius: '7px',
+                    transition: 'color 0.15s ease, background 0.15s ease',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.color = '#f5f5f7'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; e.currentTarget.style.background = 'none'; }}
+                >
+                  {item.label}
+                </button>
+              ))}
 
-        {/* Right controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {/* Language toggle */}
-          <div data-testid="lang-toggle" style={{ display: 'flex', alignItems: 'center', gap: '2px', background: 'rgba(255,255,255,0.05)', borderRadius: '100px', padding: '3px', border: '1px solid rgba(255,255,255,0.09)' }}>
-            {['fr', 'en'].map(l => (
-              <button
-                key={l}
-                data-testid={`lang-${l}`}
-                onClick={() => setLang(l)}
-                style={{ background: lang === l ? '#FF5E3A' : 'transparent', border: 'none', cursor: 'pointer', fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '10px', color: lang === l ? '#fff' : 'rgba(255,255,255,0.45)', padding: '4px 10px', borderRadius: '100px', transition: 'all 0.2s ease', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              {/* Divider */}
+              <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', margin: '6px 0' }} />
+
+              {/* CV link */}
+              <a
+                href="/assets/cv/alejandro-mendoza.pdf"
+                download
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  width: '100%', textAlign: 'left',
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  fontFamily: 'Outfit, sans-serif', fontSize: '14px', fontWeight: 700,
+                  letterSpacing: '-0.01em', color: '#FF5E3A',
+                  padding: '10px 12px', borderRadius: '7px',
+                  transition: 'background 0.15s ease',
+                  textDecoration: 'none',
+                }}
+                onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,94,58,0.08)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'none'}
               >
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
+                {cvLabel}
+                <span style={{ fontSize: '12px', opacity: 0.7 }}>PDF</span>
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
-          {/* CTA */}
+      {/* Center: signature */}
+      <button
+        data-testid="nav-logo"
+        onClick={() => scrollTo('hero')}
+        style={{
+          background: 'none', border: 'none', cursor: 'pointer',
+          fontFamily: "'Brush Script MT', 'Lucida Handwriting', cursive",
+          fontSize: '32px', color: 'rgba(255,255,255,0.5)', lineHeight: 1,
+          transition: 'color 0.2s ease', userSelect: 'none',
+        }}
+        onMouseEnter={e => e.currentTarget.style.color = '#f5f5f7'}
+        onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}
+      >
+        A
+      </button>
+
+      {/* Right: language */}
+      <div data-testid="lang-toggle" style={{
+        display: 'flex', alignItems: 'center', gap: '2px',
+        background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: '6px', padding: '3px',
+      }}>
+        {['fr', 'en'].map(l => (
           <button
-            data-testid="nav-cta"
-            onClick={() => scrollTo('contact')}
-            className="hidden md:block"
-            style={{ background: '#FF5E3A', border: 'none', cursor: 'pointer', fontFamily: 'Manrope, sans-serif', fontWeight: 600, fontSize: '13px', color: '#fff', padding: '9px 22px', borderRadius: '100px', transition: 'all 0.25s ease' }}
-            onMouseEnter={e => { e.target.style.background = '#ff7358'; e.target.style.boxShadow = '0 0 25px rgba(255,94,58,0.4)'; }}
-            onMouseLeave={e => { e.target.style.background = '#FF5E3A'; e.target.style.boxShadow = 'none'; }}
+            key={l}
+            data-testid={`lang-${l}`}
+            onClick={() => setLang(l)}
+            style={{
+              background: lang === l ? 'rgba(255,255,255,0.1)' : 'transparent',
+              border: 'none', cursor: 'pointer',
+              fontFamily: 'Manrope, sans-serif', fontWeight: 600, fontSize: '10px',
+              color: lang === l ? '#f5f5f7' : 'rgba(255,255,255,0.35)',
+              padding: '4px 10px', borderRadius: '4px',
+              letterSpacing: '0.08em', textTransform: 'uppercase',
+              transition: 'all 0.15s ease',
+            }}
           >
-            {t.nav.cta}
+            {l.toUpperCase()}
           </button>
-
-          {/* Mobile hamburger */}
-          <button
-            data-testid="mobile-menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden"
-            style={{ background: 'none', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', cursor: 'pointer', padding: '7px 11px', color: '#fff', fontSize: '16px', lineHeight: 1 }}
-          >
-            {menuOpen ? '✕' : '≡'}
-          </button>
-        </div>
-      </motion.nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            style={{ position: 'fixed', top: '68px', left: 0, right: 0, zIndex: 99, background: 'rgba(5,5,10,0.97)', backdropFilter: 'blur(24px)', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: '4px' }}
-          >
-            {navLinks.map(({ id, label }) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit, sans-serif', fontWeight: 500, fontSize: '22px', color: '#fff', textAlign: 'left', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}
-              >
-                {label}
-              </button>
-            ))}
-            <button
-              onClick={() => scrollTo('contact')}
-              style={{ background: '#FF5E3A', border: 'none', cursor: 'pointer', fontFamily: 'Manrope, sans-serif', fontWeight: 600, fontSize: '15px', color: '#fff', padding: '14px', borderRadius: '100px', marginTop: '16px', width: '100%' }}
-            >
-              {t.nav.cta}
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        ))}
+      </div>
+    </motion.header>
   );
 }

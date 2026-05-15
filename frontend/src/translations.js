@@ -22,26 +22,28 @@ export const translations = {
     },
     about: {
       sectionLabel: "À propos",
-      text: "Je suis Alejandro Mendoza Hermida, étudiant en M1 Marketing & Technologies Digitales à Paris-Panthéon-Assas. Ce portfolio rassemble quelques projets personnels construits autour du marketing, de l'IA, du produit digital et de la création de marque. Ils montrent ma manière de travailler : partir d'un besoin, clarifier une proposition de valeur, tester des idées, utiliser les outils disponibles et améliorer progressivement.",
+      text: "Je suis Alejandro Mendoza Hermida, étudiant en M1 Marketing & Technologies Digitales à Paris-Panthéon-Assas. Marketing digital, product thinking et automatisation IA — trois disciplines que j'ai choisi de maîtriser ensemble plutôt que séparément. Pas par curiosité superficielle : parce que c'est à cette intersection que se construisent les projets qui tiennent vraiment. J'ai co-fondé une agence IA pour PME, conçu des apps de A à Z, dirigé des campagnes de marque et automatisé un pipeline de contenu complet. Chaque projet part du même réflexe : comprendre le problème réel avant de chercher une solution.",
       processTitle: "Ma façon de travailler",
       steps: [
-        { number: "01", title: "Comprendre le besoin", desc: "Identifier le problème réel derrière la demande" },
-        { number: "02", title: "Clarifier la cible", desc: "Définir qui on adresse et ce qui les motive" },
-        { number: "03", title: "Formuler une prop. de valeur", desc: "Construire un message qui résonne et convertit" },
-        { number: "04", title: "Tester un message", desc: "Lancer vite, mesurer l'impact, itérer" },
-        { number: "05", title: "Mesurer & améliorer", desc: "Analyser les résultats et optimiser en continu" }
+        { number: "01", title: "Comprendre le besoin", desc: "Avant de produire quoi que ce soit, chercher le vrai problème — pas celui qu'on formule en premier." },
+        { number: "02", title: "Clarifier la cible", desc: "Qui parle, à qui, dans quel contexte. Le bon message pour la mauvaise personne ne convertit pas." },
+        { number: "03", title: "Formuler la valeur", desc: "Trouver la phrase qui fait comprendre en 5 secondes pourquoi c'est fait pour cette personne." },
+        { number: "04", title: "Tester vite", desc: "Lancer imparfait, observer ce qui se passe vraiment, corriger. Pas itérer dans le vide." },
+        { number: "05", title: "Mesurer & ajuster", desc: "Les KPIs indiquent où creuser ensuite — pas une finalité, un point de départ pour le prochain cycle." }
       ]
     },
     projects: {
       sectionLabel: "Projets",
       skillsLabel: "Compétences montrées",
+      learningLabel: "Ce que j'en retiens",
       items: [
         {
           id: "ali",
           tag: "Product · UX · IA",
           title: "Ali",
           subtitle: "Application de santé mentale avec assistant IA",
-          description: "Ali est une application de santé mentale conçue pour réduire la friction au premier contact avec un professionnel. Le projet part d'un constat : la majorité des personnes qui ont besoin d'aide ne franchissent jamais la première étape. L'assistant IA guide l'utilisateur, répond à ses premières questions et l'oriente vers des ressources adaptées — sans jamais prétendre remplacer un thérapeute.",
+          description: "Application conçue pour réduire la friction du premier contact avec un professionnel de santé mentale. 70% des personnes qui en ont besoin ne franchissent jamais cette première étape — Ali y répond avec un assistant IA qui guide et oriente, sans prétendre remplacer le thérapeute.",
+          learning: "Ce projet m'a appris à formuler une proposition de valeur dans un territoire sensible — trouver la juste place de l'IA face à un enjeu humain fort, et construire de la confiance avant de proposer de l'utilité.",
           skills: ["Réflexion produit", "Freins utilisateurs", "UX orientée simplicité", "IA responsable", "Proposition de valeur"]
         },
         {
@@ -49,7 +51,8 @@ export const translations = {
           tag: "Product · Mobile · UX",
           title: "Wander",
           subtitle: "Application de voyage inversé pour étudiants",
-          description: "Wander inverse la logique des apps de voyage. Au lieu de parcourir des listes infinies, l'utilisateur entre trois paramètres — dates, budget, humeur — et l'app recommande des destinations parfaitement adaptées. L'objectif : transformer une décision complexe et paralysante en expérience fluide et rapide, spécialement pensée pour les étudiants.",
+          description: "App de voyage qui inverse la logique standard : au lieu de parcourir des listes infinies, l'utilisateur entre dates, budget et humeur — Wander recommande. Conçue pour les étudiants que les apps existantes paralysent par excès de choix.",
+          learning: "J'y ai appris à simplifier sans appauvrir — et à penser l'UX depuis le problème réel de l'utilisateur plutôt que depuis une liste de features à implémenter.",
           skills: ["Product thinking", "Compréhension utilisateur", "Proposition de valeur", "Logique de recommandation", "UX mobile décision"]
         },
         {
@@ -57,7 +60,8 @@ export const translations = {
           tag: "Branding · Direction artistique",
           title: "Adicción Tequila",
           subtitle: "Édition Día de Muertos",
-          description: "Direction artistique d'une édition collector Día de Muertos. Travail approfondi sur les codes visuels de la fête des morts mexicaine et leur traduction en univers de marque premium : contexte culturel, motifs floraux, couleurs saturées. Plusieurs propositions développées, du prototype en argile jusqu'à la direction graphique finale.",
+          description: "Direction artistique d'une édition collector autour de la fête des morts mexicaine. Du prototype en argile jusqu'à la direction graphique finale — un travail approfondi sur les codes culturels de Día de Muertos et leur traduction en univers de marque premium.",
+          learning: "Un exercice de rigueur culturelle : comment s'approprier des codes symboliques forts sans les trahir, et les traduire en identité visuelle cohérente qui reste fidèle au territoire d'origine.",
           skills: ["Direction artistique", "Branding produit", "Storytelling culturel", "Recherche visuelle", "Cohérence marque"]
         },
         {
@@ -65,7 +69,8 @@ export const translations = {
           tag: "Branding · Lifestyle",
           title: "Adicción Tequila",
           subtitle: "Collection été",
-          description: "Exploration d'un territoire lifestyle estival pour décliner l'univers Adicción Tequila selon les saisons. Tequila, plage, soleil couchant, matière transparente — l'ambiance est légère et premium. Ce projet explore comment une marque à identité forte peut adapter son ton et ses codes visuels sans perdre la cohérence de son territoire.",
+          description: "Extension estivale de l'univers Adicción Tequila — tequila, plage, soleil couchant, matière transparente. Une déclinaison saisonnière légère et premium qui explore comment adapter le territoire d'une marque sans perdre son essence.",
+          learning: "J'ai appris ce qu'est vraiment la flexibilité créative : changer le ton et les codes visuels d'une saison à l'autre tout en restant reconnaissable — la contrainte de la cohérence comme moteur créatif.",
           skills: ["Direction artistique", "Branding saisonnier", "Photographie produit", "Storytelling visuel"]
         },
         {
@@ -73,21 +78,28 @@ export const translations = {
           tag: "B2B · IA · Growth",
           title: "Automa",
           subtitle: "Agence IA pour PME",
-          description: "Automa est une agence IA que j'ai co-fondée pour aider les PME françaises à automatiser leurs processus. En moins de 2 mois : offre B2B complète, landing page, scripts de prospection et workflows n8n + Claude API. J'ai géré l'intégralité du marketing — copywriting, tests d'angles de conversion, analyse des KPIs d'acquisition (CTR, CPC, CPL, ROAS).",
-          skills: ["Construction d'offre", "Prospection B2B", "Copywriting", "Landing page", "IA appliquée au marketing", "Test & learn"]
+          description: "Agence IA pour PME françaises co-fondée et lancée en 2 mois : positionnement de l'offre, pricing, landing page, séquences de prospection et pipeline d'acquisition automatisé via n8n + Claude API. Suivi hebdomadaire des KPIs avec itération rapide entre chaque cycle.",
+          learning: "Construire une offre de 0 m'a appris à penser positionnement, pricing et acquisition en même temps. L'essentiel retenu : tester vite, mesurer honnêtement, itérer — et accepter que le premier angle ne soit presque jamais le bon.",
+          skills: ["Construction d'offre", "Prospection B2B", "Copywriting", "A/B testing messages", "Landing page", "IA appliquée au marketing", "Test & learn"],
+          highlights: [
+            "Offre B2B complète opérationnelle en moins de 2 mois — positionnement, pricing, landing page, scripts.",
+            "3 angles cold email testés (ROI immédiat, time-to-value, IA sans complexité) — meilleur angle : taux de réponse doublé.",
+            "Pipeline d'acquisition automatisé via n8n + Claude API : qualification, relances et suivi CRM sans intervention manuelle."
+          ]
         },
         {
           id: "content-engine",
           tag: "Automation · IA · n8n",
           title: "Content Engine",
           subtitle: "Pipeline IA d'automatisation de contenu B2B",
-          description: "Une usine de contenu autonome construite sur n8n qui transforme une simple thématique en publications multi-canal. Le pipeline orchestre Claude pour la rédaction, GPT Image pour les visuels et programme automatiquement les sorties (blog, LinkedIn, Instagram). Conçu pour des PME qui veulent une présence constante sans dédier d'équipe. Chaque étape — recherche, ton de marque, génération, validation, publication — est paramétrable via une interface no-code.",
+          description: "Pipeline IA construit sur n8n : une thématique en entrée, 4 publications en sortie — blog, LinkedIn, Instagram, visuel — en moins de 5 minutes. Claude rédige, GPT Image génère les visuels, le tout publié automatiquement avec un ton de voix adapté à chaque canal.",
+          learning: "Automatiser la production de contenu m'a appris à systématiser la créativité — encoder la qualité éditoriale comme une contrainte plutôt qu'une intuition, et comprendre où la supervision humaine reste indispensable.",
           skills: ["n8n workflows", "Claude & GPT API", "GPT Image", "Prompt engineering", "Brand voice as a system", "Multi-channel publishing", "No-code orchestration"],
           metrics: [
             { value: "12+", label: "publications / semaine" },
-            { value: "85%", label: "temps gagné" },
+            { value: "85%", label: "temps gagné vs manuel" },
             { value: "4", label: "canaux automatisés" },
-            { value: "0", label: "intervention manuelle" }
+            { value: "5min", label: "thématique → publication" }
           ]
         }
       ]
@@ -160,7 +172,8 @@ export const translations = {
           title: "Conseiller de vente",
           organization: "Castorama",
           location: "Paris, France",
-          description: "Accompagnement commercial dans un magasin à fort trafic (950 clients/jour) pour des projets de rénovation complexes (panier moyen ~1 700 €). Conseil personnalisé, traitement des objections, sécurisation des décisions d'achat.",
+          description: "Accompagnement à l'achat sur des projets complexes (panier moyen ~1 700 €) auprès de 950 clients/jour. Identification des freins récurrents à la décision d'achat et reformulation des objections en arguments de valeur. Terrain d'observation direct du comportement client : ce qui bloque, ce qui convainc, ce qui rassure — des insights directement transposables en messaging et en copywriting.",
+          marketingInsight: "Freins client identifiés → matière première pour le messaging et le copywriting",
           current: true
         },
         {
@@ -178,7 +191,17 @@ export const translations = {
           title: "Vendeur sport omni-commerçant",
           organization: "Décathlon — Magasin test stratégies nationales",
           location: "Porte de Montreuil, Paris",
-          description: "Conseil technique à 60-100 clients/jour dans un magasin pilote pour tester des stratégies commerciales nationales. Contribution directe aux feedbacks merchandising. Gestion opérationnelle du rayon.",
+          description: "Conseil technique auprès de 60-100 clients/jour dans un magasin pilote servant à tester les stratégies commerciales nationales de l'enseigne. Participation directe aux remontées terrain sur les nouvelles approches merchandising — une exposition concrète à la logique de test-and-learn à grande échelle et à la lecture des comportements d'achat par segment.",
+          marketingInsight: "Exposition au test-and-learn à grande échelle — lecture des comportements d'achat par segment",
+          current: false
+        },
+        {
+          type: "job",
+          year: "2024",
+          title: "Conseiller rénovation énergétique",
+          organization: "Groupe Enervy",
+          location: "France",
+          description: "Accompagnement de particuliers dans leurs projets de rénovation énergétique. Conseil sur les solutions adaptées et les aides de l'État (MaPrimeRénov') pour faciliter la décision d'achat.",
           current: false
         },
         {
@@ -195,13 +218,13 @@ export const translations = {
     contact: {
       sectionLabel: "Contact",
       title: "Parlons-en",
-      subtitle: "Je recherche une alternance à partir de septembre 2026 dans un environnement où je pourrais apprendre en produisant.",
+      subtitle: "Je recherche une alternance à partir de septembre 2026 — rythme 3j entreprise / 2j université — dans un environnement où marketing et technologies se croisent.",
       topics: "Sujets : Product marketing · Marketing digital · Growth B2B · IA appliquée au marketing · Automation · Brand marketing",
       availability: "Disponible à partir de septembre 2026",
       email: "mendoza.alejandro.mh@gmail.com",
       phone: "07 65 57 13 38",
       location: "Paris, France",
-      linkedin: "alejandro-mendoza-hermida",
+      linkedin: "alejandro-mendoza-hermida-",
       cta: "Envoyer un email",
       linkedinCta: "Voir LinkedIn"
     },
@@ -234,26 +257,28 @@ export const translations = {
     },
     about: {
       sectionLabel: "About",
-      text: "I'm Alejandro Mendoza Hermida, a Master's student in Marketing & Digital Technologies at Paris-Panthéon-Assas. This portfolio brings together personal projects built around marketing, AI, digital product, and brand creation. They reflect my way of working: starting from a need, clarifying a value proposition, testing ideas, using available tools, and improving progressively.",
+      text: "I'm Alejandro Mendoza Hermida, a Master's student in Marketing & Digital Technologies at Paris-Panthéon-Assas. Digital marketing, product thinking and AI automation — three disciplines I chose to master together rather than separately. Not out of surface curiosity: because I believe that's where projects that actually hold up are built. I co-founded an AI agency for SMEs, designed apps from scratch, directed brand campaigns and automated a full content pipeline. Every project starts from the same instinct: understand the real problem before reaching for a solution.",
       processTitle: "How I work",
       steps: [
-        { number: "01", title: "Understand the need", desc: "Identify the real problem behind the request" },
-        { number: "02", title: "Clarify the target", desc: "Define who we're addressing and what motivates them" },
-        { number: "03", title: "Build a value prop", desc: "Craft a message that resonates and converts" },
-        { number: "04", title: "Test a message", desc: "Launch fast, measure impact, iterate" },
-        { number: "05", title: "Measure & improve", desc: "Analyze results and optimize continuously" }
+        { number: "01", title: "Understand the need", desc: "Before producing anything, find the real problem — not the one stated first." },
+        { number: "02", title: "Clarify the target", desc: "Who speaks, to whom, in what context. The right message for the wrong person doesn't convert." },
+        { number: "03", title: "Build the value", desc: "Find the sentence that makes someone understand in 5 seconds why this is made for them." },
+        { number: "04", title: "Test fast", desc: "Launch imperfect, observe what actually happens, correct. Not iterate in a vacuum." },
+        { number: "05", title: "Measure & adjust", desc: "KPIs point to where to dig next — not an end goal, a starting point for the next cycle." }
       ]
     },
     projects: {
       sectionLabel: "Projects",
       skillsLabel: "Skills demonstrated",
+      learningLabel: "What I took from it",
       items: [
         {
           id: "ali",
           tag: "Product · UX · AI",
           title: "Ali",
           subtitle: "Mental health app with AI assistant",
-          description: "Ali is a mental health app designed to reduce friction at the first contact with a professional. The idea starts from a simple observation: most people who need help never take the first step. The AI assistant guides the user, answers their initial questions, and directs them to appropriate resources — without ever claiming to replace a therapist.",
+          description: "App designed to reduce the friction of taking the first step toward professional mental health support. 70% of people who need help never get there — Ali addresses this with an AI assistant that guides and orients, without pretending to replace a therapist.",
+          learning: "This project taught me to build a value proposition in a sensitive territory — finding the right place for AI facing a deeply human issue, and building trust before offering utility.",
           skills: ["Product thinking", "User friction understanding", "Simplicity-focused UX", "Responsible AI", "Value proposition"]
         },
         {
@@ -261,7 +286,8 @@ export const translations = {
           tag: "Product · Mobile · UX",
           title: "Wander",
           subtitle: "Reverse travel app for students",
-          description: "Wander inverts the logic of travel apps. Instead of scrolling through endless lists, the user enters three parameters — dates, budget, mood — and the app recommends perfectly tailored destinations. The goal: turn a complex, paralyzing decision into a smooth, fast experience, specifically designed for students.",
+          description: "Travel app that inverts the standard logic: instead of endless browsing, the user enters dates, budget and mood — Wander recommends. Built for students paralysed by choice overload in existing apps.",
+          learning: "I learned to simplify without impoverishing — and to think UX from the user's real problem rather than from a list of features to implement.",
           skills: ["Product thinking", "User understanding", "Clear value proposition", "Recommendation logic", "Decision-focused UX"]
         },
         {
@@ -269,7 +295,8 @@ export const translations = {
           tag: "Branding · Art Direction",
           title: "Adicción Tequila",
           subtitle: "Día de Muertos edition",
-          description: "Art direction for a Día de Muertos collector edition. Deep work on the visual codes of the Mexican celebration and their translation into a premium brand universe: cultural context, floral motifs, saturated colors. Multiple concepts developed, from clay prototype to final graphic direction.",
+          description: "Art direction for a Día de Muertos collector edition. From clay prototype to final graphic direction — deep research into the cultural codes of the Mexican celebration and their translation into a premium brand universe.",
+          learning: "A rigorous cultural exercise: how to draw from strong symbolic codes without betraying them, and translate them into a coherent visual identity that stays true to its origin.",
           skills: ["Art direction", "Product branding", "Cultural storytelling", "Visual research", "Brand consistency"]
         },
         {
@@ -277,7 +304,8 @@ export const translations = {
           tag: "Branding · Lifestyle",
           title: "Adicción Tequila",
           subtitle: "Summer collection",
-          description: "Exploration of a summer lifestyle territory for Adicción Tequila. Tequila, beach, setting sun, transparent material — the mood is light and premium. This project explores how a brand with a strong identity can adapt its tone and visual codes without losing the coherence of its territory.",
+          description: "Summer extension of the Adicción Tequila universe — tequila, beach, setting sun, transparent material. A light and premium seasonal variation exploring how to adapt a brand's territory without losing its essence.",
+          learning: "I learned what creative flexibility really means: shifting tone and visual codes from one season to the next while staying recognisable — constraint as a creative driver.",
           skills: ["Art direction", "Seasonal branding", "Product photography", "Visual storytelling"]
         },
         {
@@ -285,21 +313,28 @@ export const translations = {
           tag: "B2B · AI · Growth",
           title: "Automa",
           subtitle: "AI agency for SMEs",
-          description: "Automa is an AI agency I co-founded to help French SMEs automate their processes. In under 2 months: complete B2B offer, landing page, prospecting scripts, and n8n + Claude API workflows. I managed all the marketing — copywriting, conversion angle testing, acquisition KPI analysis (CTR, CPC, CPL, ROAS).",
-          skills: ["Offer building", "B2B prospecting", "Copywriting", "Landing page", "Applied AI marketing", "Test & learn"]
+          description: "AI agency for French SMEs co-founded and launched in 2 months: offer positioning, pricing, landing page, prospecting sequences and automated acquisition pipeline via n8n + Claude API. Weekly KPI tracking with rapid iteration between each cycle.",
+          learning: "Building an offer from scratch taught me to think positioning, pricing and acquisition simultaneously. The key takeaway: test fast, measure honestly, iterate — and accept that the first angle is almost never the right one.",
+          skills: ["Offer building", "B2B prospecting", "Copywriting", "A/B testing messages", "Landing page", "Applied AI marketing", "Test & learn"],
+          highlights: [
+            "Full B2B offer operational in under 2 months — positioning, pricing, landing page, scripts.",
+            "3 cold email angles tested (immediate ROI, time-to-value, AI without complexity) — best angle doubled the response rate.",
+            "Automated acquisition pipeline via n8n + Claude API: lead qualification, follow-ups and CRM tracking with zero manual touch."
+          ]
         },
         {
           id: "content-engine",
           tag: "Automation · AI · n8n",
           title: "Content Engine",
           subtitle: "AI content automation pipeline for B2B",
-          description: "An autonomous content factory built on n8n that turns a single topic into multi-channel publications. The pipeline orchestrates Claude for copywriting, GPT Image for visuals, and automatically schedules outputs (blog, LinkedIn, Instagram). Designed for SMEs that want consistent presence without a dedicated team. Every step — research, brand voice, generation, review, publishing — is configurable through a no-code interface.",
+          description: "AI pipeline built on n8n: one topic in, 4 publications out — blog, LinkedIn, Instagram, visual — in under 5 minutes. Claude writes, GPT Image generates visuals, everything published automatically with a channel-adapted brand voice.",
+          learning: "Automating content production taught me to systematize creativity — encoding editorial quality as a constraint rather than an intuition, and understanding where human oversight remains essential.",
           skills: ["n8n workflows", "Claude & GPT API", "GPT Image", "Prompt engineering", "Brand voice as a system", "Multi-channel publishing", "No-code orchestration"],
           metrics: [
             { value: "12+", label: "posts / week" },
-            { value: "85%", label: "time saved" },
+            { value: "85%", label: "time saved vs manual" },
             { value: "4", label: "automated channels" },
-            { value: "0", label: "manual touch" }
+            { value: "5min", label: "topic → publication" }
           ]
         }
       ]
@@ -372,7 +407,8 @@ export const translations = {
           title: "Sales Advisor",
           organization: "Castorama",
           location: "Paris, France",
-          description: "Commercial support in a high-traffic store (950 customers/day) for complex renovation projects (avg basket ~€1,700). Personalized advice, objection handling, and securing purchase decisions.",
+          description: "Supporting purchase decisions on complex projects (avg basket ~€1,700) across 950 customers/day. Identifying recurring purchase barriers and turning objections into value arguments. Direct observation of customer behavior at scale — what blocks, what convinces, what reassures — insights directly applicable to messaging and copywriting.",
+          marketingInsight: "Customer barriers identified → raw material for messaging and copywriting",
           current: true
         },
         {
@@ -390,7 +426,16 @@ export const translations = {
           title: "Sports Sales Associate",
           organization: "Décathlon — National Strategies Pilot Store",
           location: "Porte de Montreuil, Paris",
-          description: "Technical advice to 60-100 customers/day in a pilot store testing national commercial strategies. Direct contribution to merchandising feedback. Department operations management.",
+          description: "Technical advice to 60-100 customers/day in a pilot store used to test Décathlon's national commercial strategies. Direct contribution to field feedback on new merchandising approaches — concrete exposure to test-and-learn logic at scale and to reading purchase behavior by customer segment.",
+          marketingInsight: "Exposure to test-and-learn at scale — reading purchase behavior by customer segment",
+        },
+        {
+          type: "job",
+          year: "2024",
+          title: "Energy Renovation Advisor",
+          organization: "Groupe Enervy",
+          location: "France",
+          description: "Supporting individuals in their energy renovation projects. Advice on suitable solutions and government subsidies (MaPrimeRénov') to facilitate purchase decisions.",
           current: false
         },
         {
@@ -407,13 +452,13 @@ export const translations = {
     contact: {
       sectionLabel: "Contact",
       title: "Let's talk",
-      subtitle: "I'm looking for an internship starting September 2026 in an environment where I can learn by doing.",
+      subtitle: "I'm looking for a work-study program starting September 2026 — 3 days company / 2 days university — where marketing and technology intersect.",
       topics: "Topics: Product marketing · Digital marketing · B2B Growth · Applied AI marketing · Automation · Brand marketing",
       availability: "Available from September 2026",
       email: "mendoza.alejandro.mh@gmail.com",
       phone: "07 65 57 13 38",
       location: "Paris, France",
-      linkedin: "alejandro-mendoza-hermida",
+      linkedin: "alejandro-mendoza-hermida-",
       cta: "Send an email",
       linkedinCta: "View LinkedIn"
     },

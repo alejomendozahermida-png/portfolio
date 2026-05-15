@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 /* ——— Top scroll progress bar ——— */
 export function ScrollProgress() {
@@ -10,31 +10,24 @@ export function ScrollProgress() {
     <motion.div
       data-testid="scroll-progress"
       style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
+        position: 'fixed', top: 0, left: 0, right: 0,
         height: '2px',
-        background: 'linear-gradient(to right, #FF5E3A 0%, #8B5CF6 50%, #06B6D4 100%)',
+        background: '#FF5E3A',
         transformOrigin: '0%',
         scaleX,
-        zIndex: 100,
-        boxShadow: '0 0 12px rgba(255,94,58,0.5)',
+        zIndex: 200,
         pointerEvents: 'none',
       }}
     />
   );
 }
 
-/* ——— Cursor follower —
-   Uses a DOM ref + requestAnimationFrame to update transform directly.
-   Zero React re-renders during mouse movement. */
+/* ——— Cursor follower ——— */
 export function CursorFollower() {
   const dotRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    // Disable on touch / small screens
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(hover: none)').matches || window.innerWidth < 900) return;
     setEnabled(true);
@@ -48,51 +41,35 @@ export function CursorFollower() {
     let enlarged = false;
     let visible = false;
 
-    const SMALL = 16;
-    const LARGE = 48;
-
     const apply = () => {
-      const size = enlarged ? LARGE : SMALL;
+      const size = enlarged ? 40 : 8;
       const half = size / 2;
-      dot.style.transform = `translate3d(${curX - half}px, ${curY - half}px, 0)`;
       dot.style.width = `${size}px`;
       dot.style.height = `${size}px`;
+      dot.style.transform = `translate3d(${curX - half}px, ${curY - half}px, 0)`;
       dot.style.opacity = visible ? '1' : '0';
-      dot.style.background = enlarged ? 'rgba(255,94,58,0.12)' : 'rgba(255,94,58,0.6)';
-      dot.style.border = enlarged ? '1px solid rgba(255,94,58,0.5)' : '1px solid transparent';
-      dot.style.boxShadow = enlarged
-        ? '0 0 20px rgba(255,94,58,0.3)'
-        : '0 0 14px rgba(255,94,58,0.6)';
+      dot.style.background = enlarged ? 'transparent' : 'rgba(255,255,255,0.7)';
+      dot.style.border = enlarged ? '1px solid rgba(255,255,255,0.25)' : '1px solid transparent';
     };
 
     const tick = () => {
       curX += (targetX - curX) * 0.18;
       curY += (targetY - curY) * 0.18;
-      const size = enlarged ? LARGE : SMALL;
+      const size = enlarged ? 40 : 8;
       const half = size / 2;
       dot.style.transform = `translate3d(${curX - half}px, ${curY - half}px, 0)`;
       raf = requestAnimationFrame(tick);
     };
 
-    const onMove = (e) => {
+    const onMove = e => {
       targetX = e.clientX;
       targetY = e.clientY;
-      if (!visible) {
-        visible = true;
-        apply();
-      }
-      const target = e.target;
-      const isInteractive = !!(target && target.closest && target.closest('button, a, [data-testid="profile-photo"], [data-testid^="project-card-"], [data-testid^="workflow-node-"]'));
-      if (isInteractive !== enlarged) {
-        enlarged = isInteractive;
-        apply();
-      }
+      if (!visible) { visible = true; apply(); }
+      const isInteractive = !!(e.target?.closest?.('button, a, [role="button"]'));
+      if (isInteractive !== enlarged) { enlarged = isInteractive; apply(); }
     };
 
-    const onLeave = () => {
-      visible = false;
-      apply();
-    };
+    const onLeave = () => { visible = false; apply(); };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseleave', onLeave);
@@ -113,20 +90,52 @@ export function CursorFollower() {
       ref={dotRef}
       data-testid="cursor-follower"
       style={{
-        position: 'fixed',
-        left: 0,
-        top: 0,
-        width: '16px',
-        height: '16px',
+        position: 'fixed', left: 0, top: 0,
+        width: '8px', height: '8px',
         borderRadius: '50%',
-        background: 'rgba(255,94,58,0.6)',
-        mixBlendMode: 'screen',
-        transition: 'width 0.28s ease, height 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.3s ease',
+        background: 'rgba(255,255,255,0.7)',
         pointerEvents: 'none',
         zIndex: 9999,
         opacity: 0,
         willChange: 'transform',
+        transition: 'width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.3s ease',
       }}
     />
+  );
+}
+
+/* ——— Word-by-word scroll reveal for section headings ——— */
+function RevealWord({ progress, range, children }) {
+  const opacity = useTransform(progress, range, [0.07, 1]);
+  const y = useTransform(progress, range, [16, 0]);
+  return (
+    <motion.span style={{ opacity, y, display: 'inline-block', marginRight: '0.26em' }}>
+      {children}
+    </motion.span>
+  );
+}
+
+export function WordReveal({ text, className, style }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.9', 'start 0.38'],
+  });
+  const words = text.split(' ');
+  const n = words.length;
+  const overlap = 2;
+
+  return (
+    <h2 ref={ref} className={className} style={{ display: 'block', ...style }}>
+      {words.map((w, i) => {
+        const start = i / (n + overlap - 1);
+        const end = Math.min((i + overlap) / (n + overlap - 1), 1);
+        return (
+          <RevealWord key={i} progress={scrollYProgress} range={[start, end]}>
+            {w}
+          </RevealWord>
+        );
+      })}
+    </h2>
   );
 }
