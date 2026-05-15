@@ -211,7 +211,7 @@ export default function Contact() {
               borderTop: '1px solid rgba(255,255,255,0.06)',
             }}>
               {[
-                { icon: Phone,    label: contact.phone,    href: 'tel:+33765571338', color: '#4ade80' },
+                { icon: Phone,    label: contact.phone,    href: 'tel:+33765573138', color: '#4ade80' },
                 { icon: MapPin,   label: contact.location, href: null,               color: '#60a5fa' },
                 { icon: Linkedin, label: 'LinkedIn',       href: `https://linkedin.com/in/${contact.linkedin}`, color: '#818cf8' },
               ].map(({ icon: Icon, label, href, color }, i) => (
