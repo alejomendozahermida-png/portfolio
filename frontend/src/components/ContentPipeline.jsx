@@ -99,11 +99,13 @@ function AnimatedMetric({ value }) {
   const match = String(value).match(/^(\d+)(.*)$/);
   const num = match ? parseInt(match[1]) : 0;
   const suffix = match ? match[2] : '';
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(num);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !started.current) {
         started.current = true;
+        setDisplay(0);
         const start = Date.now();
         const tick = () => {
           const p = Math.min((Date.now() - start) / 1400, 1);

@@ -4,16 +4,20 @@ import { Search, Target, Lightbulb, Zap, BarChart2 } from 'lucide-react';
 import { LangContext } from '../App';
 import { WordReveal } from './Interactive';
 
-/* ——— Animated counter ——— */
+/* ——— Animated counter — renders the final value by default, only counts
+   up from 0 if the intersection animation actually fires (never stuck at 0
+   for reduced-motion users, fast scrollers, or link-preview bots) ——— */
 function Counter({ to, suffix = '', duration = 1.8 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(to);
   const ref = useRef(null);
   const started = useRef(false);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !started.current) {
         started.current = true;
+        setCount(0);
         const start = Date.now();
         const tick = () => {
           const elapsed = (Date.now() - start) / 1000;
@@ -207,13 +211,13 @@ export default function About() {
   const { about } = t;
 
   const stats = [
-    { value: 6,  suffix: '',   label: lang === 'fr' ? 'Projets livrés' : 'Projects delivered' },
+    { value: 5,  suffix: '',   label: lang === 'fr' ? 'Projets livrés' : 'Projects delivered' },
     { value: 3,  suffix: '+',  label: lang === 'fr' ? 'Ans d\'expérience' : 'Years exp.' },
     { value: 3,  suffix: '',   label: lang === 'fr' ? 'Langues' : 'Languages' },
     { value: 1,  suffix: 'er', label: lang === 'fr' ? 'Prix Erasmus' : 'Erasmus Prize' },
   ];
 
-  const heading = lang === 'fr' ? 'Marketing, IA & produit digital' : 'Marketing, AI & digital product';
+  const heading = lang === 'fr' ? 'Automatisation, IA & données' : 'Automation, AI & data';
 
   return (
     <div className="section-pad" style={{ position: 'relative', zIndex: 10 }}>

@@ -3,29 +3,31 @@ import { useContext } from 'react';
 import { LangContext } from '../App';
 
 const ITEMS_FR = [
-  'Product Marketing',
-  'IA & Automation',
-  'Growth B2B',
-  'Brand Strategy',
-  'n8n · Claude API',
-  'Paris, France',
-  'M1 Marketing & Technologies Digitales',
-  'Alternance · Sept. 2026',
+  'Automatisation',
+  'IA appliquée',
+  'n8n',
+  'Claude API',
+  'Agents IA',
+  'Prompt engineering',
+  'Données & reporting',
+  'Terrain retail',
+  'Paris, Île-de-France',
+  'Alternance 2 ans',
   'Español · Français · English',
-  'Landing pages · Google Ads · Email',
 ];
 
 const ITEMS_EN = [
-  'Product Marketing',
-  'AI & Automation',
-  'B2B Growth',
-  'Brand Strategy',
-  'n8n · Claude API',
-  'Paris, France',
-  'M1 Marketing & Digital Technologies',
-  'Work-study · Sept. 2026',
+  'Automation',
+  'Applied AI',
+  'n8n',
+  'Claude API',
+  'AI agents',
+  'Prompt engineering',
+  'Data & reporting',
+  'Retail field experience',
+  'Paris, Île-de-France',
+  '2-year work-study',
   'Spanish · French · English',
-  'Landing pages · Google Ads · Email',
 ];
 
 function TickerTrack({ items }) {

@@ -212,7 +212,7 @@ function AppProject({ project, visual, index, reversed = false }) {
         {/* Text */}
         <div className="proj-text" style={{ order: reversed ? 2 : 1 }}>
           {/* Index + tag */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
             <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c' }}>
               {String(index).padStart(2, '0')}
             </span>
@@ -223,6 +223,18 @@ function AppProject({ project, visual, index, reversed = false }) {
             }}>
               {project.tag}
             </span>
+            {project.status && (
+              <span style={{
+                padding: '3px 10px',
+                background: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.12)',
+                borderRadius: '100px',
+                fontFamily: 'Manrope, sans-serif', fontSize: '10px', fontWeight: 600,
+                color: '#aeaeb2', letterSpacing: '0.06em', textTransform: 'uppercase',
+              }}>
+                {project.status}
+              </span>
+            )}
           </div>
 
           {/* Title */}
@@ -667,6 +679,59 @@ function AutomaProject({ project, index }) {
   );
 }
 
+/* ——— Immo Pilot — short-form, text-only project ——— */
+function SimpleProject({ project, index }) {
+  const { t } = useContext(LangContext);
+  return (
+    <motion.section
+      {...fadeIn(0)}
+      data-testid={`project-card-${project.id}`}
+      style={{ padding: '56px 0' }}
+    >
+      <AnimatedDivider />
+      <div style={{ paddingTop: '52px' }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+        <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: '11px', fontWeight: 400, color: '#3a3a3c' }}>
+          {String(index).padStart(2, '0')}
+        </span>
+        <span style={{ width: '16px', height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+        <span style={{
+          fontFamily: 'Manrope, sans-serif', fontSize: '11px', fontWeight: 500,
+          color: T2, letterSpacing: '0.1em', textTransform: 'uppercase',
+        }}>
+          {project.tag}
+        </span>
+      </div>
+
+      <h2 style={{
+        fontFamily: 'Outfit, sans-serif', fontWeight: 700,
+        fontSize: 'clamp(2.2rem, 4vw, 3rem)',
+        color: T1, letterSpacing: '-0.04em', lineHeight: 1.0, marginBottom: '14px',
+      }}>
+        {project.title}
+      </h2>
+
+      <p style={{
+        fontFamily: 'Manrope, sans-serif', fontSize: '1rem',
+        color: T2, marginBottom: '32px', fontWeight: 400,
+      }}>
+        {project.subtitle}
+      </p>
+
+      <p style={{
+        fontFamily: 'Manrope, sans-serif', fontSize: '14.5px',
+        color: '#6e6e73', lineHeight: 1.95, maxWidth: '620px',
+      }}>
+        {project.description}
+      </p>
+
+      <LearningBlock text={project.learning} label={t.projects.learningLabel} />
+
+      <SkillPills skills={project.skills} label={null} />
+    </motion.section>
+  );
+}
+
 export default function Projects() {
   const { t } = useContext(LangContext);
   const items = t.projects.items;
@@ -684,26 +749,29 @@ export default function Projects() {
           />
         </motion.div>
 
+        {/* Content Engine — meilleure preuve, premier écran après le hero */}
+        {items[5] && <WorkflowProject project={items[5]} index={1} />}
+
+        {/* Automa */}
+        <AutomaProject project={items[4]} index={2} />
+
+        {/* Immo Pilot */}
+        {items[6] && <SimpleProject project={items[6]} index={3} />}
+
         {/* Ali */}
         <AppProject
-          project={items[0]} index={1}
+          project={items[0]} index={4}
           visual={<PhoneDuo front={aliScreenshots.slice(0, 3)} back={aliScreenshots.slice(2)} />}
         />
 
         {/* Wander */}
         <AppProject
-          project={items[1]} index={2} reversed
+          project={items[1]} index={5} reversed
           visual={<PhoneDuo front={wanderScreenshots.slice(0, 2)} back={wanderScreenshots.slice(2)} />}
         />
 
         {/* Adicción Tequila — ambas campañas unificadas */}
-        <AdiccionProject projectDdm={items[2]} projectSummer={items[3]} index={3} />
-
-        {/* Automa */}
-        <AutomaProject project={items[4]} index={4} />
-
-        {/* Content Engine */}
-        {items[5] && <WorkflowProject project={items[5]} index={5} />}
+        <AdiccionProject projectDdm={items[2]} projectSummer={items[3]} index={6} />
 
         {/* Bottom divider */}
         <div style={{ borderTop: DIV }} />

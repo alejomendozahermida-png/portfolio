@@ -62,7 +62,7 @@ function App() {
               </p>
               <div style={{ display: 'flex', gap: '28px' }}>
                 {[
-                  { label: 'Email', href: 'mailto:mendoza.alejandro.mh@gmail.com' },
+                  { label: 'Email', href: 'mailto:alejomendozahermida@gmail.com' },
                   { label: 'LinkedIn', href: 'https://linkedin.com/in/alejandro-mendoza-hermida-' },
                   { label: 'CV ↓', href: '/assets/cv/alejandro-mendoza.pdf', download: true },
                 ].map(({ label, href, download }) => (

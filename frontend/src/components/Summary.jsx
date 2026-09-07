@@ -11,15 +11,15 @@ const fadeIn = (delay = 0) => ({
 });
 
 const POINTS_FR = [
-  { num: '01', title: 'Ce que je suis', text: 'Profil polyvalent marketing digital + technologies — capable de penser une stratégie, de la tester et d\'en mesurer l\'impact. À l\'aise aussi bien sur le fond (positionnement, messaging) que sur les outils (n8n, Claude API, Google Ads).' },
-  { num: '02', title: 'Ce que j\'apporte', text: 'Des projets concrets livrés : une offre B2B opérationnelle en < 2 mois, un pipeline de contenu IA automatisé à 85%, un 1er prix en recommandation stratégique. Je produis vite, j\'itère, je mesure.' },
-  { num: '03', title: 'Ce que je cherche', text: 'Une alternance à partir de septembre 2026 dans un environnement où marketing et technologies se croisent. Idéalement : product marketing, growth B2B, marketing digital ou IA appliquée au marketing.' },
+  { num: '01', title: 'Ce que je suis', text: 'Un profil qui vient du terrain et qui construit. Trois ans en magasin avant d\'apprendre à automatiser, donc quelqu\'un qui comprend pourquoi un process existe avant de proposer de le remplacer.' },
+  { num: '02', title: 'Ce que j\'apporte', text: 'Des choses livrées, pas des intentions : un pipeline de contenu automatisé de bout en bout, une offre B2B opérationnelle en moins de deux mois, un agent IA multi-tenant pour agences immobilières. Je construis vite et je mesure honnêtement.' },
+  { num: '03', title: 'Ce que je cherche', text: 'Une alternance de deux ans où je serais le premier à structurer la donnée et l\'automatisation, plutôt que le vingtième à entretenir l\'existant. Opérations, supply chain, finance, ou une agence qui livre ce type de projets.' },
 ];
 
 const POINTS_EN = [
-  { num: '01', title: 'Who I am', text: 'Versatile profile across digital marketing & technology — able to shape a strategy, test it and measure its impact. Comfortable with both substance (positioning, messaging) and tools (n8n, Claude API, Google Ads).' },
-  { num: '02', title: 'What I bring', text: 'Delivered concrete projects: a B2B offer operational in < 2 months, an AI content pipeline automated at 85%, a 1st prize in strategic recommendation. I ship fast, iterate, measure.' },
-  { num: '03', title: 'What I\'m looking for', text: 'A work-study program from September 2026 where marketing and technology intersect. Ideally: product marketing, B2B growth, digital marketing, or AI applied to marketing.' },
+  { num: '01', title: 'Who I am', text: 'A profile that comes from the field and builds. Three years on the shop floor before learning to automate, so someone who understands why a process exists before offering to replace it.' },
+  { num: '02', title: 'What I bring', text: 'Things shipped, not intentions: an end-to-end automated content pipeline, a B2B offer operational in under two months, a multi-tenant AI agent for real estate agencies. I build fast and measure honestly.' },
+  { num: '03', title: 'What I\'m looking for', text: 'A two-year work-study program where I\'d be the first to structure data and automation, rather than the twentieth to maintain what already exists. Operations, supply chain, finance, or an agency that delivers this kind of project.' },
 ];
 
 export default function Summary() {
