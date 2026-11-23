@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { LangContext } from '../App';
 import { TextEffect } from './motion/primitives';
 import SectionHead from './SectionHead';
+import SkillMap from './SkillMap';
 
 const ICON_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons';
 const EASE = [0.16, 1, 0.3, 1];
@@ -26,15 +27,6 @@ const TOOLS = [
   { name: 'Meta Ads', slug: 'meta' },
 ];
 
-const grid = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
-const cell = {
-  hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
-};
-const listItem = {
-  hidden: { opacity: 0, x: -8 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } },
-};
 
 function Tool({ tool, hidden }) {
   return (
@@ -54,21 +46,10 @@ function Tool({ tool, hidden }) {
   );
 }
 
-function SkillCell({ title, items, index }) {
-  return (
-    <motion.div className="skill-row" variants={cell} whileHover="hover">
-      <span className="skill-num">{String(index + 1).padStart(2, '0')}</span>
-      <motion.h4 className="serif" variants={{ hover: { x: 8 } }} transition={{ duration: 0.4, ease: EASE }}>{title}</motion.h4>
-      <motion.ul variants={grid}>
-        {items.map((item) => <motion.li key={item} variants={listItem}>{item}</motion.li>)}
-      </motion.ul>
-    </motion.div>
-  );
-}
 
 export default function Tools() {
   const { t, lang } = useContext(LangContext);
-  const { tools, skills } = t;
+  const { tools } = t;
 
   return (
     <section id="tools" className="section">
@@ -102,10 +83,7 @@ export default function Tools() {
       </motion.div>
 
       <div className="wrap">
-        <motion.div className="skill-list" variants={grid} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-10% 0px' }}>
-          {skills.categories.map((cat, i) => <SkillCell key={cat.title} index={i} title={cat.title} items={cat.items} />)}
-          <SkillCell index={skills.categories.length} title={skills.languagesTitle} items={skills.languages.map((l) => `${l.lang} · ${l.level}`)} />
-        </motion.div>
+        <SkillMap />
       </div>
     </section>
   );

@@ -203,7 +203,7 @@ function Project({ project, index, total, labels }) {
   const radius = useTransform(scrollYProgress, [0, 1], [48, 28]);
 
   return (
-    <article className="project" ref={ref} aria-labelledby={`p-${project.id}`}>
+    <article className="project" id={`project-${project.id}`} ref={ref} aria-labelledby={`p-${project.id}`}>
       <motion.div className="media" style={{ scale, borderRadius: radius }}>
         <Media project={project} />
       </motion.div>
