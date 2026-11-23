@@ -543,3 +543,21 @@ body {
   .sm-project-tag { display: none; }
   .sm-hint { font-size: 13px; }
 }
+
+/* ---------- Langues ---------- */
+.langs { margin-top: 110px; }
+.langs-row { display: grid; gap: 48px; margin-top: 28px; }
+@media (min-width: 800px) { .langs-row { grid-template-columns: repeat(3, 1fr); gap: 56px; } }
+.lang { outline: none; cursor: default; }
+.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 8px; }
+.lang-word { font-size: clamp(3rem, 6.5vw, 5.4rem); line-height: 1; height: 1.1em; overflow: hidden; }
+.lang-word span { display: inline-block; }
+.lang-word .lang-line { color: var(--accent); font-style: italic; font-size: 0.62em; padding-top: 0.32em; }
+.lang-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; color: var(--sage); font-size: 14px; }
+.lang-level { font-family: var(--serif); font-size: 1.6rem; color: var(--cream); }
+.cefr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 12px; }
+.cefr-step { display: flex; flex-direction: column; gap: 8px; }
+.cefr-step::before { content: ''; display: block; height: 3px; border-radius: 2px; background: var(--line-hi); }
+.cefr-bar { display: block; height: 3px; border-radius: 2px; background: var(--accent); transform-origin: left; margin-top: -11px; }
+.cefr-label { font-size: 10px; color: var(--sage-dim); letter-spacing: 0.06em; }
+.cefr-label.is-level { color: var(--cream); }

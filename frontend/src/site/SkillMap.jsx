@@ -2,6 +2,7 @@ import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, us
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { LangContext } from '../App';
 import { SKILL_GROUPS } from './skillsMap';
+import Languages from './Languages';
 
 const EASE = [0.16, 1, 0.3, 1];
 const AUTO_INTERVAL_MS = 2600;
@@ -192,10 +193,7 @@ export default function SkillMap() {
           ))}
         </div>
       </div>
-      <p className="sm-langs">
-        <span className="eyebrow">{t.skills.languagesTitle}</span>
-        {t.skills.languages.map((l) => `${l.lang} ${l.level}`).join(' · ')}
-      </p>
+      <Languages />
     </div>
   );
 }
