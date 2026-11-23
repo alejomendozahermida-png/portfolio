@@ -21,15 +21,6 @@ const MEDIA = {
       '/assets/wander/wander-final-three-results.png',
     ],
   },
-  adiccion: {
-    type: 'gallery',
-    images: [
-      { src: '/assets/adiccion/dia-de-muertos-clay-prototype.jpeg', ratio: 768 / 1374 },
-      { src: '/assets/adiccion/dia-de-muertos-decorated-bottle.png', ratio: 1144 / 2048 },
-      { src: '/assets/adiccion/summer-campaign-beach-product.png', ratio: 1649 / 2048 },
-      { src: '/assets/adiccion/summer-product-on-shore.png', ratio: 1 },
-    ],
-  },
   automa: { type: 'browser', url: 'Automa · landing page', src: '/assets/automa/automa-landing-v2.html' },
   kivora: { type: 'browser', url: 'n8n · Kivora Support Triage', image: '/assets/kivora/kivora-workflow.png' },
   'content-engine': { type: 'pipeline' },

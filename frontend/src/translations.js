@@ -12,12 +12,12 @@ export const translations = {
       name1: "Alejandro",
       name2: "Mendoza",
       name3: "Hermida",
-      title: "Automatisation, IA & projets digitaux",
-      subtitle: "Automatisation · Données · IA appliquée aux opérations",
+      title: "IA appliquée, data & automatisation",
+      subtitle: "IA appliquée · Data · Automatisation",
       location: "Paris, France",
       languages: "FR · ES · EN",
       school: "MSc IA appliquée au business · en alternance",
-      headline: ["J'automatise", "le travail que", "personne ne voit"],
+      headline: ["Je rends l'IA", "et la donnée", "utiles au quotidien"],
       scroll: "Défiler pour découvrir",
       principlesLabel: "Ma façon de travailler",
       workLabel: "Projets",
@@ -27,7 +27,7 @@ export const translations = {
     },
     about: {
       sectionLabel: "À propos",
-      text: "Je suis Alejandro Mendoza Hermida. J'ai une licence en Administration et Échanges Internationaux, trois ans de vente en magasin (Décathlon, dans un point de vente pilote sur l'omnicanal, puis Castorama), et je construis depuis deux ans des automatisations pour de petites structures. Ce croisement n'est pas un hasard. La plupart des projets d'automatisation n'échouent pas pour des raisons techniques : ils échouent parce que personne n'a demandé à l'équipe concernée comment elle travaille vraiment. J'ai été de ce côté-là du problème, en rayon, avec des outils décidés ailleurs. Je démarre un MSc en IA appliquée au business, en alternance sur deux ans.",
+      text: "Je suis Alejandro Mendoza Hermida. J'ai une licence en Administration et Échanges Internationaux, trois ans de vente en magasin (Décathlon, dans un point de vente pilote sur l'omnicanal, puis Castorama), et je construis depuis deux ans des outils d'IA et d'automatisation pour de petites structures. Ce croisement n'est pas un hasard. La plupart des projets d'IA ou de data n'échouent pas pour des raisons techniques : ils échouent parce que personne n'a demandé à l'équipe concernée comment elle travaille vraiment. J'ai été de ce côté-là du problème, en rayon, avec des outils décidés ailleurs. Je démarre un MSc en IA appliquée au business et je cherche une alternance de deux ans en IA ou en data.",
       processTitle: "Ma façon de travailler",
       steps: [
         { number: "01", title: "Comprendre le besoin", desc: "Avant de produire quoi que ce soit, chercher le vrai problème, pas celui qu'on formule en premier." },
@@ -64,7 +64,7 @@ export const translations = {
         },
         {
           id: "kivora",
-          tag: "Automation · n8n · IA",
+          tag: "IA · n8n · Automatisation",
           status: "MSc IA · Eugenia School · cas d'usage Wesype",
           title: "Kivora",
           subtitle: "Triage automatique du support client",
@@ -102,15 +102,6 @@ export const translations = {
           skills: ["Product thinking", "Compréhension utilisateur", "Proposition de valeur", "Logique de recommandation", "UX mobile décision"]
         },
         {
-          id: "adiccion",
-          tag: "Branding · Direction artistique",
-          title: "Adicción Tequila",
-          subtitle: "Édition Día de Muertos & collection été",
-          description: "Direction artistique de deux déclinaisons de la marque. L'édition collector Día de Muertos, du prototype en argile jusqu'à la direction graphique finale, avec un travail approfondi sur les codes culturels de la fête des morts mexicaine. Puis la collection été : tequila, plage, soleil couchant, matière transparente, une déclinaison saisonnière légère et premium qui adapte le territoire de la marque sans perdre son essence.",
-          learning: "S'approprier des codes symboliques forts sans les trahir, puis changer de ton et de codes visuels d'une saison à l'autre en restant reconnaissable : la contrainte de cohérence comme moteur créatif.",
-          skills: ["Direction artistique", "Branding produit", "Storytelling culturel", "Branding saisonnier", "Photographie produit", "Cohérence marque"]
-        },
-        {
           id: "automa",
           tag: "B2B · IA · Growth",
           title: "Automa",
@@ -126,7 +117,7 @@ export const translations = {
         },
         {
           id: "content-engine",
-          tag: "Automation · IA · n8n",
+          tag: "IA · Automatisation · n8n",
           title: "Content Engine",
           subtitle: "Pipeline IA d'automatisation de contenu B2B",
           description: "Pipeline IA construit sur n8n : une thématique en entrée, 4 publications en sortie (blog, LinkedIn, Instagram, visuel) en moins de 5 minutes. Claude rédige, GPT Image génère les visuels, le tout publié automatiquement avec un ton de voix adapté à chaque canal.",
@@ -146,34 +137,29 @@ export const translations = {
       sectionTitle: "Compétences mobilisées",
       categories: [
         {
-          title: "IA & automation",
+          title: "IA & agents",
           icon: "Zap",
-          color: "#10B981",
-          items: ["n8n · Claude API · ChatGPT", "Prompt engineering", "Workflows marketing", "Automatisation de contenu", "APIs & intégrations"]
+          items: ["Claude API · Gemini · OpenAI", "Agents IA (H Company)", "Prompt engineering", "Garde-fous et tests de modèles", "Classification de texte"]
         },
         {
-          title: "Données & opérations",
+          title: "Data",
           icon: "TrendingUp",
-          color: "#0886a8",
-          items: ["Reporting", "Tableaux de bord", "Qualité de données", "Cartographie de process"]
+          items: ["Python", "Supabase · PostgreSQL", "Google Sheets", "Reporting & tableaux de bord", "Qualité de données", "Analyse de KPIs"]
+        },
+        {
+          title: "Automatisation",
+          icon: "Target",
+          items: ["n8n", "APIs & intégrations", "Workflows versionnés en TypeScript", "Cartographie de process"]
         },
         {
           title: "Product",
           icon: "Target",
-          color: "#8B5CF6",
-          items: ["Proposition de valeur", "Compréhension utilisateur", "Positionnement", "Go-to-market", "Messages de conversion"]
+          items: ["Proposition de valeur", "Compréhension utilisateur", "Positionnement", "Go-to-market"]
         },
         {
-          title: "Brand & contenu",
+          title: "Marketing & contenu",
           icon: "Pen",
-          color: "#06B6D4",
-          items: ["Copywriting", "Storytelling", "Ton de voix", "Identité de marque", "Social media"]
-        },
-        {
-          title: "Marketing digital",
-          icon: "TrendingUp",
-          color: "#FF5E3A",
-          items: ["Landing pages", "Google Ads / Meta Ads", "Email marketing", "A/B testing", "Analyse de conversion"]
+          items: ["Copywriting", "Landing pages", "A/B testing", "Google Ads / Meta Ads", "Storytelling"]
         }
       ],
       languagesTitle: "Langues",
@@ -261,9 +247,9 @@ export const translations = {
     contact: {
       sectionLabel: "Contact",
       title: "Parlons-en",
-      subtitle: "Je recherche une alternance sur deux ans, rythme 4 jours entreprise / 1 jour école, dans un environnement où l'automatisation et la donnée font la différence.",
-      topics: "Sujets : Automatisation des process · Données & reporting · IA appliquée aux opérations · Agents IA · Supply chain & retail",
-      availability: "Alternance sur deux ans · Île-de-France",
+      subtitle: "Je recherche une alternance de deux ans en IA ou en data, rythme 4 jours entreprise / 1 jour école, dans une équipe où les modèles et les données servent des décisions concrètes.",
+      topics: "Sujets : IA appliquée · Agents IA · Data & reporting · Analyse de données · Automatisation des process",
+      availability: "Alternance IA ou data · 2 ans · Île-de-France",
       email: "alejomendozahermida@gmail.com",
       phone: "",
       location: "Paris, France",
@@ -274,7 +260,7 @@ export const translations = {
     tools: {
       sectionLabel: "Outils",
       sectionTitle: "Mon stack au quotidien",
-      subtitle: "Les logiciels et plateformes que j'utilise pour concevoir, automatiser et faire grandir des projets."
+      subtitle: "Les outils que j'utilise pour construire des agents IA, traiter la donnée et automatiser les process."
     }
   },
   en: {
@@ -290,12 +276,12 @@ export const translations = {
       name1: "Alejandro",
       name2: "Mendoza",
       name3: "Hermida",
-      title: "Automation, AI & digital projects",
-      subtitle: "Automation · Data · AI applied to operations",
+      title: "Applied AI, data & automation",
+      subtitle: "Applied AI · Data · Automation",
       location: "Paris, France",
       languages: "FR · ES · EN",
       school: "MSc AI Applied to Business · Work-study program",
-      headline: ["I automate", "the work that", "nobody sees"],
+      headline: ["I make AI", "and data", "useful every day"],
       scroll: "Scroll to discover",
       principlesLabel: "How I work",
       workLabel: "Work",
@@ -305,7 +291,7 @@ export const translations = {
     },
     about: {
       sectionLabel: "About",
-      text: "I'm Alejandro Mendoza Hermida. I hold a Bachelor's degree in International Business Administration, three years of in-store sales (Décathlon, in a pilot store testing omnichannel strategies, then Castorama), and for the past two years I've been building automations for small businesses. That combination isn't a coincidence. Most automation projects don't fail for technical reasons: they fail because no one asked the team involved how they actually work. I've been on that side of the problem, on the shop floor, with tools decided elsewhere. I'm starting an MSc in AI Applied to Business, on a two-year work-study program.",
+      text: "I'm Alejandro Mendoza Hermida. I hold a Bachelor's degree in International Business Administration, three years of in-store sales (Décathlon, in a pilot store testing omnichannel strategies, then Castorama), and for the past two years I've been building AI and automation tools for small businesses. That combination isn't a coincidence. Most AI and data projects don't fail for technical reasons: they fail because no one asked the team involved how they actually work. I've been on that side of the problem, on the shop floor, with tools decided elsewhere. I'm starting an MSc in AI Applied to Business and I'm looking for a two-year work-study role in AI or data.",
       processTitle: "How I work",
       steps: [
         { number: "01", title: "Understand the need", desc: "Before producing anything, find the real problem, not the one stated first." },
@@ -342,7 +328,7 @@ export const translations = {
         },
         {
           id: "kivora",
-          tag: "Automation · n8n · AI",
+          tag: "AI · n8n · Automation",
           status: "MSc AI · Eugenia School · Wesype use case",
           title: "Kivora",
           subtitle: "Automated customer support triage",
@@ -380,15 +366,6 @@ export const translations = {
           skills: ["Product thinking", "User understanding", "Clear value proposition", "Recommendation logic", "Decision-focused UX"]
         },
         {
-          id: "adiccion",
-          tag: "Branding · Art Direction",
-          title: "Adicción Tequila",
-          subtitle: "Día de Muertos edition & summer collection",
-          description: "Art direction for two variations of the brand. The Día de Muertos collector edition, from clay prototype to final graphic direction, built on deep research into the cultural codes of the Mexican celebration. Then the summer collection: tequila, beach, setting sun, transparent material, a light and premium seasonal variation that adapts the brand's territory without losing its essence.",
-          learning: "Drawing from strong symbolic codes without betraying them, then shifting tone and visual codes from one season to the next while staying recognisable: consistency as a creative driver.",
-          skills: ["Art direction", "Product branding", "Cultural storytelling", "Seasonal branding", "Product photography", "Brand consistency"]
-        },
-        {
           id: "automa",
           tag: "B2B · AI · Growth",
           title: "Automa",
@@ -404,7 +381,7 @@ export const translations = {
         },
         {
           id: "content-engine",
-          tag: "Automation · AI · n8n",
+          tag: "AI · Automation · n8n",
           title: "Content Engine",
           subtitle: "AI content automation pipeline for B2B",
           description: "AI pipeline built on n8n: one topic in, 4 publications out (blog, LinkedIn, Instagram, visual) in under 5 minutes. Claude writes, GPT Image generates visuals, everything published automatically with a channel-adapted brand voice.",
@@ -424,34 +401,29 @@ export const translations = {
       sectionTitle: "Key competencies",
       categories: [
         {
-          title: "AI & automation",
+          title: "AI & agents",
           icon: "Zap",
-          color: "#10B981",
-          items: ["n8n · Claude API · ChatGPT", "Prompt engineering", "Marketing workflows", "Content automation", "APIs & integrations"]
+          items: ["Claude API · Gemini · OpenAI", "AI agents (H Company)", "Prompt engineering", "Guardrails & model testing", "Text classification"]
         },
         {
-          title: "Data & operations",
+          title: "Data",
           icon: "TrendingUp",
-          color: "#0886a8",
-          items: ["Reporting", "Dashboards", "Data quality", "Process mapping"]
+          items: ["Python", "Supabase · PostgreSQL", "Google Sheets", "Reporting & dashboards", "Data quality", "KPI analysis"]
+        },
+        {
+          title: "Automation",
+          icon: "Target",
+          items: ["n8n", "APIs & integrations", "Workflows versioned in TypeScript", "Process mapping"]
         },
         {
           title: "Product",
           icon: "Target",
-          color: "#8B5CF6",
-          items: ["Value proposition", "User understanding", "Positioning", "Go-to-market", "Conversion messaging"]
+          items: ["Value proposition", "User understanding", "Positioning", "Go-to-market"]
         },
         {
-          title: "Brand & content",
+          title: "Marketing & content",
           icon: "Pen",
-          color: "#06B6D4",
-          items: ["Copywriting", "Storytelling", "Brand voice", "Brand identity", "Social media"]
-        },
-        {
-          title: "Digital marketing",
-          icon: "TrendingUp",
-          color: "#FF5E3A",
-          items: ["Landing pages", "Google Ads / Meta Ads", "Email marketing", "A/B testing", "Conversion analysis"]
+          items: ["Copywriting", "Landing pages", "A/B testing", "Google Ads / Meta Ads", "Storytelling"]
         }
       ],
       languagesTitle: "Languages",
@@ -538,9 +510,9 @@ export const translations = {
     contact: {
       sectionLabel: "Contact",
       title: "Let's talk",
-      subtitle: "I'm looking for a two-year work-study program, 4 days at the company / 1 day at school, somewhere automation and data make a real difference.",
-      topics: "Topics: Process automation · Data & reporting · AI applied to operations · AI agents · Supply chain & retail",
-      availability: "Two-year work-study · Île-de-France",
+      subtitle: "I'm looking for a two-year work-study role in AI or data, 4 days at the company / 1 day at school, in a team where models and data drive real decisions.",
+      topics: "Topics: Applied AI · AI agents · Data & reporting · Data analysis · Process automation",
+      availability: "AI or data work-study · 2 years · Île-de-France",
       email: "alejomendozahermida@gmail.com",
       phone: "",
       location: "Paris, France",
@@ -551,7 +523,7 @@ export const translations = {
     tools: {
       sectionLabel: "Tools",
       sectionTitle: "My daily stack",
-      subtitle: "The software and platforms I use to design, automate, and grow projects."
+      subtitle: "The tools I use to build AI agents, work with data and automate processes."
     }
   }
 };
