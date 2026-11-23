@@ -561,3 +561,10 @@ body {
 .cefr-bar { display: block; height: 3px; border-radius: 2px; background: var(--accent); transform-origin: left; margin-top: -11px; }
 .cefr-label { font-size: 10px; color: var(--sage-dim); letter-spacing: 0.06em; }
 .cefr-label.is-level { color: var(--cream); }
+
+/* ---------- Ligne email (Contact) ---------- */
+.mail-line { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; font-size: 13px; color: var(--sage); }
+.mail-copy { background: none; border: 0; padding: 0; font: inherit; color: var(--sage); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: color 0.25s; }
+.mail-copy:hover, .mail-line a:hover { color: var(--cream); }
+.mail-line a { color: var(--sage); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-hi); transition: color 0.25s; }
+.mail-copy:focus-visible, .mail-line a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
