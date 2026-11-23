@@ -72,7 +72,6 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
         >
-          <span className="chip"><span className="live" aria-hidden="true" />{t.hero.badge}</span>
           <span className="chip">{t.hero.languages}</span>
         </motion.div>
       </motion.div>
