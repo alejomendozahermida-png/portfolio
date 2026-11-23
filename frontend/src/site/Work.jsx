@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { LangContext } from '../App';
+import Pipeline from './Pipeline';
 
 const MEDIA = {
   ghost: { type: 'browser', url: 'ghost-the-task.vercel.app', image: '/assets/ghost/ghost-fiche-workflow.jpeg' },
@@ -30,6 +31,8 @@ const MEDIA = {
     ],
   },
   automa: { type: 'browser', url: 'Automa · landing page', src: '/assets/automa/automa-landing-v2.html' },
+  kivora: { type: 'browser', url: 'n8n · Kivora Support Triage', image: '/assets/kivora/kivora-workflow.png' },
+  'content-engine': { type: 'pipeline' },
 };
 
 const FRAME_W = 1440;
@@ -86,6 +89,9 @@ function Media({ project }) {
         </BrowserFrame>
       </div>
     );
+  }
+  if (media.type === 'pipeline') {
+    return <Pipeline />;
   }
   if (media.type === 'phones') {
     return (

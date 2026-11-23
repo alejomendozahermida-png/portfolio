@@ -388,3 +388,26 @@ body {
 .skill-cell h4 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
 .skill-cell ul { margin-top: 14px; display: grid; gap: 6px; }
 .skill-cell li { list-style: none; color: var(--sage); font-size: 14px; }
+
+/* ---------- Pipeline (Content Engine) ---------- */
+.pipeline { width: 100%; max-width: 1000px; margin: 0; }
+.pipeline svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pipeline figcaption { margin-top: 18px; text-align: center; font-size: 13px; color: var(--sage); }
+.pl-wire { fill: none; stroke: var(--line-hi); stroke-width: 1.5; }
+.pl-beam {
+  fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 40 560; stroke-dashoffset: 600;
+  animation: pl-flow 2.6s linear infinite;
+}
+@keyframes pl-flow { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pl-beam { animation: none; display: none; } }
+.pl-node { fill: var(--ink); stroke: var(--line-hi); stroke-width: 1; }
+.pl-accent { stroke: rgba(255, 106, 61, 0.55); }
+.pl-icon-bg { fill: var(--ink-3); }
+.pl-icon { filter: invert(0.94) sepia(0.08); }
+.pl-spark { fill: var(--accent); }
+.pl-title { fill: var(--cream); font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.pl-sub { fill: var(--sage); font-family: var(--sans); font-size: 12px; }
+.pl-out { fill: var(--ink-3); stroke: var(--line); }
+.pl-img { fill: none; stroke: var(--cream); stroke-width: 1.6; }
+.pl-out-text { fill: var(--cream); font-family: var(--sans); font-size: 14px; }

@@ -63,6 +63,25 @@ export const translations = {
           ]
         },
         {
+          id: "kivora",
+          tag: "Automation · n8n · IA",
+          status: "MSc IA · Eugenia School · cas d'usage Wesype",
+          title: "Kivora",
+          subtitle: "Triage automatique du support client",
+          description: "Workflow n8n qui lit les tickets de support, décide pour chacun s'il reçoit une réponse automatique, un brouillon à valider ou s'il est escaladé à la bonne équipe (support, finance, technique, sécurité, DPO), puis trace chaque décision. Les cas simples reçoivent une réponse rédigée par Gemini à partir des seuls documents validés ; les cas sensibles (remboursement, RGPD, injection de prompt) ne reçoivent jamais de réponse automatique. Le niveau de traitement est décidé par des règles, jamais par le modèle : les modèles proposent, le code dispose.",
+          learning: "Un modèle qui classe ne doit pas décider seul. J'ai appris à empiler des garde-fous indépendants (règles par mots-clés, seuils de confiance, contrôle du brouillon) qui ne peuvent que monter le niveau d'escalade, et à tester chaque ticket contre un niveau attendu plutôt que d'après l'impression que ça marche.",
+          skills: ["n8n", "Gemini", "Classification (Jev 1.14)", "Garde-fous anti-injection", "Gmail · Google Sheets", "Workflow versionné en TypeScript", "Tests par cas"],
+          metrics: [
+            { value: "10/10", label: "tickets au niveau attendu (passe réelle)" },
+            { value: "3", label: "niveaux : réponse, brouillon, escalade" },
+            { value: "23", label: "nœuds natifs, aucun nœud Code" },
+            { value: "0", label: "réponse automatique sur un cas sensible" }
+          ],
+          links: [
+            { label: "Code et démo sur GitHub", href: "https://github.com/alejomendozahermida-png/n8n-eugeniaschool" }
+          ]
+        },
+        {
           id: "ali",
           tag: "Product · UX · IA",
           status: "Concept produit",
@@ -319,6 +338,25 @@ export const translations = {
           links: [
             { label: "Try Ghost", href: "https://ghost-the-task.vercel.app" },
             { label: "Code on GitHub", href: "https://github.com/alejomendozahermida-png/ghost" }
+          ]
+        },
+        {
+          id: "kivora",
+          tag: "Automation · n8n · AI",
+          status: "MSc AI · Eugenia School · Wesype use case",
+          title: "Kivora",
+          subtitle: "Automated customer support triage",
+          description: "n8n workflow that reads support tickets, decides for each one whether it gets an automatic reply, a draft to review, or an escalation to the right team (support, finance, tech, security, DPO), then logs every decision. Simple cases get a reply written by Gemini from approved documents only; sensitive cases (refunds, GDPR, prompt injection) never get an automatic reply. The handling level is decided by rules, never by the model: models suggest, code decides.",
+          learning: "A model that classifies shouldn't decide alone. I learned to stack independent guardrails (keyword rules, confidence thresholds, draft checks) that can only raise the escalation level, and to test each ticket against an expected level rather than a feeling that it works.",
+          skills: ["n8n", "Gemini", "Classification (Jev 1.14)", "Prompt-injection guardrails", "Gmail · Google Sheets", "Workflow versioned in TypeScript", "Case-based testing"],
+          metrics: [
+            { value: "10/10", label: "tickets at the expected level (live run)" },
+            { value: "3", label: "levels: reply, draft, escalation" },
+            { value: "23", label: "native nodes, no Code node" },
+            { value: "0", label: "automatic replies on sensitive cases" }
+          ],
+          links: [
+            { label: "Code and demo on GitHub", href: "https://github.com/alejomendozahermida-png/n8n-eugeniaschool" }
           ]
         },
         {
