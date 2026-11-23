@@ -8,22 +8,22 @@ const ICON_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons';
 const EASE = [0.16, 1, 0.3, 1];
 
 const TOOLS = [
-  { name: 'n8n', slug: 'n8n', color: '#EA4B71' },
-  { name: 'Claude', slug: 'anthropic', color: '#D97757' },
-  { name: 'OpenAI', slug: 'openai', color: '#ECEEE6' },
-  { name: 'Hugging Face', slug: 'huggingface', color: '#FFD21E' },
-  { name: 'Supabase', slug: 'supabase', color: '#3FCF8E' },
-  { name: 'Vercel', slug: 'vercel', color: '#ECEEE6' },
-  { name: 'Next.js', slug: 'nextdotjs', color: '#ECEEE6' },
-  { name: 'React', slug: 'react', color: '#61DAFB' },
-  { name: 'Python', slug: 'python', color: '#FFD43B' },
-  { name: 'GitHub', slug: 'github', color: '#ECEEE6' },
-  { name: 'Figma', slug: 'figma', color: '#F24E1E' },
-  { name: 'Notion', slug: 'notion', color: '#ECEEE6' },
-  { name: 'Google Sheets', slug: 'googlesheets', color: '#34A853' },
-  { name: 'HubSpot', slug: 'hubspot', color: '#FF7A59' },
-  { name: 'Google Ads', slug: 'googleads', color: '#4285F4' },
-  { name: 'Meta Ads', slug: 'meta', color: '#0867DF' },
+  { name: 'n8n', slug: 'n8n' },
+  { name: 'Claude', slug: 'anthropic' },
+  { name: 'OpenAI', slug: 'openai' },
+  { name: 'Hugging Face', slug: 'huggingface' },
+  { name: 'Supabase', slug: 'supabase' },
+  { name: 'Vercel', slug: 'vercel' },
+  { name: 'Next.js', slug: 'nextdotjs' },
+  { name: 'React', slug: 'react' },
+  { name: 'Python', slug: 'python' },
+  { name: 'GitHub', slug: 'github' },
+  { name: 'Figma', slug: 'figma' },
+  { name: 'Notion', slug: 'notion' },
+  { name: 'Google Sheets', slug: 'googlesheets' },
+  { name: 'HubSpot', slug: 'hubspot' },
+  { name: 'Google Ads', slug: 'googleads' },
+  { name: 'Meta Ads', slug: 'meta' },
 ];
 
 const grid = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
@@ -40,7 +40,6 @@ function Tool({ tool, hidden }) {
   return (
     <motion.div
       className="tool"
-      style={{ '--tool-color': tool.color }}
       aria-hidden={hidden || undefined}
       whileHover={{ y: -6, scale: 1.04 }}
       transition={{ type: 'spring', stiffness: 300, damping: 18 }}
