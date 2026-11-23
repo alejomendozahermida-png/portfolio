@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { LangContext } from '../App';
 
 const FLOATS = [
-  { src: '/assets/ghost/ghost-dashboard.png', style: { top: '14%', left: '4%', width: 'clamp(120px, 16vw, 230px)', aspectRatio: '4 / 3' }, speed: -140, rotate: -6, delay: 0.5 },
+  { src: '/assets/ghost/ghost-accueil.png', style: { top: '14%', left: '4%', width: 'clamp(120px, 16vw, 230px)', aspectRatio: '4 / 3' }, speed: -140, rotate: -6, delay: 0.5 },
   { src: '/assets/wander/wander-home-discover.png', style: { top: '9%', right: '10%', width: 'clamp(80px, 9vw, 130px)', aspectRatio: '9 / 19' }, speed: -220, rotate: 8, delay: 0.65, hideSm: true },
   { src: '/assets/adiccion/dia-de-muertos-decorated-bottle.png', style: { bottom: '12%', left: '9%', width: 'clamp(90px, 11vw, 160px)', aspectRatio: '3 / 4' }, speed: -80, rotate: 5, delay: 0.8, hideSm: true },
   { src: '/assets/ali/ali-home-emotional-sanctuary.png', style: { bottom: '10%', right: '5%', width: 'clamp(90px, 10vw, 145px)', aspectRatio: '9 / 19' }, speed: -180, rotate: -7, delay: 0.95 },

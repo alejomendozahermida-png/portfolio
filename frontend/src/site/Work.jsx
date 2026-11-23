@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { LangContext } from '../App';
 
 const MEDIA = {
-  ghost: { type: 'wide', images: ['/assets/ghost/ghost-dashboard.png'] },
+  ghost: { type: 'wide', images: ['/assets/ghost/ghost-fiche-workflow.jpeg'] },
   ali: {
     type: 'row',
     images: [
