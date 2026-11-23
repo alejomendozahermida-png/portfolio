@@ -7,7 +7,6 @@ const FLOATS = [
   { src: '/assets/wander/wander-home-discover.png', style: { top: '9%', right: '10%', width: 'clamp(80px, 9vw, 130px)', aspectRatio: '9 / 19' }, speed: -220, rotate: 8, delay: 0.65, hideSm: true },
   { src: '/assets/kivora/kivora-workflow.png', style: { bottom: '12%', left: '6%', width: 'clamp(140px, 17vw, 250px)', aspectRatio: '16 / 9' }, speed: -80, rotate: 5, delay: 0.8, hideSm: true },
   { src: '/assets/ali/ali-home-emotional-sanctuary.png', style: { bottom: '10%', right: '5%', width: 'clamp(90px, 10vw, 145px)', aspectRatio: '9 / 19' }, speed: -180, rotate: -7, delay: 0.95 },
-  { src: '/assets/profile/alejandro-profile-photo.jpeg', style: { top: '44%', right: '2%', width: 'clamp(70px, 7vw, 104px)', aspectRatio: '1 / 1' }, speed: -60, rotate: 4, delay: 1.1, hideSm: true },
 ];
 
 function Float({ item, progress, reduce }) {

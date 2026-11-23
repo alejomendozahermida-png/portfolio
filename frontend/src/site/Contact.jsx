@@ -10,7 +10,32 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-        <span className="eyebrow">{c.availability}</span>
+        <motion.figure
+          className="portrait"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="portrait-arch">
+            <img src="/assets/profile/alejandro-profile-photo.jpeg" alt="Alejandro Mendoza Hermida" loading="lazy" />
+          </div>
+          <a className="ring" href={`mailto:${c.email}`} aria-label={c.cta}>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="ring-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+              </defs>
+              <text textLength="272" lengthAdjust="spacing">
+                <textPath href="#ring-path" textLength="272" lengthAdjust="spacing">
+                  {lang === 'fr' ? 'Écrivez-moi · IA & data · Paris · ' : 'Write to me · AI & data · Paris · '}
+                </textPath>
+              </text>
+            </svg>
+            <span className="ring-arrow">↗</span>
+          </a>
+        </motion.figure>
+
+        <span className="eyebrow" style={{ display: 'block', marginTop: 48 }}>{c.availability}</span>
         <motion.h2
           className="contact-title serif"
           style={{ marginTop: 28 }}

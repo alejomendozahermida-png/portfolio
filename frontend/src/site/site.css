@@ -411,3 +411,46 @@ body {
 .pl-out { fill: var(--ink-3); stroke: var(--line); }
 .pl-img { fill: none; stroke: var(--cream); stroke-width: 1.6; }
 .pl-out-text { fill: var(--cream); font-family: var(--sans); font-size: 14px; }
+
+/* ---------- Portrait (Contact) ---------- */
+.portrait { position: relative; width: clamp(180px, 22vw, 260px); margin: 0 auto; }
+.portrait-arch {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 28px 28px;
+  overflow: hidden;
+  border: 1px solid var(--line-hi);
+  background: var(--ink-3);
+  position: relative;
+}
+.portrait-arch img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.05) brightness(0.9);
+  transform: scale(1.04);
+  transition: filter 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.portrait-arch::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6, 20, 14, 0) 40%, rgba(6, 20, 14, 0.55)), rgba(60, 110, 80, 0.28);
+  mix-blend-mode: multiply;
+  transition: opacity 0.8s var(--ease);
+}
+.portrait:hover .portrait-arch img { filter: none; transform: scale(1); }
+.portrait:hover .portrait-arch::after { opacity: 0; }
+@media (hover: none) { .portrait-arch img { filter: none; } .portrait-arch::after { opacity: 0.4; } }
+
+.ring {
+  position: absolute; right: -44px; bottom: 28px;
+  width: 112px; height: 112px; border-radius: 50%;
+  background: var(--accent); color: var(--ink);
+  display: grid; place-items: center;
+  box-shadow: 0 20px 40px -16px rgba(255, 106, 61, 0.5);
+  transition: transform 0.4s var(--ease);
+}
+.ring:hover { transform: scale(1.06); }
+.ring:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: ring-spin 14s linear infinite; }
+.ring text { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink); }
+.ring-arrow { font-size: 26px; line-height: 1; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ring svg { animation: none; } }
+@media (max-width: 640px) { .ring { width: 92px; height: 92px; right: -30px; } .ring-arrow { font-size: 22px; } }
