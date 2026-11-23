@@ -17,6 +17,11 @@ export const translations = {
       location: "Paris, France",
       languages: "FR · ES · EN",
       school: "MSc IA appliquée au business · en alternance",
+      headline: ["J'automatise", "le travail que", "personne ne voit"],
+      scroll: "Défiler pour découvrir",
+      principlesLabel: "Ma façon de travailler",
+      workLabel: "Projets",
+      backgroundLabel: "Parcours",
       cta1: "Voir les projets",
       cta2: "Me contacter"
     },
@@ -37,6 +42,27 @@ export const translations = {
       skillsLabel: "Compétences montrées",
       learningLabel: "Ce que j'en retiens",
       items: [
+        {
+          id: "ghost",
+          tag: "Hackathon · Agents IA · CTO",
+          status: "Build The Future · Eugenia × H Company · nov. 2026",
+          title: "Ghost",
+          subtitle: "Voir le travail. Faire disparaître la corvée.",
+          description: "Ghost observe le travail à l'écran, repère la tâche répétitive que plus personne ne voit, puis la fait exécuter par l'agent de H Company devant le client, chrono à l'appui. Cas de preuve : une agence immobilière qui recopie chaque annonce sur 3 sites sans passerelle. 12 minutes à la main, 99 secondes pour l'agent, vérifié sur les 3 sites. En tant que CTO de l'équipe 14, j'ai construit le recorder (capture limitée aux logiciels autorisés, floutage en local) et la boucle de preuve : l'agent H remplit les formulaires, notre code mesure la durée et relit les sites pour vérifier, jamais d'après ce que l'agent déclare.",
+          learning: "Un agent qui dit « c'est publié » n'a rien prouvé. J'ai appris à séparer ce que l'IA déclare de ce que le code vérifie, à piéger l'agent avec de fausses annonces pour mesurer ses refus, et à afficher honnêtement ce qui est réel et ce qui est simulé.",
+          skills: ["Agents IA (H Company)", "Python", "OCR & floutage local", "Supabase", "Vérification automatique", "Next.js · Vercel", "Lead technique"],
+          metrics: [
+            { value: "99 s", label: "au lieu de 12 min à la main" },
+            { value: "3/3", label: "sites vérifiés par notre code" },
+            { value: "205 h", label: "récupérables par an (agence)" },
+            { value: "0,10 $", label: "par exécution de l'agent" }
+          ],
+          images: ["/assets/ghost/ghost-dashboard.png", "/assets/ghost/ghost-architecture.png"],
+          links: [
+            { label: "Code sur GitHub", href: "https://github.com/kudozinho/Team_14_Eugenia" },
+            { label: "Site de test", href: "https://ghost-portail-c.vercel.app/publier" }
+          ]
+        },
         {
           id: "ali",
           tag: "Product · UX · IA",
@@ -269,6 +295,11 @@ export const translations = {
       location: "Paris, France",
       languages: "FR · ES · EN",
       school: "MSc AI Applied to Business · Work-study program",
+      headline: ["I automate", "the work that", "nobody sees"],
+      scroll: "Scroll to discover",
+      principlesLabel: "How I work",
+      workLabel: "Work",
+      backgroundLabel: "Background",
       cta1: "See projects",
       cta2: "Get in touch"
     },
@@ -289,6 +320,27 @@ export const translations = {
       skillsLabel: "Skills demonstrated",
       learningLabel: "What I took from it",
       items: [
+        {
+          id: "ghost",
+          tag: "Hackathon · AI agents · CTO",
+          status: "Build The Future · Eugenia × H Company · Nov 2026",
+          title: "Ghost",
+          subtitle: "See the work. Ghost the task.",
+          description: "Ghost watches work on screen, spots the repetitive task nobody notices anymore, then has H Company's agent do it in front of the client, with a stopwatch. Proof case: a real estate agency that retypes every listing on 3 sites with no connector between them. 12 minutes by hand, 99 seconds for the agent, verified on all 3 sites. As CTO of team 14, I built the recorder (capture limited to approved apps, blurring done locally) and the proof loop: the H agent fills in the forms, our code times it and re-reads the sites to verify, never trusting what the agent claims.",
+          learning: "An agent saying \"it's published\" proves nothing. I learned to separate what the AI claims from what the code verifies, to trap the agent with fake listings to measure its refusals, and to show honestly what is real and what is simulated.",
+          skills: ["AI agents (H Company)", "Python", "Local OCR & blurring", "Supabase", "Automated verification", "Next.js · Vercel", "Tech lead"],
+          metrics: [
+            { value: "99 s", label: "instead of 12 min by hand" },
+            { value: "3/3", label: "sites verified by our code" },
+            { value: "205 h", label: "recoverable per year (agency)" },
+            { value: "$0.10", label: "per agent run" }
+          ],
+          images: ["/assets/ghost/ghost-dashboard.png", "/assets/ghost/ghost-architecture.png"],
+          links: [
+            { label: "Code on GitHub", href: "https://github.com/kudozinho/Team_14_Eugenia" },
+            { label: "Test site", href: "https://ghost-portail-c.vercel.app/publier" }
+          ]
+        },
         {
           id: "ali",
           tag: "Product · UX · AI",
