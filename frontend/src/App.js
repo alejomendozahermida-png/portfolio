@@ -5,6 +5,7 @@ import Hero from './site/Hero';
 import Manifesto from './site/Manifesto';
 import Principles from './site/Principles';
 import Work from './site/Work';
+import Tools from './site/Tools';
 import Background from './site/Background';
 import Contact from './site/Contact';
 import './site/site.css';
@@ -28,6 +29,7 @@ function App() {
           <Manifesto />
           <Principles />
           <Work />
+          <Tools />
           <Background />
           <Contact />
         </main>

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { LangContext } from '../App';
 
-const SECTION_IDS = ['hero', 'principles', 'work', 'background', 'contact'];
+const SECTION_IDS = ['hero', 'principles', 'work', 'tools', 'background', 'contact'];
 
 function useActiveSection() {
   const [active, setActive] = useState('hero');
@@ -34,6 +34,7 @@ export default function Nav() {
     { id: 'hero', label: lang === 'fr' ? 'Accueil' : 'Home', hideSm: true },
     { id: 'principles', label: lang === 'fr' ? 'Méthode' : 'Method' },
     { id: 'work', label: t.nav.projects },
+    { id: 'tools', label: t.tools.sectionLabel, hideSm: true },
     { id: 'background', label: t.nav.experience, hideSm: true },
     { id: 'contact', label: t.nav.contact },
   ];
