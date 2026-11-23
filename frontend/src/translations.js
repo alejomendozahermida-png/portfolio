@@ -83,22 +83,13 @@ export const translations = {
           skills: ["Product thinking", "Compréhension utilisateur", "Proposition de valeur", "Logique de recommandation", "UX mobile décision"]
         },
         {
-          id: "adiccion-ddm",
+          id: "adiccion",
           tag: "Branding · Direction artistique",
           title: "Adicción Tequila",
-          subtitle: "Édition Día de Muertos",
-          description: "Direction artistique d'une édition collector autour de la fête des morts mexicaine. Du prototype en argile jusqu'à la direction graphique finale : un travail approfondi sur les codes culturels de Día de Muertos et leur traduction en univers de marque premium.",
-          learning: "Un exercice de rigueur culturelle : comment s'approprier des codes symboliques forts sans les trahir, et les traduire en identité visuelle cohérente qui reste fidèle au territoire d'origine.",
-          skills: ["Direction artistique", "Branding produit", "Storytelling culturel", "Recherche visuelle", "Cohérence marque"]
-        },
-        {
-          id: "adiccion-summer",
-          tag: "Branding · Lifestyle",
-          title: "Adicción Tequila",
-          subtitle: "Collection été",
-          description: "Extension estivale de l'univers Adicción Tequila : tequila, plage, soleil couchant, matière transparente. Une déclinaison saisonnière légère et premium qui explore comment adapter le territoire d'une marque sans perdre son essence.",
-          learning: "J'ai appris ce qu'est vraiment la flexibilité créative : changer le ton et les codes visuels d'une saison à l'autre tout en restant reconnaissable, la contrainte de la cohérence comme moteur créatif.",
-          skills: ["Direction artistique", "Branding saisonnier", "Photographie produit", "Storytelling visuel"]
+          subtitle: "Édition Día de Muertos & collection été",
+          description: "Direction artistique de deux déclinaisons de la marque. L'édition collector Día de Muertos, du prototype en argile jusqu'à la direction graphique finale, avec un travail approfondi sur les codes culturels de la fête des morts mexicaine. Puis la collection été : tequila, plage, soleil couchant, matière transparente, une déclinaison saisonnière légère et premium qui adapte le territoire de la marque sans perdre son essence.",
+          learning: "S'approprier des codes symboliques forts sans les trahir, puis changer de ton et de codes visuels d'une saison à l'autre en restant reconnaissable : la contrainte de cohérence comme moteur créatif.",
+          skills: ["Direction artistique", "Branding produit", "Storytelling culturel", "Branding saisonnier", "Photographie produit", "Cohérence marque"]
         },
         {
           id: "automa",
@@ -351,22 +342,13 @@ export const translations = {
           skills: ["Product thinking", "User understanding", "Clear value proposition", "Recommendation logic", "Decision-focused UX"]
         },
         {
-          id: "adiccion-ddm",
+          id: "adiccion",
           tag: "Branding · Art Direction",
           title: "Adicción Tequila",
-          subtitle: "Día de Muertos edition",
-          description: "Art direction for a Día de Muertos collector edition. From clay prototype to final graphic direction: deep research into the cultural codes of the Mexican celebration and their translation into a premium brand universe.",
-          learning: "A rigorous cultural exercise: how to draw from strong symbolic codes without betraying them, and translate them into a coherent visual identity that stays true to its origin.",
-          skills: ["Art direction", "Product branding", "Cultural storytelling", "Visual research", "Brand consistency"]
-        },
-        {
-          id: "adiccion-summer",
-          tag: "Branding · Lifestyle",
-          title: "Adicción Tequila",
-          subtitle: "Summer collection",
-          description: "Summer extension of the Adicción Tequila universe: tequila, beach, setting sun, transparent material. A light and premium seasonal variation exploring how to adapt a brand's territory without losing its essence.",
-          learning: "I learned what creative flexibility really means: shifting tone and visual codes from one season to the next while staying recognisable, constraint as a creative driver.",
-          skills: ["Art direction", "Seasonal branding", "Product photography", "Visual storytelling"]
+          subtitle: "Día de Muertos edition & summer collection",
+          description: "Art direction for two variations of the brand. The Día de Muertos collector edition, from clay prototype to final graphic direction, built on deep research into the cultural codes of the Mexican celebration. Then the summer collection: tequila, beach, setting sun, transparent material, a light and premium seasonal variation that adapts the brand's territory without losing its essence.",
+          learning: "Drawing from strong symbolic codes without betraying them, then shifting tone and visual codes from one season to the next while staying recognisable: consistency as a creative driver.",
+          skills: ["Art direction", "Product branding", "Cultural storytelling", "Seasonal branding", "Product photography", "Brand consistency"]
         },
         {
           id: "automa",

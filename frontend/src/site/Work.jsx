@@ -1,66 +1,119 @@
-import React, { useContext, useRef } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { LangContext } from '../App';
 
 const MEDIA = {
-  ghost: { type: 'wide', images: ['/assets/ghost/ghost-fiche-workflow.jpeg'] },
+  ghost: { type: 'browser', url: 'ghost-the-task.vercel.app', image: '/assets/ghost/ghost-fiche-workflow.jpeg' },
   ali: {
-    type: 'row',
+    type: 'phones',
     images: [
-      '/assets/ali/ali-home-emotional-sanctuary.png',
       '/assets/ali/ali-chat-assistant.png',
+      '/assets/ali/ali-home-emotional-sanctuary.png',
       '/assets/ali/ali-progress-tracking.png',
     ],
   },
   wander: {
-    type: 'row',
+    type: 'phones',
     images: [
-      '/assets/wander/wander-home-discover.png',
       '/assets/wander/wander-destination-detail.png',
+      '/assets/wander/wander-home-discover.png',
       '/assets/wander/wander-final-three-results.png',
     ],
   },
-  'adiccion-ddm': {
-    type: 'duo',
-    images: ['/assets/adiccion/dia-de-muertos-clay-prototype.jpeg', '/assets/adiccion/dia-de-muertos-decorated-bottle.png'],
+  adiccion: {
+    type: 'gallery',
+    images: [
+      { src: '/assets/adiccion/dia-de-muertos-clay-prototype.jpeg', ratio: 768 / 1374 },
+      { src: '/assets/adiccion/dia-de-muertos-decorated-bottle.png', ratio: 1144 / 2048 },
+      { src: '/assets/adiccion/summer-campaign-beach-product.png', ratio: 1649 / 2048 },
+      { src: '/assets/adiccion/summer-product-on-shore.png', ratio: 1 },
+    ],
   },
-  'adiccion-summer': {
-    type: 'duo',
-    images: ['/assets/adiccion/summer-campaign-beach-product.png', '/assets/adiccion/summer-product-on-shore.png'],
-  },
-  automa: { type: 'frame', src: '/assets/automa/automa-landing-v2.html' },
+  automa: { type: 'browser', url: 'Automa · landing page', src: '/assets/automa/automa-landing-v2.html' },
 };
+
+const FRAME_W = 1440;
+const FRAME_H = 860;
+
+function BrowserFrame({ url, children }) {
+  return (
+    <div className="browser">
+      <div className="browser-bar" aria-hidden="true">
+        <span className="dots"><i /><i /><i /></span>
+        <span className="url">{url}</span>
+      </div>
+      <div className="browser-body">{children}</div>
+    </div>
+  );
+}
+
+function ScaledFrame({ src, title }) {
+  const ref = useRef(null);
+  const [scale, setScale] = useState(0.6);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / FRAME_W));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} style={{ position: 'relative', width: '100%', aspectRatio: `${FRAME_W} / ${FRAME_H}`, overflow: 'hidden' }}>
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        tabIndex={-1}
+        style={{ width: FRAME_W, height: FRAME_H, border: 0, transform: `scale(${scale})`, transformOrigin: '0 0', pointerEvents: 'none' }}
+      />
+    </div>
+  );
+}
 
 function Media({ project }) {
   const media = MEDIA[project.id] || { type: 'type' };
   const alt = `${project.title} · ${project.subtitle}`;
 
-  if (media.type === 'wide') {
-    return <div className="media-inner media-wide"><img src={media.images[0]} alt={alt} loading="lazy" /></div>;
-  }
-  if (media.type === 'row') {
+  if (media.type === 'browser') {
     return (
-      <div className="media-inner media-row">
-        {media.images.map((src, i) => <img key={src} src={src} alt={i === 0 ? alt : ''} loading="lazy" />)}
+      <div className="stage">
+        <BrowserFrame url={media.url}>
+          {media.src
+            ? <ScaledFrame src={media.src} title={alt} />
+            : <img src={media.image} alt={alt} loading="lazy" style={{ width: '100%', height: 'auto' }} />}
+        </BrowserFrame>
       </div>
     );
   }
-  if (media.type === 'duo') {
+  if (media.type === 'phones') {
     return (
-      <div className="media-inner media-duo">
-        {media.images.map((src, i) => <img key={src} src={src} alt={i === 0 ? alt : ''} loading="lazy" />)}
+      <div className="stage stage-phones">
+        {media.images.map((src, i) => (
+          <div key={src} className={`phone ${i === 1 ? 'phone-mid' : ''} ${i === 2 ? 'hide-sm' : ''}`}>
+            <div className="phone-screen">
+              <img src={src} alt={i === 0 ? alt : ''} loading="lazy" />
+            </div>
+            <span className="phone-notch" aria-hidden="true" />
+          </div>
+        ))}
       </div>
     );
   }
-  if (media.type === 'frame') {
+  if (media.type === 'gallery') {
     return (
-      <div className="media-inner">
-        <iframe className="media-frame" src={media.src} title={alt} loading="lazy" tabIndex={-1} />
+      <div className="stage">
+        <div className="gallery">
+          {media.images.map(({ src, ratio }, i) => (
+            <img key={src} src={src} alt={i === 0 ? alt : ''} loading="lazy" style={{ flex: ratio, aspectRatio: ratio }} />
+          ))}
+        </div>
       </div>
     );
   }
   return (
-    <div className="media-inner media-type">
+    <div className="media-type">
       <div>
         <div className="big serif">{project.title}</div>
         <div className="sub">{project.tag}</div>
