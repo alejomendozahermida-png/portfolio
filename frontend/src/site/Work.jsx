@@ -10,17 +10,17 @@ const MEDIA = {
   ali: {
     type: 'phones',
     images: [
-      '/assets/ali/ali-chat-assistant.png',
-      '/assets/ali/ali-home-emotional-sanctuary.png',
-      '/assets/ali/ali-progress-tracking.png',
+      '/assets/ali/ali-chat-assistant.webp',
+      '/assets/ali/ali-home-emotional-sanctuary.webp',
+      '/assets/ali/ali-progress-tracking.webp',
     ],
   },
   wander: {
     type: 'phones',
     images: [
-      '/assets/wander/wander-destination-detail.png',
-      '/assets/wander/wander-home-discover.png',
-      '/assets/wander/wander-final-three-results.png',
+      '/assets/wander/wander-destination-detail.webp',
+      '/assets/wander/wander-home-discover.webp',
+      '/assets/wander/wander-final-three-results.webp',
     ],
   },
   automa: { type: 'browser', url: 'Automa · landing page', src: '/assets/automa/automa-landing-v2.html' },

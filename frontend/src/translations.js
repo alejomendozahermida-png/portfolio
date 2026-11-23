@@ -30,11 +30,11 @@ export const translations = {
       text: "Je suis Alejandro Mendoza Hermida. J'ai une licence en Administration et Échanges Internationaux, trois ans de vente en magasin (Décathlon, dans un point de vente pilote sur l'omnicanal, puis Castorama), et je construis depuis deux ans des outils d'IA et d'automatisation pour de petites structures. Ce croisement n'est pas un hasard. La plupart des projets d'IA ou de data n'échouent pas pour des raisons techniques : ils échouent parce que personne n'a demandé à l'équipe concernée comment elle travaille vraiment. J'ai été de ce côté-là du problème, en rayon, avec des outils décidés ailleurs. Je démarre un MSc en IA appliquée au business et je cherche une alternance de deux ans en IA ou en data.",
       processTitle: "Ma façon de travailler",
       steps: [
-        { number: "01", title: "Comprendre le besoin", desc: "Avant de produire quoi que ce soit, chercher le vrai problème, pas celui qu'on formule en premier." },
-        { number: "02", title: "Clarifier la cible", desc: "Qui parle, à qui, dans quel contexte. Le bon message pour la mauvaise personne ne convertit pas." },
-        { number: "03", title: "Formuler la valeur", desc: "Trouver la phrase qui fait comprendre en 5 secondes pourquoi c'est fait pour cette personne." },
-        { number: "04", title: "Tester vite", desc: "Lancer imparfait, observer ce qui se passe vraiment, corriger. Pas itérer dans le vide." },
-        { number: "05", title: "Mesurer & ajuster", desc: "Les KPIs indiquent où creuser ensuite : pas une finalité, un point de départ pour le prochain cycle." }
+        { number: "01", title: "Partir du terrain", desc: "Regarder comment le travail se fait vraiment avant de proposer un outil. Sur Ghost, on a d'abord observé l'écran, puis seulement écrit l'agent." },
+        { number: "02", title: "Choisir le bon outil", desc: "Une API existe : n8n. Pas d'API : un agent. Déjà couvert par le logiciel : rien à construire. L'IA n'est pas toujours la réponse." },
+        { number: "03", title: "Le code décide, le modèle propose", desc: "Les règles métier et les contrôles sont écrits dans le code, avant l'agent. Le modèle rédige ou classe, il ne tranche jamais seul." },
+        { number: "04", title: "Vérifier plutôt que croire", desc: "Un résultat n'est « fait » qu'une fois relu : la page publiée est relue, chaque ticket est comparé à un niveau attendu." },
+        { number: "05", title: "Mesurer, puis itérer", desc: "Temps gagné, coût par exécution, taux de réussite : les chiffres disent quoi améliorer au cycle suivant." }
       ]
     },
     projects: {
@@ -336,11 +336,11 @@ export const translations = {
       text: "I'm Alejandro Mendoza Hermida. I hold a Bachelor's degree in International Business Administration, three years of in-store sales (Décathlon, in a pilot store testing omnichannel strategies, then Castorama), and for the past two years I've been building AI and automation tools for small businesses. That combination isn't a coincidence. Most AI and data projects don't fail for technical reasons: they fail because no one asked the team involved how they actually work. I've been on that side of the problem, on the shop floor, with tools decided elsewhere. I'm starting an MSc in AI Applied to Business and I'm looking for a two-year work-study role in AI or data.",
       processTitle: "How I work",
       steps: [
-        { number: "01", title: "Understand the need", desc: "Before producing anything, find the real problem, not the one stated first." },
-        { number: "02", title: "Clarify the target", desc: "Who speaks, to whom, in what context. The right message for the wrong person doesn't convert." },
-        { number: "03", title: "Build the value", desc: "Find the sentence that makes someone understand in 5 seconds why this is made for them." },
-        { number: "04", title: "Test fast", desc: "Launch imperfect, observe what actually happens, correct. Not iterate in a vacuum." },
-        { number: "05", title: "Measure & adjust", desc: "KPIs point to where to dig next: not an end goal, a starting point for the next cycle." }
+        { number: "01", title: "Start from the field", desc: "See how the work is really done before suggesting a tool. On Ghost, we watched the screen first and only then wrote the agent." },
+        { number: "02", title: "Pick the right tool", desc: "An API exists: n8n. No API: an agent. Already covered by the software: nothing to build. AI isn't always the answer." },
+        { number: "03", title: "Code decides, the model suggests", desc: "Business rules and checks live in code, before the agent runs. The model writes or classifies; it never decides alone." },
+        { number: "04", title: "Verify, don't trust", desc: "A result is only \"done\" once it has been re-read: the published page is checked, every ticket is compared to an expected level." },
+        { number: "05", title: "Measure, then iterate", desc: "Time saved, cost per run, success rate: the numbers say what to improve in the next cycle." }
       ]
     },
     projects: {

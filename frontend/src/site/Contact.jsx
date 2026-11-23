@@ -101,6 +101,7 @@ export default function Contact() {
           {[
             { key: 'mail', cls: 'btn solid', href: `mailto:${c.email}`, label: copied ? copiedLabel : c.cta, arrow: copied ? '✓' : '↗', onClick: copyEmail },
             { key: 'li', cls: 'btn', href: `https://linkedin.com/in/${c.linkedin}`, label: c.linkedinCta, arrow: '↗', external: true },
+            { key: 'gh', cls: 'btn', href: 'https://github.com/alejomendozahermida-png', label: 'GitHub', arrow: '↗', external: true },
             { key: 'cv', cls: 'btn', href: '/assets/cv/alejandro-mendoza.pdf', label: lang === 'fr' ? 'Télécharger le CV' : 'Download CV', arrow: '↓', download: true },
           ].map((b) => (
             <motion.div key={b.key} variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}>
@@ -152,7 +153,11 @@ export default function Contact() {
       <div className="wrap" style={{ marginTop: 140 }}>
         <footer className="footer">
           <span>© 2026 Alejandro Mendoza Hermida</span>
-          <span>{c.location} · {t.hero.languages}</span>
+          <span className="footer-links">
+            <a href="https://github.com/alejomendozahermida-png" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={`https://linkedin.com/in/${c.linkedin}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span>{c.location}</span>
+          </span>
         </footer>
       </div>
     </section>

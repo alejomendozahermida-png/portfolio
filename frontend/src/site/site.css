@@ -568,3 +568,6 @@ body {
 .mail-copy:hover, .mail-line a:hover { color: var(--cream); }
 .mail-line a { color: var(--sage); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-hi); transition: color 0.25s; }
 .mail-copy:focus-visible, .mail-line a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--sage-dim); transition: color 0.25s; }
+.footer-links a:hover { color: var(--cream); }
