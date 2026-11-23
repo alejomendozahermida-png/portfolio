@@ -1,5 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatedNumber, Magnetic, Spotlight, TextEffect, Tilt, useOnceInView } from './motion/primitives';
+import SectionHead from './SectionHead';
 import { LangContext } from '../App';
 import Pipeline from './Pipeline';
 
@@ -25,6 +27,56 @@ const MEDIA = {
   kivora: { type: 'browser', url: 'n8n · Kivora Support Triage', image: '/assets/kivora/kivora-workflow.png' },
   'content-engine': { type: 'pipeline' },
 };
+
+const EASE = [0.16, 1, 0.3, 1];
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
+const pop = { hidden: { opacity: 0, y: 10, scale: 0.92 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: EASE } } };
+const slide = { hidden: { opacity: 0, x: -12 }, visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } } };
+
+function Metric({ metric }) {
+  const [ref, inView] = useOnceInView('-10% 0px');
+  const match = String(metric.value).match(/^(\D*)(\d+)(.*)$/);
+  return (
+    <motion.div className="metric" ref={ref} variants={pop}>
+      <div className="v">
+        {match ? (
+          <>
+            {match[1]}
+            <AnimatedNumber value={inView ? Number(match[2]) : 0} springOptions={{ stiffness: 60, damping: 20 }} />
+            {match[3]}
+          </>
+        ) : metric.value}
+      </div>
+      <div className="l">{metric.label}</div>
+    </motion.div>
+  );
+}
+
+function Learning({ label, text }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="learning">
+      <button type="button" className="learning-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {label}
+        <motion.span className="plus" aria-hidden="true" animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>+</motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="learning"
+            style={{ overflow: 'hidden' }}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            <TextEffect per="word" preset="blur" speedReveal={3} as="p">{text}</TextEffect>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 const FRAME_W = 1440;
 const FRAME_H = 860;
@@ -73,11 +125,14 @@ function Media({ project }) {
   if (media.type === 'browser') {
     return (
       <div className="stage">
-        <BrowserFrame url={media.url}>
-          {media.src
-            ? <ScaledFrame src={media.src} title={alt} />
-            : <img src={media.image} alt={alt} loading="lazy" style={{ width: '100%', height: 'auto' }} />}
-        </BrowserFrame>
+        <Spotlight size={380} />
+        <Tilt className="tilt-browser" rotationFactor={3} springOptions={{ stiffness: 160, damping: 22 }}>
+          <BrowserFrame url={media.url}>
+            {media.src
+              ? <ScaledFrame src={media.src} title={alt} />
+              : <img src={media.image} alt={alt} loading="lazy" style={{ width: '100%', height: 'auto' }} />}
+          </BrowserFrame>
+        </Tilt>
       </div>
     );
   }
@@ -88,12 +143,23 @@ function Media({ project }) {
     return (
       <div className="stage stage-phones">
         {media.images.map((src, i) => (
-          <div key={src} className={`phone ${i === 1 ? 'phone-mid' : ''} ${i === 2 ? 'hide-sm' : ''}`}>
-            <div className="phone-screen">
-              <img src={src} alt={i === 0 ? alt : ''} loading="lazy" />
-            </div>
-            <span className="phone-notch" aria-hidden="true" />
-          </div>
+          <motion.div
+            key={src}
+            className={`phone-slot ${i === 2 ? 'hide-sm' : ''}`}
+            initial={{ opacity: 0, y: 60, rotate: (i - 1) * 6 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.1 + i * 0.12 }}
+          >
+            <Tilt rotationFactor={8} springOptions={{ stiffness: 200, damping: 20 }}>
+              <div className={`phone phone-float d${i} ${i === 1 ? 'phone-mid' : ''}`}>
+                <div className="phone-screen">
+                  <img src={src} alt={i === 0 ? alt : ''} loading="lazy" />
+                </div>
+                <span className="phone-notch" aria-hidden="true" />
+              </div>
+            </Tilt>
+          </motion.div>
         ))}
       </div>
     );
@@ -103,7 +169,17 @@ function Media({ project }) {
       <div className="stage">
         <div className="gallery">
           {media.images.map(({ src, ratio }, i) => (
-            <img key={src} src={src} alt={i === 0 ? alt : ''} loading="lazy" style={{ flex: ratio, aspectRatio: ratio }} />
+            <motion.img
+              key={src}
+              src={src}
+              alt={i === 0 ? alt : ''}
+              loading="lazy"
+              style={{ flex: ratio, aspectRatio: ratio }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            />
           ))}
         </div>
       </div>
@@ -141,49 +217,45 @@ function Project({ project, index, total, labels }) {
       >
         <div>
           <span className="eyebrow">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-          <h3 id={`p-${project.id}`} className="project-title serif" style={{ marginTop: 16 }}>{project.title}</h3>
-          <p className="project-sub">{project.subtitle}</p>
-          <div className="project-tags">
-            <span className="chip">{project.tag}</span>
-            {project.status && <span className="chip">{project.status}</span>}
-          </div>
+          <TextEffect key={`${project.id}-${project.title}`} as="h3" per="char" preset="fade-in-blur" speedReveal={1.4} inView className="project-title serif" style={{ marginTop: 16 }}>
+            {project.title}
+          </TextEffect>
+          <p className="project-sub" id={`p-${project.id}`}>{project.subtitle}</p>
+          <motion.div className="project-tags" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.span className="chip" variants={pop}>{project.tag}</motion.span>
+            {project.status && <motion.span className="chip" variants={pop}>{project.status}</motion.span>}
+          </motion.div>
         </div>
 
         <div>
           <p className="project-desc">{project.description}</p>
 
           {project.metrics && (
-            <div className="metrics">
-              {project.metrics.map((m) => (
-                <div className="metric" key={m.label}>
-                  <div className="v">{m.value}</div>
-                  <div className="l">{m.label}</div>
-                </div>
-              ))}
-            </div>
+            <motion.div className="metrics" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-10% 0px' }}>
+              {project.metrics.map((m) => <Metric key={m.label} metric={m} />)}
+            </motion.div>
           )}
 
           {project.highlights && (
-            <ul className="highlights">
-              {project.highlights.map((h) => <li key={h}>{h}</li>)}
-            </ul>
+            <motion.ul className="highlights" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+              {project.highlights.map((h) => <motion.li key={h} variants={slide}>{h}</motion.li>)}
+            </motion.ul>
           )}
 
-          <div className="skills-row" aria-label={labels.skills}>
-            {project.skills.map((s) => <span className="skill" key={s}>{s}</span>)}
-          </div>
+          <motion.div className="skills-row" aria-label={labels.skills} variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            {project.skills.map((s) => <motion.span className="skill" key={s} variants={pop} whileHover={{ y: -2 }}>{s}</motion.span>)}
+          </motion.div>
 
-          <details className="learning">
-            <summary>{labels.learning}<span className="plus" aria-hidden="true">+</span></summary>
-            <p>{project.learning}</p>
-          </details>
+          <Learning label={labels.learning} text={project.learning} />
 
           {project.links && (
             <div className="links">
               {project.links.map((l) => (
-                <a key={l.href} className="btn" href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label} <span className="arrow" aria-hidden="true">↗</span>
-                </a>
+                <Magnetic key={l.href} intensity={0.35} range={110}>
+                  <a className="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} <span className="arrow" aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
               ))}
             </div>
           )}
@@ -201,10 +273,7 @@ export default function Work() {
   return (
     <section id="work" className="section">
       <div className="wrap">
-        <div className="section-head">
-          <span className="eyebrow">{t.hero.workLabel}</span>
-          <span className="eyebrow">{items.length}</span>
-        </div>
+        <SectionHead label={t.hero.workLabel} aside={String(items.length).padStart(2, '0')} />
         {items.map((project, i) => (
           <Project key={project.id} project={project} index={i} total={items.length} labels={labels} />
         ))}

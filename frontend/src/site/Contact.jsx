@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { motion } from 'framer-motion';
 import { LangContext } from '../App';
+import { Magnetic, TextEffect, Tilt } from './motion/primitives';
 
 export default function Contact() {
   const { t, lang } = useContext(LangContext);
@@ -17,9 +18,11 @@ export default function Contact() {
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="portrait-arch">
-            <img src="/assets/profile/alejandro-profile-photo.jpeg" alt="Alejandro Mendoza Hermida" loading="lazy" />
-          </div>
+          <Tilt rotationFactor={10} springOptions={{ stiffness: 180, damping: 18 }}>
+            <div className="portrait-arch">
+              <img src="/assets/profile/alejandro-profile-photo.jpeg" alt="Alejandro Mendoza Hermida" loading="lazy" />
+            </div>
+          </Tilt>
           <a className="ring" href={`mailto:${c.email}`} aria-label={c.cta}>
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <defs>
@@ -35,29 +38,54 @@ export default function Contact() {
           </a>
         </motion.figure>
 
-        <span className="eyebrow" style={{ display: 'block', marginTop: 48 }}>{c.availability}</span>
-        <motion.h2
-          className="contact-title serif"
-          style={{ marginTop: 28 }}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        <TextEffect key={`${lang}-availability`} as="span" per="char" preset="blur" speedReveal={2.5} inView className="eyebrow" style={{ display: 'block', marginTop: 48 }}>
+          {c.availability}
+        </TextEffect>
+        <h2 className="contact-title serif" style={{ marginTop: 28 }}>
+          <TextEffect key={`${lang}-first`} as="span" per="char" preset="fade-in-blur" speedReveal={0.9} speedSegment={0.6} inView>
+            {first}
+          </TextEffect>
+          {rest.length > 0 && (
+            <>
+              {' '}
+              <em>
+                <TextEffect key={`${lang}-rest`} as="span" per="char" preset="fade-in-blur" delay={0.3} speedReveal={0.9} speedSegment={0.6} inView>
+                  {rest.join(' ')}
+                </TextEffect>
+              </em>
+            </>
+          )}
+        </h2>
+        <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}>
+          {c.subtitle}
+        </motion.p>
+        <motion.div
+          className="links"
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } } }}
         >
-          {first} {rest.length > 0 && <em>{rest.join(' ')}</em>}
-        </motion.h2>
-        <p>{c.subtitle}</p>
-        <div className="links">
-          <a className="btn solid" href={`mailto:${c.email}`}>
-            {c.cta} <span className="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a className="btn" href={`https://linkedin.com/in/${c.linkedin}`} target="_blank" rel="noopener noreferrer">
-            {c.linkedinCta} <span className="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a className="btn" href="/assets/cv/alejandro-mendoza.pdf" download>
-            {lang === 'fr' ? 'Télécharger le CV' : 'Download CV'} <span className="arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
+          {[
+            { key: 'mail', cls: 'btn solid', href: `mailto:${c.email}`, label: c.cta, arrow: '↗' },
+            { key: 'li', cls: 'btn', href: `https://linkedin.com/in/${c.linkedin}`, label: c.linkedinCta, arrow: '↗', external: true },
+            { key: 'cv', cls: 'btn', href: '/assets/cv/alejandro-mendoza.pdf', label: lang === 'fr' ? 'Télécharger le CV' : 'Download CV', arrow: '↓', download: true },
+          ].map((b) => (
+            <motion.div key={b.key} variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}>
+              <Magnetic intensity={0.4} range={120}>
+                <a
+                  className={b.cls}
+                  href={b.href}
+                  download={b.download || undefined}
+                  target={b.external ? '_blank' : undefined}
+                  rel={b.external ? 'noopener noreferrer' : undefined}
+                >
+                  {b.label} <span className="arrow" aria-hidden="true">{b.arrow}</span>
+                </a>
+              </Magnetic>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
 
       <div className="wrap" style={{ marginTop: 140 }}>

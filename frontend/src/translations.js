@@ -179,12 +179,17 @@ export const translations = {
         {
           type: "education",
           year: "2026-2028",
-          title: "MSc IA appliquée au business (alternance)",
-          organization: "MSc IA appliquée au business",
-          location: "Île-de-France",
-          description: "MSc en alternance sur deux ans, rythme 4 jours entreprise / 1 jour école. IA appliquée aux opérations, à la donnée et à la conduite du changement.",
-          upcoming: true,
-          current: false
+          title: "MSc IA appliquée au business",
+          organization: "Eugenia School",
+          location: "Paris",
+          description: "MSc de deux ans centré sur l'IA appliquée aux opérations, à la donnée et à la conduite du changement, pensé pour l'alternance (4 jours en entreprise, 1 jour à l'école).",
+          missions: [
+            "Cours de n8n : workflow Kivora de triage du support client, sur un cas d'usage proposé par Wesype. 10 tickets sur 10 au niveau attendu en passe réelle.",
+            "Hackathon Build The Future avec H Company (16-20 novembre 2026) : CTO de l'équipe 14 sur Ghost, une application qui apprend une tâche en la regardant et la fait refaire par des agents IA.",
+            "Programme : IA appliquée aux opérations, à la donnée et à la conduite du changement."
+          ],
+          tags: ["IA appliquée", "Agents IA", "n8n", "Data"],
+          current: true
         },
         {
           type: "job",
@@ -192,7 +197,15 @@ export const translations = {
           title: "Co-fondateur, Product & Growth Marketing",
           organization: "Automa · Agence IA pour PME françaises",
           location: "Paris, France",
-          description: "Lancement d'une offre B2B complète (proposition de valeur, pricing, landing page, scripts) en moins de 2 mois. Tests d'angles de conversion, cold emails, optimisation du CPL. Déploiement de workflows n8n + Claude API pour automatiser la prospection. Analyse des KPIs d'acquisition (CTR, CPC, CPL, ROAS).",
+          description: "Co-fondation d'une agence qui aide les PME françaises à adopter l'IA, de la construction de l'offre jusqu'à l'acquisition de clients, en cycles courts de test et de mesure.",
+          missions: [
+            "Offre B2B complète en moins de 2 mois : proposition de valeur, pricing, landing page, scripts de vente.",
+            "Prospection : 3 angles de cold email testés (ROI immédiat, time-to-value, IA sans complexité) ; le meilleur a doublé le taux de réponse.",
+            "Pipeline d'acquisition automatisé avec n8n et l'API Claude : qualification des leads, relances et suivi CRM sans intervention manuelle.",
+            "Suivi hebdomadaire des KPIs d'acquisition (CTR, CPC, CPL, ROAS) pour choisir le test suivant."
+          ],
+          takeaway: "Tester vite, mesurer honnêtement, itérer : le premier angle n'est presque jamais le bon.",
+          tags: ["n8n", "Claude API", "Growth", "KPIs", "A/B testing"],
           current: true
         },
         {
@@ -201,8 +214,14 @@ export const translations = {
           title: "Conseiller de vente",
           organization: "Castorama",
           location: "Paris, France",
-          description: "Accompagnement à l'achat sur des projets complexes (panier moyen ~1 700 €) auprès de 950 clients/jour. Identification des freins récurrents à la décision d'achat et reformulation des objections en arguments de valeur. Terrain d'observation direct du comportement client : ce qui bloque, ce qui convainc, ce qui rassure, des insights directement transposables en messaging et en copywriting.",
-          marketingInsight: "Freins client identifiés → matière première pour le messaging et le copywriting",
+          description: "Conseil et vente sur des projets d'aménagement complexes, dans un magasin qui accueille environ 950 clients par jour.",
+          missions: [
+            "Accompagnement de projets à panier élevé (environ 1 700 € en moyenne), du besoin jusqu'à la décision d'achat.",
+            "Repérage des freins récurrents à l'achat et reformulation des objections en arguments de valeur.",
+            "Observation directe des comportements clients : ce qui bloque, ce qui convainc, ce qui rassure."
+          ],
+          takeaway: "Les freins identifiés en rayon deviennent la matière première du messaging et du copywriting.",
+          tags: ["Relation client", "Analyse des objections", "Vente conseil"],
           current: true
         },
         {
@@ -211,17 +230,29 @@ export const translations = {
           title: "Mobilité Erasmus, 1er prix étudiant",
           organization: "Universidad de Castilla-La Mancha",
           location: "Espagne",
-          description: "Marketing commerce international, négociation en environnement multiculturel. 1er prix : recommandation stratégique pour toucher la Gen Z pour une marque de bière (analyse cible, positionnement, plan d'activation, présentation à la direction).",
+          description: "Semestre Erasmus en marketing du commerce international et en négociation en environnement multiculturel.",
+          missions: [
+            "1er prix étudiant : recommandation stratégique pour toucher la Gen Z pour une marque de bière.",
+            "Analyse de la cible, positionnement et plan d'activation, présentés à la direction de la marque.",
+            "Négociation en environnement multiculturel."
+          ],
+          tags: ["Stratégie marketing", "Gen Z", "Négociation"],
           current: false
         },
         {
           type: "job",
           year: "2024-2025",
           title: "Vendeur sport omni-commerçant",
-          organization: "Décathlon - Magasin test stratégies nationales",
+          organization: "Décathlon · Magasin test des stratégies nationales",
           location: "Porte de Montreuil, Paris",
-          description: "Conseil technique auprès de 60-100 clients/jour dans un magasin pilote servant à tester les stratégies commerciales nationales de l'enseigne. Participation directe aux remontées terrain sur les nouvelles approches merchandising : une exposition concrète à la logique de test-and-learn à grande échelle et à la lecture des comportements d'achat par segment.",
-          marketingInsight: "Exposition au test-and-learn à grande échelle, lecture des comportements d'achat par segment",
+          description: "Vente et conseil technique dans un magasin pilote où l'enseigne teste ses stratégies commerciales nationales avant de les déployer.",
+          missions: [
+            "Conseil technique auprès de 60 à 100 clients par jour.",
+            "Remontées terrain sur les nouvelles approches de merchandising testées dans le magasin.",
+            "Lecture des comportements d'achat par segment de clientèle."
+          ],
+          takeaway: "Le test-and-learn à grande échelle : une idée se mesure en magasin avant d'être déployée partout.",
+          tags: ["Test & learn", "Retail omnicanal", "Conseil technique"],
           current: false
         },
         {
@@ -230,7 +261,12 @@ export const translations = {
           title: "Conseiller rénovation énergétique",
           organization: "Groupe Enervy",
           location: "France",
-          description: "Accompagnement de particuliers dans leurs projets de rénovation énergétique. Conseil sur les solutions adaptées et les aides de l'État (MaPrimeRénov') pour faciliter la décision d'achat.",
+          description: "Accompagnement de particuliers dans leurs projets de rénovation énergétique.",
+          missions: [
+            "Conseil sur les solutions adaptées à chaque logement.",
+            "Explication des aides de l'État (MaPrimeRénov') pour faciliter la décision."
+          ],
+          tags: ["Conseil", "Aides publiques"],
           current: false
         },
         {
@@ -239,7 +275,13 @@ export const translations = {
           title: "Licence Administration & Échanges Internationaux",
           organization: "Parcours Europe",
           location: "France",
-          description: "Commerce international, Marketing stratégique, Économie internationale, Droit européen, Gestion de projet. 10+ travaux académiques (analyses d'entreprises, études de marché, diagnostics stratégiques). Présentations en FR / ES / EN / IT.",
+          description: "Licence pluridisciplinaire orientée commerce international et Europe.",
+          missions: [
+            "Commerce international, marketing stratégique, économie internationale, droit européen, gestion de projet.",
+            "Plus de 10 travaux académiques : analyses d'entreprises, études de marché, diagnostics stratégiques.",
+            "Présentations en français, espagnol, anglais et italien."
+          ],
+          tags: ["Études de marché", "Gestion de projet", "Multilingue"],
           current: false
         }
       ]
@@ -443,20 +485,33 @@ export const translations = {
         {
           type: "education",
           year: "2026-2028",
-          title: "MSc AI Applied to Business (work-study)",
-          organization: "MSc AI Applied to Business",
-          location: "Île-de-France",
-          description: "Two-year work-study program, 4 days at the company / 1 day at school. AI applied to operations, data, and change management.",
-          upcoming: true,
-          current: false
+          title: "MSc AI Applied to Business",
+          organization: "Eugenia School",
+          location: "Paris",
+          description: "Two-year MSc focused on AI applied to operations, data and change management, built for work-study (4 days at the company, 1 day at school).",
+          missions: [
+            "n8n course: Kivora, a customer support triage workflow on a use case provided by Wesype. 10 out of 10 tickets at the expected level in a live run.",
+            "Build The Future hackathon with H Company (Nov 16-20, 2026): CTO of team 14 on Ghost, an app that learns a task by watching it and has AI agents redo it.",
+            "Curriculum: AI applied to operations, data and change management."
+          ],
+          tags: ["Applied AI", "AI agents", "n8n", "Data"],
+          current: true
         },
         {
           type: "job",
           year: "2025-present",
           title: "Co-founder, Product & Growth Marketing",
-          organization: "Automa · AI Agency for French SMEs",
+          organization: "Automa · AI agency for French SMEs",
           location: "Paris, France",
-          description: "Launched a comprehensive B2B offer (value prop, pricing, landing page, scripts) in under 2 months. Tested conversion angles, cold emails, optimized CPL. Deployed n8n + Claude API workflows to automate prospecting. Tracked acquisition KPIs (CTR, CPC, CPL, ROAS).",
+          description: "Co-founded an agency that helps French SMEs adopt AI, from building the offer to acquiring clients, in short test-and-measure cycles.",
+          missions: [
+            "Full B2B offer in under 2 months: value proposition, pricing, landing page, sales scripts.",
+            "Prospecting: 3 cold email angles tested (immediate ROI, time-to-value, AI without complexity); the best one doubled the response rate.",
+            "Automated acquisition pipeline with n8n and the Claude API: lead qualification, follow-ups and CRM tracking with no manual touch.",
+            "Weekly tracking of acquisition KPIs (CTR, CPC, CPL, ROAS) to pick the next test."
+          ],
+          takeaway: "Test fast, measure honestly, iterate: the first angle is almost never the right one.",
+          tags: ["n8n", "Claude API", "Growth", "KPIs", "A/B testing"],
           current: true
         },
         {
@@ -465,8 +520,14 @@ export const translations = {
           title: "Sales Advisor",
           organization: "Castorama",
           location: "Paris, France",
-          description: "Supporting purchase decisions on complex projects (avg basket ~€1,700) across 950 customers/day. Identifying recurring purchase barriers and turning objections into value arguments. Direct observation of customer behavior at scale: what blocks, what convinces, what reassures, insights directly applicable to messaging and copywriting.",
-          marketingInsight: "Customer barriers identified → raw material for messaging and copywriting",
+          description: "Advice and sales on complex home improvement projects, in a store that serves about 950 customers a day.",
+          missions: [
+            "Supporting high-value projects (about €1,700 on average), from the need to the purchase decision.",
+            "Spotting recurring purchase barriers and turning objections into value arguments.",
+            "Direct observation of customer behavior: what blocks, what convinces, what reassures."
+          ],
+          takeaway: "Barriers spotted on the shop floor become raw material for messaging and copywriting.",
+          tags: ["Customer relations", "Objection analysis", "Consultative selling"],
           current: true
         },
         {
@@ -475,17 +536,30 @@ export const translations = {
           title: "Erasmus Exchange, 1st Prize",
           organization: "Universidad de Castilla-La Mancha",
           location: "Spain",
-          description: "International marketing, multicultural negotiation. 1st prize: strategic recommendation to reach Gen Z for a beer brand (target analysis, positioning, activation plan, presentation to management).",
+          description: "Erasmus semester in international marketing and negotiation in a multicultural environment.",
+          missions: [
+            "1st student prize: strategic recommendation to reach Gen Z for a beer brand.",
+            "Target analysis, positioning and activation plan, presented to the brand's management.",
+            "Negotiation in a multicultural environment."
+          ],
+          tags: ["Marketing strategy", "Gen Z", "Negotiation"],
           current: false
         },
         {
           type: "job",
           year: "2024-2025",
           title: "Sports Sales Associate",
-          organization: "Décathlon - National Strategies Pilot Store",
+          organization: "Décathlon · National strategies pilot store",
           location: "Porte de Montreuil, Paris",
-          description: "Technical advice to 60-100 customers/day in a pilot store used to test Décathlon's national commercial strategies. Direct contribution to field feedback on new merchandising approaches: concrete exposure to test-and-learn logic at scale and to reading purchase behavior by customer segment.",
-          marketingInsight: "Exposure to test-and-learn at scale, reading purchase behavior by customer segment",
+          description: "Sales and technical advice in a pilot store where the brand tests its national commercial strategies before rolling them out.",
+          missions: [
+            "Technical advice to 60 to 100 customers a day.",
+            "Field feedback on the new merchandising approaches tested in the store.",
+            "Reading purchase behavior by customer segment."
+          ],
+          takeaway: "Test-and-learn at scale: an idea is measured in one store before it goes everywhere.",
+          tags: ["Test & learn", "Omnichannel retail", "Technical advice"],
+          current: false
         },
         {
           type: "job",
@@ -493,16 +567,27 @@ export const translations = {
           title: "Energy Renovation Advisor",
           organization: "Groupe Enervy",
           location: "France",
-          description: "Supporting individuals in their energy renovation projects. Advice on suitable solutions and government subsidies (MaPrimeRénov') to facilitate purchase decisions.",
+          description: "Supporting homeowners in their energy renovation projects.",
+          missions: [
+            "Advice on the right solutions for each home.",
+            "Explaining state subsidies (MaPrimeRénov') to make the decision easier."
+          ],
+          tags: ["Advisory", "Public subsidies"],
           current: false
         },
         {
           type: "education",
           year: "2022-2025",
-          title: "Bachelor in Administration & International Affairs",
-          organization: "European Pathway",
+          title: "Bachelor's in International Business Administration",
+          organization: "Europe track",
           location: "France",
-          description: "International trade, strategic marketing, international economics, European law, project management. 10+ academic projects (company analyses, market studies, strategic diagnostics). Presentations in FR / ES / EN / IT.",
+          description: "Multidisciplinary degree focused on international business and Europe.",
+          missions: [
+            "International trade, strategic marketing, international economics, European law, project management.",
+            "10+ academic projects: company analyses, market studies, strategic diagnostics.",
+            "Presentations in French, Spanish, English and Italian."
+          ],
+          tags: ["Market studies", "Project management", "Multilingual"],
           current: false
         }
       ]

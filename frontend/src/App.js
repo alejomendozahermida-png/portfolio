@@ -1,4 +1,6 @@
 import React, { createContext, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { ScrollProgress } from './site/motion/primitives';
 import { translations } from './translations';
 import Nav from './site/Nav';
 import Hero from './site/Hero';
@@ -22,7 +24,9 @@ function App() {
 
   return (
     <LangContext.Provider value={{ lang, setLang, t }}>
+      <MotionConfig reducedMotion="user">
       <div className="site">
+        <ScrollProgress className="scroll-progress" />
         <Nav />
         <main>
           <Hero />
@@ -34,6 +38,7 @@ function App() {
           <Contact />
         </main>
       </div>
+      </MotionConfig>
     </LangContext.Provider>
   );
 }

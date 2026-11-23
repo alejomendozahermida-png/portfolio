@@ -1,6 +1,7 @@
 import React, { useContext, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { LangContext } from '../App';
+import SectionHead from './SectionHead';
 
 function Word({ children, progress, range, reduce }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -23,9 +24,7 @@ export default function Manifesto() {
   return (
     <section id="about" className="section" ref={ref}>
       <div className="wrap">
-        <div className="section-head">
-          <span className="eyebrow">{t.about.sectionLabel}</span>
-        </div>
+        <SectionHead label={t.about.sectionLabel} />
         <p className="manifesto-text serif">
           {words.map((word, i) => {
             const start = i / words.length;

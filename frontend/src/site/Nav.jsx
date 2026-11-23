@@ -40,7 +40,13 @@ export default function Nav() {
   ];
 
   return (
-    <nav className="nav" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+    <motion.nav
+      className="nav"
+      aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}
+      initial={{ y: -80, opacity: 0, x: '-50%' }}
+      animate={{ y: 0, opacity: 1, x: '-50%' }}
+      transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.2 }}
+    >
       {links.map(({ id, label, hideSm }) => (
         <a
           key={id}
@@ -62,6 +68,6 @@ export default function Nav() {
       >
         {lang === 'fr' ? 'EN' : 'FR'}
       </button>
-    </nav>
+    </motion.nav>
   );
 }

@@ -1,7 +1,11 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
+import { motion } from 'framer-motion';
 import { LangContext } from '../App';
+import { BorderTrail, Spotlight, TextEffect } from './motion/primitives';
+import SectionHead from './SectionHead';
 
 const ICON_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons';
+const EASE = [0.16, 1, 0.3, 1];
 
 const TOOLS = [
   { name: 'n8n', slug: 'n8n', color: '#EA4B71' },
@@ -22,53 +26,89 @@ const TOOLS = [
   { name: 'Meta Ads', slug: 'meta', color: '#0867DF' },
 ];
 
+const grid = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const cell = {
+  hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
+};
+const listItem = {
+  hidden: { opacity: 0, x: -8 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } },
+};
+
 function Tool({ tool, hidden }) {
   return (
-    <div className="tool" style={{ '--tool-color': tool.color }} aria-hidden={hidden || undefined}>
-      <span
+    <motion.div
+      className="tool"
+      style={{ '--tool-color': tool.color }}
+      aria-hidden={hidden || undefined}
+      whileHover={{ y: -6, scale: 1.04 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+    >
+      <motion.span
         className="logo"
         style={{ WebkitMaskImage: `url(${ICON_BASE}/${tool.slug}.svg)`, maskImage: `url(${ICON_BASE}/${tool.slug}.svg)` }}
+        whileHover={{ rotate: 12 }}
       />
       <span>{tool.name}</span>
-    </div>
+    </motion.div>
+  );
+}
+
+function SkillCell({ title, items }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <motion.div className="skill-cell" variants={cell} onHoverStart={() => setHovered(true)} onHoverEnd={() => setHovered(false)}>
+      <Spotlight size={260} />
+      {hovered && <BorderTrail size={70} transition={{ repeat: Infinity, duration: 4, ease: 'linear' }} />}
+      <h4>{title}</h4>
+      <motion.ul variants={grid}>
+        {items.map((item) => <motion.li key={item} variants={listItem}>{item}</motion.li>)}
+      </motion.ul>
+    </motion.div>
   );
 }
 
 export default function Tools() {
-  const { t } = useContext(LangContext);
+  const { t, lang } = useContext(LangContext);
   const { tools, skills } = t;
 
   return (
     <section id="tools" className="section">
       <div className="wrap">
-        <div className="section-head">
-          <span className="eyebrow">{tools.sectionLabel}</span>
-          <span className="eyebrow">{TOOLS.length}</span>
-        </div>
-        <h2 className="tools-title serif">{tools.sectionTitle}</h2>
-        <p className="tools-sub">{tools.subtitle}</p>
+        <SectionHead label={tools.sectionLabel} aside={String(TOOLS.length)} />
+        <TextEffect key={`${lang}-tools`} as="h2" per="word" preset="fade-in-blur" inView className="tools-title serif">
+          {tools.sectionTitle}
+        </TextEffect>
+        <motion.p
+          className="tools-sub"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
+        >
+          {tools.subtitle}
+        </motion.p>
       </div>
 
-      <div className="marquee">
+      <motion.div
+        className="marquee"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+      >
         <div className="marquee-track">
           {TOOLS.map((tool) => <Tool key={tool.slug} tool={tool} />)}
           {TOOLS.map((tool) => <Tool key={`${tool.slug}-dup`} tool={tool} hidden />)}
         </div>
-      </div>
+      </motion.div>
 
       <div className="wrap">
-        <div className="skill-grid">
-          {skills.categories.map((cat) => (
-            <div className="skill-cell" key={cat.title}>
-              <h4>{cat.title}</h4>
-              <ul>{cat.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
-          ))}
-          <div className="skill-cell">
-            <h4>{skills.languagesTitle}</h4>
-            <ul>{skills.languages.map((l) => <li key={l.lang}>{l.lang} · {l.level}</li>)}</ul>
-          </div>
-        </div>
+        <motion.div className="skill-grid" variants={grid} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-10% 0px' }}>
+          {skills.categories.map((cat) => <SkillCell key={cat.title} title={cat.title} items={cat.items} />)}
+          <SkillCell title={skills.languagesTitle} items={skills.languages.map((l) => `${l.lang} · ${l.level}`)} />
+        </motion.div>
       </div>
     </section>
   );
