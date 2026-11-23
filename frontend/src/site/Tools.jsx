@@ -1,7 +1,7 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import { motion } from 'framer-motion';
 import { LangContext } from '../App';
-import { BorderTrail, Spotlight, TextEffect } from './motion/primitives';
+import { TextEffect } from './motion/primitives';
 import SectionHead from './SectionHead';
 
 const ICON_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons';
@@ -54,13 +54,11 @@ function Tool({ tool, hidden }) {
   );
 }
 
-function SkillCell({ title, items }) {
-  const [hovered, setHovered] = useState(false);
+function SkillCell({ title, items, index }) {
   return (
-    <motion.div className="skill-cell" variants={cell} onHoverStart={() => setHovered(true)} onHoverEnd={() => setHovered(false)}>
-      <Spotlight size={260} />
-      {hovered && <BorderTrail size={70} transition={{ repeat: Infinity, duration: 4, ease: 'linear' }} />}
-      <h4>{title}</h4>
+    <motion.div className="skill-row" variants={cell} whileHover="hover">
+      <span className="skill-num">{String(index + 1).padStart(2, '0')}</span>
+      <motion.h4 className="serif" variants={{ hover: { x: 8 } }} transition={{ duration: 0.4, ease: EASE }}>{title}</motion.h4>
       <motion.ul variants={grid}>
         {items.map((item) => <motion.li key={item} variants={listItem}>{item}</motion.li>)}
       </motion.ul>
@@ -104,9 +102,9 @@ export default function Tools() {
       </motion.div>
 
       <div className="wrap">
-        <motion.div className="skill-grid" variants={grid} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-10% 0px' }}>
-          {skills.categories.map((cat) => <SkillCell key={cat.title} title={cat.title} items={cat.items} />)}
-          <SkillCell title={skills.languagesTitle} items={skills.languages.map((l) => `${l.lang} · ${l.level}`)} />
+        <motion.div className="skill-list" variants={grid} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-10% 0px' }}>
+          {skills.categories.map((cat, i) => <SkillCell key={cat.title} index={i} title={cat.title} items={cat.items} />)}
+          <SkillCell index={skills.categories.length} title={skills.languagesTitle} items={skills.languages.map((l) => `${l.lang} · ${l.level}`)} />
         </motion.div>
       </div>
     </section>
