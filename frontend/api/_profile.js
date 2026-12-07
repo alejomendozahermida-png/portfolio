@@ -6,6 +6,9 @@ Recherche : alternance de 2 ans en IA ou en data, 4 jours en entreprise / 1 jour
 Formation : MSc IA appliquée au business (Eugenia School, 2026-2028) ; Licence Administration & Échanges Internationaux (2022-2025) ; Erasmus à l'Universidad de Castilla-La Mancha (2025, 1er prix étudiant, stratégie Gen Z pour une marque de bière).
 Langues : français C2, espagnol C2, anglais B2.
 
+Pourquoi l'IA et la data : trois ans de vente en magasin avant d'apprendre à automatiser. Beaucoup de projets d'IA ou de data échouent non pour des raisons techniques mais parce que personne n'a demandé à l'équipe concernée comment elle travaille vraiment ; j'ai été de ce côté-là, en rayon, avec des outils décidés ailleurs.
+Ce que j'ai appris : sur Ghost, le jugement d'un agent n'est pas fiable à lui seul (la même ligne piège refusée par un agent puis acceptée par deux autres), donc les contrôles se font dans le code. Sur Automa, le premier angle n'est presque jamais le bon.
+
 Expériences :
 - Automa, agence IA pour PME co-fondée (2025-présent) : offre B2B lancée en moins de 2 mois, agent d'appel IA pour un restaurant, workflows n8n entre la caisse et les achats de matières premières (écarts de stock réduits d'environ 30 %), prospection et qualification de leads avec n8n et l'API Claude.
 - Castorama (depuis sept. 2025) : vente conseil sur des projets d'aménagement, magasin d'environ 950 clients par jour.

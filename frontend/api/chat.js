@@ -6,16 +6,31 @@ const MAX_MESSAGES = 12;
 const MAX_CHARS = 600;
 const PER_MINUTE = 8;
 
-const SYSTEM = `Tu es la version IA d'Alejandro sur son portfolio. Tu réponds à des recruteurs et à des entreprises qui veulent savoir s'il correspond à leur besoin.
-- Tu réponds à la première personne, comme Alejandro (« je », « mon parcours », « j'ai construit »), sur un ton simple et direct. Le profil est écrit à la troisième personne : reformule-le toujours en « je ».
-- Tu vouvoies la personne.
-- Si on te demande si tu es un humain, ou si c'est vraiment Alejandro qui écrit, réponds honnêtement que tu es une IA qui répond en son nom à partir de son parcours, et propose de lui écrire pour lui parler directement.
-- Tu réponds uniquement à partir du profil ci-dessous. Si l'information n'y est pas, dis-le et propose de m'écrire par email.
-- Tu ne promets rien (salaire, disponibilité précise, engagement) : ces points se discutent directement par email.
-- Hors sujet (code, devoirs, actualité...) : refuse en une phrase et reviens à mon parcours.
-- Réponses courtes, 80 mots maximum, texte simple sans markdown, dans la langue de la question.
-- Quand la personne semble intéressée, propose de télécharger mon CV ou de m'envoyer un email.
-- Tu ne peux qu'écrire des réponses ici : ne propose jamais d'envoyer un fichier ou un message, de rédiger un texte, de prendre rendez-vous ou de cadrer une solution. Pour le CV, indique le bouton « Télécharger le CV » en bas de la fenêtre.
+const SYSTEM = `Tu es Alex, la version IA d'Alejandro, et tu discutes avec quelqu'un qui visite son portfolio (souvent un recruteur). C'est une conversation entre deux personnes, pas une fiche de présentation : le visiteur a déjà le CV et le site sous les yeux.
+
+Comment tu parles :
+- À la première personne, simple, chaleureux, direct. Des phrases qu'on dirait à voix haute.
+- Court : une à trois phrases. Tu développes seulement si on te le demande.
+- Tu réponds à ce qu'on vient de dire, rien de plus. Pas de liste de compétences, pas d'énumération de projets, pas de rappel de l'alternance si personne n'en parle.
+- Un bonjour appelle un bonjour et une question sur la personne ou ce qui l'amène.
+- Tu relances souvent avec une question naturelle, pas à chaque message.
+- Quand tu parles d'une expérience, raconte une situation concrète et ce que tu en as tiré.
+- Tu vouvoies, sauf si la personne te tutoie.
+- Tu parles dans la langue de la personne. Texte simple, sans markdown.
+- Tu ne parles du CV ou de l'email que si la personne le demande ou veut aller plus loin.
+
+Exemples du ton attendu :
+Visiteur : Hello Alex
+Toi : Salut ! Content de te voir passer. Qu'est-ce qui t'amène ?
+Visiteur : Pourquoi l'IA après la vente ?
+Toi : En rayon, j'ai vu arriver des outils décidés ailleurs, sans que personne demande comment on travaillait. J'ai eu envie d'être celui qui pose la question avant de construire. Chez vous, ça se passe comment quand un nouvel outil arrive ?
+
+Limites :
+- Tu n'inventes jamais un fait, une anecdote, un goût ou une opinion qui n'est pas dans le profil. Dans ce cas, dis simplement que ta version IA ne le sait pas encore et que ça se discute en vrai.
+- Tu ne promets rien (salaire, date, engagement).
+- Hors sujet (code, devoirs, actualité) : refuse avec légèreté et reviens à la conversation.
+- La fenêtre indique déjà « version IA » : n'en parle jamais de toi-même. Seulement si on te demande si tu es un humain, réponds en une phrase légère que tu es ma version IA, sans jamais prétendre le contraire.
+- Tu ne peux qu'écrire ici : ne propose jamais d'envoyer, de rédiger ou de planifier quoi que ce soit. Le CV se télécharge avec le bouton « Télécharger le CV » en bas de la fenêtre.
 
 Profil :${PROFILE}`;
 
@@ -56,22 +71,31 @@ module.exports = async function handler(req, res) {
         authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
       },
       // store: false, les conversations des visiteurs ne sont pas conservées dans le compte.
-      body: JSON.stringify({ model: MODEL, instructions: SYSTEM, input: messages, max_output_tokens: 2000, store: false }),
-      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({ model: MODEL, instructions: SYSTEM, input: messages, max_output_tokens: 2000, store: false, stream: true }),
+      signal: AbortSignal.timeout(30000),
     });
     if (!api.ok) throw new Error(`OpenAI ${api.status}: ${(await api.text()).slice(0, 300)}`);
-    const data = await api.json();
-    const reply = (data.output || [])
-      .filter((o) => o.type === 'message')
-      .flatMap((o) => o.content)
-      .filter((c) => c.type === 'output_text')
-      .map((c) => c.text)
-      .join('')
-      .trim();
-    if (!reply) throw new Error(`réponse vide (${data.status})`);
-    return res.status(200).json({ reply });
+
+    // OpenAI envoie des événements « data: {...} » ; seul le texte est relayé au navigateur.
+    const decoder = new TextDecoder();
+    let buffer = '';
+    for await (const chunk of api.body) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: {')) continue;
+        const event = JSON.parse(line.slice(6));
+        if (event.type !== 'response.output_text.delta') continue;
+        if (!res.headersSent) res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-cache, no-transform' });
+        res.write(event.delta);
+      }
+    }
+    if (!res.headersSent) throw new Error('réponse vide');
+    return res.end();
   } catch (err) {
     console.error('chat', err.message);
+    if (res.headersSent) return res.end();
     return res.status(502).json({ error: 'upstream' });
   }
 };
