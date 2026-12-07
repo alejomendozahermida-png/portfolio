@@ -5,7 +5,7 @@ const TEXT = {
   fr: {
     open: 'Poser une question', title: 'Alejandro, version IA', close: 'Fermer', send: 'Envoyer',
     hello: 'Salut ! On parle de quoi ?',
-    placeholder: 'Votre question', typing: 'Réponse en cours…', cv: 'Télécharger le CV',
+    placeholder: 'Ta question', typing: 'Réponse en cours…', cv: 'Télécharger le CV',
     note: 'Réponses générées par IA, elles peuvent contenir des erreurs.',
     rate: 'Trop de messages d’un coup. Réessaie dans une minute.',
     error: 'Je n’arrive pas à répondre pour le moment. Tu peux m’écrire :',
