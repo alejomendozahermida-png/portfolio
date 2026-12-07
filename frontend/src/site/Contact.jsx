@@ -23,7 +23,6 @@ export default function Contact() {
       }
     : undefined;
 
-  // mailto: ne fait rien sans logiciel de messagerie installé : on copie aussi l'adresse.
   const copyEmail = () => {
     const done = () => {
       setCopied(true);
@@ -64,7 +63,7 @@ export default function Contact() {
               <img src="/assets/profile/alejandro-profile-photo.jpeg" alt="Alejandro Mendoza Hermida" loading="lazy" />
             </div>
           </Tilt>
-          <a className="ring" href={`mailto:${c.email}`} aria-label={c.cta} onClick={copyEmail}>
+          <a className="ring" href={gmailHref} target="_blank" rel="noopener noreferrer" aria-label={c.cta}>
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <defs>
                 <path id="ring-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
@@ -109,7 +108,7 @@ export default function Contact() {
         >
           {[
             { key: 'cv', cls: 'btn solid', href: CV_HREF, label: lang === 'fr' ? 'Télécharger le CV' : 'Download CV', arrow: '↓', download: true, onClick: openCvForm },
-            { key: 'mail', cls: 'btn', href: `mailto:${c.email}`, label: copied ? copiedLabel : c.cta, arrow: copied ? '✓' : '↗', onClick: copyEmail },
+            { key: 'mail', cls: 'btn', href: gmailHref, label: c.cta, arrow: '↗', external: true },
             { key: 'li', cls: 'btn', href: `https://linkedin.com/in/${c.linkedin}`, label: c.linkedinCta, arrow: '↗', external: true },
             { key: 'gh', cls: 'btn', href: 'https://github.com/alejomendozahermida-png', label: 'GitHub', arrow: '↗', external: true },
           ].map((b) => (
