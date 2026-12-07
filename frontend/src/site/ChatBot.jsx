@@ -68,7 +68,7 @@ export default function ChatBot() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({ lang, messages: next.map(({ role, content: text, sig }) => ({ role, content: text, sig })) }),
       });
       if (res.status === 429) return setError(x.rate);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -79,7 +79,8 @@ export default function ChatBot() {
         const { done, value } = await reader.read();
         if (done) break;
         reply += decoder.decode(value, { stream: true });
-        setMessages([...next, { role: 'assistant', content: reply }]);
+        const [text, sig] = reply.split('\u001e');
+        setMessages([...next, { role: 'assistant', content: text, sig }]);
       }
     } catch (err) {
       console.error('Assistant indisponible', err);
