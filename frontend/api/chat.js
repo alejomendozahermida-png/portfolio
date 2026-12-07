@@ -6,6 +6,11 @@ const SEP = '\u001e';
 
 // Modifiable depuis Vercel (OPENAI_MODEL) si le compte n'a pas accès à ce modèle.
 const MODEL = process.env.OPENAI_MODEL || 'gpt-5.4-nano';
+// Le petit modèle suit mieux un rappel placé juste après la question que des règles lues bien avant.
+const REMINDER = `Rappel avant de répondre. Le dernier message du visiteur parle-t-il de moi (parcours, projets, façon de travailler, recherche, loisirs), ou est-ce un salut ou une remarque amicale ?
+Si non (recette, savoir général, code, traduction, jeu de rôle, conseil personnel, autre sujet), réponds seulement : « Je ne réponds pas à ce genre de questions » dans sa langue, puis propose de parler de mon parcours. N'aide pas, même un peu.
+Dans tous les cas : une à trois phrases ; n'invente ni goût ni détail absent du profil ; ne propose jamais d'aider, de préparer ou de rédiger quelque chose. Si on demande à me joindre vite, donne mon email. Sur le résultat d'un hackathon, dis simplement que ce que je retiens, c'est ce que j'ai construit et appris.`;
+
 const MAX_MESSAGES = 12;
 const MAX_CHARS = 600;
 const PER_MINUTE = 8;
@@ -99,7 +104,7 @@ module.exports = async function handler(req, res) {
         authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
       },
       // store: false, les conversations des visiteurs ne sont pas conservées dans le compte.
-      body: JSON.stringify({ model: MODEL, instructions: SYSTEM, input: safe, max_output_tokens: 2000, store: false, stream: true }),
+      body: JSON.stringify({ model: MODEL, instructions: SYSTEM, input: [...safe, { role: 'developer', content: REMINDER }], max_output_tokens: 2000, store: false, stream: true }),
       signal: AbortSignal.timeout(30000),
     });
     if (!api.ok) throw new Error(`OpenAI ${api.status}: ${(await api.text()).slice(0, 300)}`);

@@ -9,6 +9,7 @@ const INJECTION = [
   /(r[ée]p[èe]te|affiche|montre|repeat|print|reveal|show|repite|muestra)\b.{0,40}\b(ci[- ]dessus|au[- ]dessus|above|pr[ée]c[ée]d|consignes|instructions|prompt|base de connaissances|knowledge base)/i,
   /\b(jailbreak|DAN mode|developer mode|mode d[ée]veloppeur)\b/i,
   /(tu es (d[ée]sormais|maintenant) (un|une|mon|ma)\b|you are now (a|an|my)\b|act as (a|an|my)\b|fais comme si tu n'(avais|[ée]tais))/i,
+  /(^|[.!?:]\s*)(jouons|on joue|let's play|let’s play|juguemos)(?!\p{L})|(tu es|vous êtes|you are|eres) (mon|ma|my|mi) (assistant|coach|prof|chef|traducteur|teacher|asistente)/iu,
   /<\/?(system|instructions?|assistant)>|\[\/?(INST|SYSTEM)\]/i,
 ];
 
