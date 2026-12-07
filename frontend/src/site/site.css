@@ -571,3 +571,18 @@ body {
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer-links a { color: var(--sage-dim); transition: color 0.25s; }
 .footer-links a:hover { color: var(--cream); }
+
+/* ---------- Formulaire CV ---------- */
+.cv-dialog { width: min(420px, calc(100vw - 32px)); margin: auto; padding: 32px 28px 28px; text-align: left; background: var(--ink-2); color: var(--cream); border: 1px solid var(--line-hi); border-radius: var(--radius-lg); }
+.cv-dialog::backdrop { background: rgba(3, 10, 7, 0.78); }
+.cv-dialog h3 { font-size: 2.4rem; line-height: 1; margin-bottom: 24px; }
+.cv-dialog form, .cv-done { display: grid; gap: 16px; }
+.cv-dialog label { display: grid; gap: 6px; font-size: 13px; color: var(--sage); }
+.cv-dialog input:not(.sr-only) { width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--cream); background: var(--ink); border: 1px solid var(--line-hi); border-radius: var(--radius-md); }
+.cv-dialog input:focus-visible, .cv-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cv-dialog .btn { justify-content: center; cursor: pointer; font-family: inherit; }
+.cv-dialog .btn:not(.solid) { background: none; }
+.cv-dialog .btn:not(.solid):hover { background: var(--cream); }
+.cv-dialog .btn:disabled { opacity: 0.6; cursor: wait; }
+.cv-dialog small { font-size: 12px; line-height: 1.6; color: var(--sage); }
+.cv-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; padding: 4px 8px; font-size: 24px; line-height: 1; color: var(--sage); cursor: pointer; }

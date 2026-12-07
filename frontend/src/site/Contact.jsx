@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LangContext } from '../App';
 import { Magnetic, TextEffect, Tilt } from './motion/primitives';
+import CvForm, { CV_HREF, LEAD_ENDPOINT } from './CvForm';
 
 export default function Contact() {
   const { t, lang } = useContext(LangContext);
@@ -9,10 +10,18 @@ export default function Contact() {
   const [first, ...rest] = c.title.split(' ');
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
+  const cvDialog = useRef(null);
   const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}`;
   const copiedLabel = lang === 'fr' ? 'Adresse copiée' : 'Address copied';
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  const openCvForm = LEAD_ENDPOINT
+    ? (e) => {
+        e.preventDefault();
+        cvDialog.current.showModal();
+      }
+    : undefined;
 
   // mailto: ne fait rien sans logiciel de messagerie installé : on copie aussi l'adresse.
   const copyEmail = () => {
@@ -99,10 +108,10 @@ export default function Contact() {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } } }}
         >
           {[
-            { key: 'mail', cls: 'btn solid', href: `mailto:${c.email}`, label: copied ? copiedLabel : c.cta, arrow: copied ? '✓' : '↗', onClick: copyEmail },
+            { key: 'cv', cls: 'btn solid', href: CV_HREF, label: lang === 'fr' ? 'Télécharger le CV' : 'Download CV', arrow: '↓', download: true, onClick: openCvForm },
+            { key: 'mail', cls: 'btn', href: `mailto:${c.email}`, label: copied ? copiedLabel : c.cta, arrow: copied ? '✓' : '↗', onClick: copyEmail },
             { key: 'li', cls: 'btn', href: `https://linkedin.com/in/${c.linkedin}`, label: c.linkedinCta, arrow: '↗', external: true },
             { key: 'gh', cls: 'btn', href: 'https://github.com/alejomendozahermida-png', label: 'GitHub', arrow: '↗', external: true },
-            { key: 'cv', cls: 'btn', href: '/assets/cv/alejandro-mendoza.pdf', label: lang === 'fr' ? 'Télécharger le CV' : 'Download CV', arrow: '↓', download: true },
           ].map((b) => (
             <motion.div key={b.key} variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}>
               <Magnetic intensity={0.4} range={120}>
@@ -149,6 +158,8 @@ export default function Contact() {
           <span className="sr-only" aria-live="polite">{copied ? copiedLabel : ''}</span>
         </motion.div>
       </div>
+
+      {LEAD_ENDPOINT && <CvForm ref={cvDialog} />}
 
       <div className="wrap" style={{ marginTop: 140 }}>
         <footer className="footer">
