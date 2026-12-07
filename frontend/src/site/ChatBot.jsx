@@ -7,9 +7,9 @@ const TEXT = {
     hello: 'Salut ! On parle de quoi ?',
     placeholder: 'Votre question', typing: 'Réponse en cours…', cv: 'Télécharger le CV',
     note: 'Réponses générées par IA, elles peuvent contenir des erreurs.',
-    rate: 'Trop de messages d’un coup. Réessayez dans une minute.',
-    error: 'Je n’arrive pas à répondre pour le moment. Vous pouvez m’écrire :',
-    suggestions: ['Pourquoi l’IA après la vente ?', 'Le projet qui vous a le plus appris ?', 'Comment travaillez-vous ?'],
+    rate: 'Trop de messages d’un coup. Réessaie dans une minute.',
+    error: 'Je n’arrive pas à répondre pour le moment. Tu peux m’écrire :',
+    suggestions: ['Pourquoi l’IA après la vente ?', 'Le projet qui t’a le plus appris ?', 'Comment tu travailles ?'],
   },
   en: {
     open: 'Ask a question', title: 'Alejandro, AI version', close: 'Close', send: 'Send',

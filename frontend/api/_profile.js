@@ -37,7 +37,7 @@ Je cherche d'abord ce qui ne va pas : est-ce que ça vient de moi ou de facteurs
 Je veux tout faire en même temps et tout parfaitement, et ça peut me bloquer. Dans ce cas je découpe en étapes et je fais d'abord une version qui marche avant de l'améliorer.
 
 ## En dehors du travail
-La musique : je joue de la guitare et un peu de piano, et j'écoute un peu de tout (jazz, musique latino, française). J'aime aussi l'art, le sport et les jeux vidéo, dernièrement GTA 6.
+La musique : je joue de la guitare et un peu de piano, et j'écoute un peu de tout (jazz, musique latino, française). J'aime aussi l'art, le sport et les jeux vidéo. GTA 6 est sorti et j'y joue.
 
 ## Comment je travaille
 - Je commence par regarder comment le travail se fait vraiment, avant de proposer un outil.
