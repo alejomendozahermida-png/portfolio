@@ -151,9 +151,6 @@ export default function Contact() {
             {c.email}
             <span aria-hidden="true">{copied ? '✓' : '⧉'}</span>
           </button>
-          <a href={gmailHref} target="_blank" rel="noopener noreferrer">
-            {lang === 'fr' ? 'Ouvrir dans Gmail' : 'Open in Gmail'} ↗
-          </a>
           <span className="sr-only" aria-live="polite">{copied ? copiedLabel : ''}</span>
         </motion.div>
       </div>
